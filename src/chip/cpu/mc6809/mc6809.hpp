@@ -58,6 +58,7 @@
 #include "core/cermu.hpp"
 #include "core/register_file.hpp"
 
+namespace chip::inline cpu {
 namespace mc6809 {
 
 // ============================================================================
@@ -1003,3 +1004,4 @@ bus_state_t mc6809_t<Traits>::op_firq(bus_state_t pins) {
 }
 
 } // namespace mc6809
+} // namespace chip::cpu

@@ -122,6 +122,7 @@
     REG(0x2B, HMCLR,    "Clear horiz motion regs (strobe)")                 \
     REG(0x2C, CXCLR,    "Clear collision latches (strobe)")
 
+namespace chip::inline video {
 // --- Extract write register constants ---
 namespace tia_w {
 namespace reg {
@@ -497,3 +498,4 @@ private:
     void register_debug_fields();
 #endif
 };
+} // namespace chip::video

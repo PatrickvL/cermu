@@ -87,7 +87,7 @@ int main(int argc, char* argv[]) {
 
     // Set revision if requested
     if (use_8580) {
-        h->sid->set_revision(SID_REVISION_8580_R5);
+        h->sid->set_revision(chip::SID_REVISION_8580_R5);
         printf("Using 8580 revision\n");
     }
 

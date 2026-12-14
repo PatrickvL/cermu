@@ -122,22 +122,22 @@ struct C64BusSpec {
 
 inline constexpr auto kC64Chips = make_manifest(
     // Chips [0..11]
-    Slot<MOS6510>    {.label = "MOS 6510"},
-    Slot<RAMChip>    {.base_addr = 0x0000, .size_bytes = 0x10000, .label = "RAM", .overlay_group = 1},
-    Slot<ROMChip>    {.base_addr = 0x8000, .size_bytes = 0x2000, .label = "ROML", .overlay_group = 1},
-    Slot<ROMChip>    {.base_addr = 0xA000, .size_bytes = 0x2000, .label = "BASIC ROM", .overlay_group = 1,
+    Slot<chip::MOS6510>    {.label = "MOS 6510"},
+    Slot<chip::RAMChip>    {.base_addr = 0x0000, .size_bytes = 0x10000, .label = "RAM", .overlay_group = 1},
+    Slot<chip::ROMChip>    {.base_addr = 0x8000, .size_bytes = 0x2000, .label = "ROML", .overlay_group = 1},
+    Slot<chip::ROMChip>    {.base_addr = 0xA000, .size_bytes = 0x2000, .label = "BASIC ROM", .overlay_group = 1,
                       .rom = {"C64 - 901226-01 - Commodore (F833D117) Basic.rom|"
                               "basic.901226-01.bin|901226-01.bin|basic.rom"}},
-    Slot<ROMChip>    {.base_addr = 0xA000, .size_bytes = 0x2000, .label = "ROMH", .overlay_group = 1},
-    Slot<vicii_base_t>{.base_addr = 0xD000, .label = "VIC-II", .bank_size = 0x400},
-    Slot<ROMChip>    {.base_addr = 0xD000, .size_bytes = 0x1000, .label = "CHARROM", .overlay_group = 1,
+    Slot<chip::ROMChip>    {.base_addr = 0xA000, .size_bytes = 0x2000, .label = "ROMH", .overlay_group = 1},
+    Slot<chip::vicii_base_t>{.base_addr = 0xD000, .label = "VIC-II", .bank_size = 0x400},
+    Slot<chip::ROMChip>    {.base_addr = 0xD000, .size_bytes = 0x1000, .label = "CHARROM", .overlay_group = 1,
                       .rom = {"C64 - 901225-01 - Commodore (EC4272EE) Characters.rom|"
                               "characters.901225-01.bin|901225-01.bin|chargen.rom|char.rom"}},
-    Slot<mos6581_t>  {.base_addr = 0xD400, .label = "SID", .bank_size = 0x400},
-    Slot<MOS2114>    {.base_addr = 0xD800, .label = "Color RAM"},
-    Slot<mos6526_t>  {.base_addr = 0xDC00, .label = "CIA1"},
-    Slot<mos6526_t>  {.base_addr = 0xDD00, .label = "CIA2"},
-    Slot<ROMChip>    {.base_addr = 0xE000, .size_bytes = 0x2000, .label = "KERNAL", .overlay_group = 1,
+    Slot<chip::mos6581_t>  {.base_addr = 0xD400, .label = "SID", .bank_size = 0x400},
+    Slot<chip::MOS2114>    {.base_addr = 0xD800, .label = "Color RAM"},
+    Slot<chip::mos6526_t>  {.base_addr = 0xDC00, .label = "CIA1"},
+    Slot<chip::mos6526_t>  {.base_addr = 0xDD00, .label = "CIA2"},
+    Slot<chip::ROMChip>    {.base_addr = 0xE000, .size_bytes = 0x2000, .label = "KERNAL", .overlay_group = 1,
                       .rom = {"C64 - 901227-03 - Commodore (DBE3E7C7) Kernal.rom|"
                               "kernal.901227-03.bin|901227-03.bin|kernal.rom"}},
     // Ports [12..20]

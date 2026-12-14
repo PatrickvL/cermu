@@ -4,6 +4,7 @@
 #include "core/chip_registry.hpp"
 #include <cstring>
 
+namespace chip::inline memory {
 // ============================================================================
 // MOS2114 — constructor
 // ============================================================================
@@ -76,3 +77,4 @@ bus_state_t MOS2114::bus_write(void* context, bus_state_t bus_state) {
 }
 
 REGISTER_CHIP_TYPE("MOS2114", MOS2114)
+} // namespace chip::memory

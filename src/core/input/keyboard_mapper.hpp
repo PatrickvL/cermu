@@ -108,13 +108,13 @@ public:
     // ========================================================================
 
     // Set the guest keyboard this mapper controls
-    void set_guest_keyboard(commodore_keyboard_t* keyboard);
+    void set_guest_keyboard(chip::commodore_keyboard_t* keyboard);
 
     // Build character map from the keyboard matrix configuration.
     // Auto-derives character mappings from SDL_Keycode identity for
     // printable keys, then applies character overrides for keys where
     // the guest output differs from the host.
-    void build_character_map_from_matrix(const keyboard_matrix_config_t* config);
+    void build_character_map_from_matrix(const chip::keyboard_matrix_config_t* config);
 
     // Set the emulator modifier key (default: Right Alt)
     void set_emulator_modifier(SDL_Keycode key);
@@ -187,7 +187,7 @@ public:
     const std::vector<SyntheticKeyMapping>& get_synthetic_mappings() const { return synthetic_mappings_; }
 
     // Get the keyboard model this mapper is configured for
-    keyboard_model_t get_model() const { return model_; }
+    chip::keyboard_model_t get_model() const { return model_; }
 
     // Check if text input mode is active (character-based mapping enabled)
     bool is_text_input_enabled() const { return text_input_enabled_; }
@@ -233,8 +233,8 @@ private:
     // State
     // ========================================================================
 
-    commodore_keyboard_t* keyboard_;           // Guest keyboard we control
-    keyboard_model_t model_;                   // Guest keyboard model
+    chip::commodore_keyboard_t* keyboard_;           // Guest keyboard we control
+    chip::keyboard_model_t model_;                   // Guest keyboard model
 
     // Layer 1: Character → guest key combo (reverse lookup from matrix)
     // Maps ASCII characters (0–127) to guest key actions

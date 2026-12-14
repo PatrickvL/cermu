@@ -12,6 +12,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // Rockwell R65C02 — CMOS with Rockwell bit-manipulation extensions (BBR/BBS/RMB/SMB)
@@ -71,3 +72,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::ROCKWELL_R65C02Trait
   return create_rockwell_r65c02_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

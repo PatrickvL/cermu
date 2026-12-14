@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <type_traits>
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // All trait-related types live in detail:: to keep them out of the public API.
@@ -278,3 +279,4 @@ template <const CPUTraits &Traits> constexpr bool has_apu() {
 using namespace detail;
 
 } // namespace fam65xx
+} // namespace chip::cpu

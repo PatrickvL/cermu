@@ -18,7 +18,7 @@
 #include <cstring>
 #include <cstdio>
 
-using namespace fam6845::reg;
+using namespace chip::fam6845::reg;
 
 // ============================================================================
 // HARDWARE TRAITS
@@ -60,7 +60,7 @@ static SystemDescriptor cpc464_descriptor = {
     "Amstrad CPC 464 — Z80A @ 4MHz, 64KB RAM, integrated tape (1984)",
     "amstrad_cpc", {"CPC464", "CPC", "AmstradCPC"},
     nullptr, create_cpc_hardware_traits<CPCModel::CPC464>(), nullptr,
-    "Amstrad", 1984, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Amstrad", 1984, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 static SystemDescriptor cpc664_descriptor = {
@@ -68,7 +68,7 @@ static SystemDescriptor cpc664_descriptor = {
     "Amstrad CPC 664 — Z80A @ 4MHz, 64KB RAM, 3\" floppy (1985)",
     "amstrad_cpc", {"CPC664"},
     nullptr, create_cpc_hardware_traits<CPCModel::CPC664>(), nullptr,
-    "Amstrad", 1985, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Amstrad", 1985, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 static SystemDescriptor cpc6128_descriptor = {
@@ -76,7 +76,7 @@ static SystemDescriptor cpc6128_descriptor = {
     "Amstrad CPC 6128 — Z80A @ 4MHz, 128KB RAM, 3\" floppy (1985)",
     "amstrad_cpc", {"CPC6128"},
     nullptr, create_cpc_hardware_traits<CPCModel::CPC6128>(), nullptr,
-    "Amstrad", 1985, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Amstrad", 1985, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -153,7 +153,7 @@ bool AmstradCPCSystem<M>::initialize() {
     board_.psg.set_audio_sample_rate(amstrad_cpc_constants::DEFAULT_SAMPLE_RATE);
 
     // Wire AY to audio thread — cpu_cycles_per_tick=4 (AY = CPU / 4)
-    ay_adapter_ = std::make_unique<WriteOnlySynthAdapter<AY_3_8912, true>>(&board_.psg, 4);
+    ay_adapter_ = std::make_unique<WriteOnlySynthAdapter<chip::AY_3_8912, true>>(&board_.psg, 4);
     audio_thread_.register_engine(ay_adapter_.get());
     audio_thread_.start();
 
@@ -310,7 +310,7 @@ void AmstradCPCSystem<M>::update_banking() {
         uint8_t config = board_.gate_array.ram_config & 7;
         constexpr size_t kPagesPerBank = 64;  // 16384 / 256
         for (int pg = 0; pg < 4; ++pg) {
-            board_.select_bank_at(bus_, 0, BT::kManifest.template find<RAMChip>(),
+            board_.select_bank_at(bus_, 0, BT::kManifest.template find<chip::RAMChip>(),
                                    bank_table[config][pg],
                                    pg * kPagesPerBank);
         }

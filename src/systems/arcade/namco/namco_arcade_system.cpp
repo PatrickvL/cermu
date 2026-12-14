@@ -20,7 +20,7 @@ static SystemDescriptor pacman_descriptor = {
     "Namco Pac-Man — Z80A @ 3.072MHz, WSG3 sound, 224×288 (1980)",
     "pacman", {"PacMan", "Pac-Man", "Puckman"},
     nullptr, {}, nullptr,
-    "Namco", 1980, z80::ZilogZ80ATraits.display_name, SystemType::Arcade
+    "Namco", 1980, chip::z80::ZilogZ80ATraits.display_name, SystemType::Arcade
 };
 
 static SystemDescriptor pengo_descriptor = {
@@ -28,7 +28,7 @@ static SystemDescriptor pengo_descriptor = {
     "Sega/Coreland Pengo — Z80A @ 3.072MHz, WSG3 sound, 224×288 (1982)",
     "pengo", {"Pengo"},
     nullptr, {}, nullptr,
-    "Sega", 1982, z80::ZilogZ80ATraits.display_name, SystemType::Arcade
+    "Sega", 1982, chip::z80::ZilogZ80ATraits.display_name, SystemType::Arcade
 };
 
 // ============================================================================
@@ -94,7 +94,7 @@ bool NamcoArcadeSystem<G>::initialize() {
     board_.wsg.set_audio_sample_rate(namco_arcade_constants::DEFAULT_SAMPLE_RATE);
 
     // Wire WSG to audio thread — WSG clocked at CPU/32
-    wsg_adapter_ = std::make_unique<WriteOnlySynthAdapter<namco_wsg_t, true>>(&board_.wsg, 32);
+    wsg_adapter_ = std::make_unique<WriteOnlySynthAdapter<chip::namco_wsg_t, true>>(&board_.wsg, 32);
     audio_thread_.register_engine(wsg_adapter_.get());
     audio_thread_.start();
 

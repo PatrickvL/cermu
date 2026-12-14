@@ -8,6 +8,7 @@
 // NAMED PALETTE — shared descriptor for user-selectable palette tables
 // ============================================================================
 
+namespace chip::inline video {
 struct NamedPalette {
     const char*     id;     // Machine-readable (for config persistence)
     const char*     name;   // Human-readable (for UI display)
@@ -80,3 +81,4 @@ private:
     const NamedPalette* named_palettes_ = nullptr;
     int                 named_palette_count_ = 0;
 };
+} // namespace chip::video

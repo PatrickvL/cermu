@@ -30,7 +30,7 @@
 
 enum class Atari8Variant { A800, A800XL, A130XE };
 
-#define ATARI8_BUS_DEFAULT_STATE (MOS6502::default_bus_state())
+#define ATARI8_BUS_DEFAULT_STATE (chip::MOS6502::default_bus_state())
 
 // ============================================================================
 // Atari 8-bit Manifest
@@ -39,35 +39,35 @@ enum class Atari8Variant { A800, A800XL, A130XE };
 template<Atari8Variant V>
 inline constexpr auto kAtari8Manifest = make_manifest(
     // ── CPU ──────────────────────────────────────────────────────────
-    Slot<MOS6502>{.base_addr = 0x0000, .label = "6502C"},
+    Slot<chip::MOS6502>{.base_addr = 0x0000, .label = "6502C"},
 
     // ── Memory ───────────────────────────────────────────────────────
-    Slot<RAMChip>{.base_addr = 0x0000,
+    Slot<chip::RAMChip>{.base_addr = 0x0000,
                   .size_bytes = (V == Atari8Variant::A130XE) ? 0x00020000u
                                : (V == Atari8Variant::A800XL) ? 0x00010000u
                                : 0x0000C000u,
                   .label = "RAM"},
-    Slot<ROMChip>{.base_addr = 0xA000, .size_bytes = 0x2000,
+    Slot<chip::ROMChip>{.base_addr = 0xA000, .size_bytes = 0x2000,
                   .label = "BASIC ROM",
                   .overlay_group = 1,
                   .rom = {"ataribas.rom|BASIC.ROM|ataribasic.rom"}},
-    Slot<ROMChip>{.base_addr = 0xD800, .size_bytes = 0x2800,
+    Slot<chip::ROMChip>{.base_addr = 0xD800, .size_bytes = 0x2800,
                   .label = "OS ROM",
                   .rom = {"atarixl.rom|atariosb.rom|ATARIXL.ROM|ATARIOSB.ROM"}},
-    Slot<ROMChip>{.base_addr = 0x8000, .size_bytes = 0x4000,
+    Slot<chip::ROMChip>{.base_addr = 0x8000, .size_bytes = 0x4000,
                   .label = "Cartridge ROM"},
 
     // ── I/O chips ────────────────────────────────────────────────────
-    Slot<antic_t>{.base_addr = atari8_constants::ANTIC_BASE,
+    Slot<chip::antic_t>{.base_addr = atari8_constants::ANTIC_BASE,
                   .addr_mask = 0x000F,
                   .label = "ANTIC"},
-    Slot<gtia_t>{.base_addr = atari8_constants::GTIA_BASE,
+    Slot<chip::gtia_t>{.base_addr = atari8_constants::GTIA_BASE,
                  .addr_mask = 0x001F,
                  .label = "GTIA"},
-    Slot<AtariPOKEY>{.base_addr = atari8_constants::POKEY_BASE,
+    Slot<chip::AtariPOKEY>{.base_addr = atari8_constants::POKEY_BASE,
                      .addr_mask = 0x000F,
                      .label = "POKEY"},
-    Slot<pia6820_t>{.base_addr = atari8_constants::PIA_BASE,
+    Slot<chip::pia6820_t>{.base_addr = atari8_constants::PIA_BASE,
                     .addr_mask = 0x0003,
                     .label = "PIA (Joystick/Banking)"},
 
@@ -92,15 +92,15 @@ struct Atari8Board : Board<Atari8BusSpec<V>> {
     using ComponentTuple = typename decltype(kAtari8Manifest<V>)::component_tuple;
     ComponentTuple components_;
 
-    MOS6502&     cpu     = std::get<0>(components_);
-    RAMChip&     ram     = std::get<1>(components_);
-    ROMChip&     basic   = std::get<2>(components_);
-    ROMChip&     os_rom  = std::get<3>(components_);
-    ROMChip&     cart    = std::get<4>(components_);
-    antic_t&     antic   = std::get<5>(components_);
-    gtia_t&      gtia    = std::get<6>(components_);
-    AtariPOKEY&   pokey   = std::get<7>(components_);
-    pia6820_t&   pia     = std::get<8>(components_);
+    chip::MOS6502&     cpu     = std::get<0>(components_);
+    chip::RAMChip&     ram     = std::get<1>(components_);
+    chip::ROMChip&     basic   = std::get<2>(components_);
+    chip::ROMChip&     os_rom  = std::get<3>(components_);
+    chip::ROMChip&     cart    = std::get<4>(components_);
+    chip::antic_t&     antic   = std::get<5>(components_);
+    chip::gtia_t&      gtia    = std::get<6>(components_);
+    chip::AtariPOKEY&   pokey   = std::get<7>(components_);
+    chip::pia6820_t&   pia     = std::get<8>(components_);
 
     PortControlDB9&     joy1_port  = std::get<9>(components_);
     PortControlDB9&     joy2_port  = std::get<10>(components_);

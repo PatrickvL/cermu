@@ -109,7 +109,7 @@ static SystemDescriptor apple1_descriptor = {
     nullptr,  // supported_formats: Apple 1 does not use format handler system
     create_apple1_hardware_traits(),
     apple1_probe_file,
-    "Apple", 1976, fam65xx::MOS6502Traits.display_name, SystemType::Home
+    "Apple", 1976, chip::fam65xx::MOS6502Traits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -187,8 +187,8 @@ bool Apple1System::initialize() {
     port_manifest_count_ = kApple1Manifest.port_count;
 
     // Character ROM — not on the bus (used by terminal renderer only).
-    auto char_chip = std::make_unique<ROMChip>(
-        ChipInfo{"2513", "Signetics", "Signetics 2513"}, 512, ROMChip::ROM, &pins_,
+    auto char_chip = std::make_unique<chip::ROMChip>(
+        ChipInfo{"2513", "Signetics", "Signetics 2513"}, 512, chip::ROMChip::ROM, &pins_,
         "CharROM");
     char_rom_ = char_chip.get();
     
@@ -452,12 +452,12 @@ void Apple1System::configure_bus_memory_map() {
 
 void Apple1System::tick_cpu() {
     if (system_ready_) {
-        pins_ = board_.cpu.tick<MOS6502::Phase::PHI2>(pins_);
+        pins_ = board_.cpu.tick<chip::MOS6502::Phase::PHI2>(pins_);
         pins_ = bus_.resolve(pins_);
         pins_ = bus_.service(pins_);
         pins_ = board_.pia.tick(pins_);
 
-        pins_ = board_.cpu.tick<MOS6502::Phase::PHI1>(pins_);
+        pins_ = board_.cpu.tick<chip::MOS6502::Phase::PHI1>(pins_);
         board_.cpu.sample_nmi_pin(pins_);
     }
 }

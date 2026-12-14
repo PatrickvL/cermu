@@ -25,6 +25,7 @@
 // TMS9918 Family Traits — Genesis 315-5313
 // ============================================================================
 
+namespace chip::inline video {
 namespace tms9918 {
 
 inline constexpr VDPTraits GENESIS_315_5313_NTSCTraits = {
@@ -289,3 +290,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

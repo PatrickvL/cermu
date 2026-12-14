@@ -21,6 +21,7 @@
 #include "chip/video/tms9918/sega_315_5124.hpp"
 #include "chip/video/tms9918/sega_315_5246.hpp"
 
+namespace chip::inline video {
 // --- Base TMS9918 variants ---
 REGISTER_CHIP_TYPE("TMS9918",      TMS9918)
 REGISTER_CHIP_TYPE("TMS9918A",     TMS9918A)
@@ -35,3 +36,4 @@ REGISTER_CHIP_TYPE("V9958",        V9958)
 // --- Sega variants ---
 REGISTER_CHIP_TYPE("315-5124",     SEGA_315_5124)
 REGISTER_CHIP_TYPE("315-5246",     SEGA_315_5246)
+} // namespace chip::video

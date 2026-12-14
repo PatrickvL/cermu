@@ -140,6 +140,7 @@
 // Extract constants and debug metadata
 // ============================================================================
 
+namespace chip::inline sound {
 namespace pokey::reg {
     POKEY_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
     constexpr uint8_t WRITE_REG_COUNT = 16;
@@ -828,3 +829,4 @@ private:
 };
 
 } // namespace pokey
+} // namespace chip::sound

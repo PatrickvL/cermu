@@ -20,6 +20,7 @@
 #include <cstdio>
 #include <memory>
 
+namespace chip::inline io {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -149,3 +150,4 @@ void mos6522_t::render_settings_content() {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::io

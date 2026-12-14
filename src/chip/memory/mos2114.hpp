@@ -3,6 +3,7 @@
 #include <cstdint>
 #include "chip/memory/memory_chip_base.hpp"
 
+namespace chip::inline memory {
 // ============================================================================
 // MOS Technology 2114 Static RAM — 1K × 4-bit
 // ============================================================================
@@ -63,3 +64,4 @@ private:
     void register_debug_fields();
 #endif
 };
+} // namespace chip::memory

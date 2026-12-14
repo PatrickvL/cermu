@@ -22,6 +22,7 @@
 // RICOH 2C02 PPU LAYOUT (40-pin DIP)
 // ============================================================================
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -60,9 +61,9 @@ inline ChipLayout create_ppu_layout() {
 // ChipBase interface implementation
 // ============================================================================
 
-bool nes_system::PPU::has_settings_content() const { return true; }
+bool nes_ppu::PPU::has_settings_content() const { return true; }
 
-ChipLayout* nes_system::PPU::create_chip_layout() const {
+ChipLayout* nes_ppu::PPU::create_chip_layout() const {
     static ChipLayout layout = create_ppu_layout();
     return &layout;
 }
@@ -71,7 +72,7 @@ ChipLayout* nes_system::PPU::create_chip_layout() const {
 // PPU PIN STATES
 // ============================================================================
 
-std::vector<PinSignalState> nes_system::PPU::get_layout_pin_states(ChipLayout& layout) {
+std::vector<PinSignalState> nes_ppu::PPU::get_layout_pin_states(ChipLayout& layout) {
     return build_pin_states(layout, bus_snapshot_, [this](auto& ps) {
         // PPU specific: /INT (NMI) pin (pin 19, index 18) — PPU drives NMI
         // Read directly from the PPU bus snapshot (active-low: bit HIGH = not asserted)
@@ -86,7 +87,7 @@ std::vector<PinSignalState> nes_system::PPU::get_layout_pin_states(ChipLayout& l
     });
 }
 
-const char* nes_system::PPU::get_layout_chip_name() const {
+const char* nes_ppu::PPU::get_layout_chip_name() const {
     return is_pal ? "RP2C07" : "RP2C02";
 }
 
@@ -94,7 +95,7 @@ const char* nes_system::PPU::get_layout_chip_name() const {
 // NES PPU GUI SETTINGS
 // ============================================================================
 
-void nes_system::PPU::render_settings_content() {
+void nes_ppu::PPU::render_settings_content() {
     auto* ppu = this;
 
     ImGui::Text("Ricoh %s PPU Configuration", ppu->is_pal ? "2C07" : "2C02");
@@ -113,3 +114,4 @@ void nes_system::PPU::render_settings_content() {
     }
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

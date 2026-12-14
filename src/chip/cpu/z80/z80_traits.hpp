@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <type_traits>
 
+namespace chip::inline cpu {
 namespace z80 {
 
 namespace detail {
@@ -203,3 +204,4 @@ template <const Z80Traits& Traits> constexpr bool has_index_registers() {
 using namespace detail;
 
 } // namespace z80
+} // namespace chip::cpu

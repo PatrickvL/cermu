@@ -17,6 +17,7 @@
 #include "gui/global_chip_style.hpp"
 #endif
 
+namespace chip::inline input {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -107,3 +108,4 @@ std::vector<PinSignalState> CD4021::get_layout_pin_states(ChipLayout& layout) {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::input

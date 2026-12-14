@@ -20,4 +20,4 @@
 #define PET_KEYBOARD_ROWS 10
 #define PET_KEYBOARD_COLS  8
 
-extern const keyboard_matrix_config_t pet_keyboard_config;
+extern const chip::keyboard_matrix_config_t pet_keyboard_config;

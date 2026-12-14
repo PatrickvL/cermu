@@ -91,22 +91,22 @@ class Datasette1530Device;
 
 inline constexpr auto kVIC20Manifest = make_manifest(
     // Chips
-    Slot<MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x0400, .label = "Base RAM 0"},
-    Slot<RAMChip>{.base_addr = 0x0400, .size_bytes = 0x0C00, .label = "Expansion Block 0", .condition = VIC20_EXP_BLOCK0},
-    Slot<RAMChip>{.base_addr = 0x1000, .size_bytes = 0x1000, .label = "Base RAM 1"},
-    Slot<RAMChip>{.base_addr = 0x2000, .size_bytes = 0x2000, .label = "Expansion Block 1", .condition = VIC20_EXP_BLOCK2},
-    Slot<RAMChip>{.base_addr = 0x4000, .size_bytes = 0x2000, .label = "Expansion Block 2", .condition = VIC20_EXP_BLOCK3},
-    Slot<RAMChip>{.base_addr = 0x6000, .size_bytes = 0x2000, .label = "Expansion Block 3", .condition = VIC20_EXP_BLOCK5},
-    Slot<ROMChip>{.base_addr = 0x8000, .size_bytes = 0x1000, .label = "CHARROM", .rom = {"characters.901460-03.bin|chargen.rom|901460-03.bin"}},
-    Slot<mos6561_t>{.label = "MOS 6561 (PAL)"},
-    Slot<mos6522_t>{.label = "VIA 1"},
-    Slot<mos6522_t>{.label = "VIA 2"},
+    Slot<chip::MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x0400, .label = "Base RAM 0"},
+    Slot<chip::RAMChip>{.base_addr = 0x0400, .size_bytes = 0x0C00, .label = "Expansion Block 0", .condition = VIC20_EXP_BLOCK0},
+    Slot<chip::RAMChip>{.base_addr = 0x1000, .size_bytes = 0x1000, .label = "Base RAM 1"},
+    Slot<chip::RAMChip>{.base_addr = 0x2000, .size_bytes = 0x2000, .label = "Expansion Block 1", .condition = VIC20_EXP_BLOCK2},
+    Slot<chip::RAMChip>{.base_addr = 0x4000, .size_bytes = 0x2000, .label = "Expansion Block 2", .condition = VIC20_EXP_BLOCK3},
+    Slot<chip::RAMChip>{.base_addr = 0x6000, .size_bytes = 0x2000, .label = "Expansion Block 3", .condition = VIC20_EXP_BLOCK5},
+    Slot<chip::ROMChip>{.base_addr = 0x8000, .size_bytes = 0x1000, .label = "CHARROM", .rom = {"characters.901460-03.bin|chargen.rom|901460-03.bin"}},
+    Slot<chip::mos6561_t>{.label = "MOS 6561 (PAL)"},
+    Slot<chip::mos6522_t>{.label = "VIA 1"},
+    Slot<chip::mos6522_t>{.label = "VIA 2"},
     Slot<vic20_io_decoder_t>{.base_addr = 0x9000, .label = "I/O Decoder"},
-    Slot<MOS2114>{.base_addr = 0x9400, .label = "Color RAM"},
-    Slot<RAMChip>{.base_addr = 0xA000, .size_bytes = 0x2000, .label = "Cartridge Area"},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x2000, .label = "BASIC ROM", .rom = {"basic.901486-01.bin|basic.rom|901486-01.bin"}},
-    Slot<ROMChip>{.base_addr = 0xE000, .size_bytes = 0x2000, .label = "KERNAL ROM", .rom = {"kernal.901486-07.bin|kernal.rom|901486-07.bin"}},
+    Slot<chip::MOS2114>{.base_addr = 0x9400, .label = "Color RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0xA000, .size_bytes = 0x2000, .label = "Cartridge Area"},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x2000, .label = "BASIC ROM", .rom = {"basic.901486-01.bin|basic.rom|901486-01.bin"}},
+    Slot<chip::ROMChip>{.base_addr = 0xE000, .size_bytes = 0x2000, .label = "KERNAL ROM", .rom = {"kernal.901486-07.bin|kernal.rom|901486-07.bin"}},
     // Ports
     Slot<PortControlDB9>{.name = "Control Port", .port_number = 1, .default_device = "joystick"},
     Slot<PortIecSerial>{.name = "IEC Serial Bus", .is_bus = true, .default_device = "1541"},
@@ -121,7 +121,7 @@ inline constexpr auto kVIC20Manifest = make_manifest(
 inline constexpr size_t kVIC20ChipCount = decltype(kVIC20Manifest)::chip_count;
 
 // Slot indices for runtime override (constexpr lookup by factory pointer).
-inline constexpr size_t kVIC20_VicSlot = kVIC20Manifest.find<mos6561_t>();
+inline constexpr size_t kVIC20_VicSlot = kVIC20Manifest.find<chip::mos6561_t>();
 
 // Cart slot index (constexpr lookup by base address).
 inline constexpr size_t kVIC20_CartSlot = [] {
@@ -141,22 +141,22 @@ struct VIC20Board : Board<VIC20BusTraits::Spec> {
     ComponentTuple components_;
 
     // Chip aliases
-    MOS6502&            cpu      = std::get<0>(components_);
-    RAMChip&            ram0     = std::get<1>(components_);
-    RAMChip&            blk0     = std::get<2>(components_);
-    RAMChip&            ram1     = std::get<3>(components_);
-    RAMChip&            blk1     = std::get<4>(components_);
-    RAMChip&            blk2     = std::get<5>(components_);
-    RAMChip&            blk3     = std::get<6>(components_);
-    ROMChip&            charrom  = std::get<7>(components_);
-    mos6561_t&          vic      = std::get<8>(components_);
-    mos6522_t&          via1     = std::get<9>(components_);
-    mos6522_t&          via2     = std::get<10>(components_);
+    chip::MOS6502&            cpu      = std::get<0>(components_);
+    chip::RAMChip&            ram0     = std::get<1>(components_);
+    chip::RAMChip&            blk0     = std::get<2>(components_);
+    chip::RAMChip&            ram1     = std::get<3>(components_);
+    chip::RAMChip&            blk1     = std::get<4>(components_);
+    chip::RAMChip&            blk2     = std::get<5>(components_);
+    chip::RAMChip&            blk3     = std::get<6>(components_);
+    chip::ROMChip&            charrom  = std::get<7>(components_);
+    chip::mos6561_t&          vic      = std::get<8>(components_);
+    chip::mos6522_t&          via1     = std::get<9>(components_);
+    chip::mos6522_t&          via2     = std::get<10>(components_);
     vic20_io_decoder_t& io_dec   = std::get<11>(components_);
-    MOS2114&            colorram = std::get<12>(components_);
-    RAMChip&            cart     = std::get<13>(components_);
-    ROMChip&            basic    = std::get<14>(components_);
-    ROMChip&            kernal   = std::get<15>(components_);
+    chip::MOS2114&            colorram = std::get<12>(components_);
+    chip::RAMChip&            cart     = std::get<13>(components_);
+    chip::ROMChip&            basic    = std::get<14>(components_);
+    chip::ROMChip&            kernal   = std::get<15>(components_);
 
     // Port aliases
     PortControlDB9&     control_port    = std::get<16>(components_);
@@ -214,7 +214,7 @@ private:
     // VIC chip — polymorphic pointer, concrete type depends on PAL/NTSC config.
     // PAL: points to value-typed board_.vic (mos6561_t).
     // NTSC: points to heap-owned mos6560_t created by Board::create_chips().
-    vic_base_t* vic_ = nullptr;
+    chip::vic_base_t* vic_ = nullptr;
     
     // System state
     uint8_t expansion_flags_;        // Expansion RAM configuration

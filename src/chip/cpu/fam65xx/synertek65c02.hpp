@@ -11,6 +11,7 @@
 #include "chip/cpu/fam65xx/fam65xx_pin_layout.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // Synertek 65C02 — CMOS base (same flags as early WDC, different vendor)
@@ -70,3 +71,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::SYNERTEK_65C02Traits
     return create_synertek65c02_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

@@ -1,6 +1,7 @@
 #pragma once
 #include "chip/cpu/mc6809/mc6809.hpp"
 
+namespace chip::inline cpu {
 namespace mc6809 {
 
 inline constexpr MC6809Traits MotorolaMC6809Traits = {
@@ -17,3 +18,4 @@ using MotorolaMC6809 = mc6809_t<MotorolaMC6809Traits>;
 } // namespace mc6809
 
 using MotorolaMC6809 = mc6809::MotorolaMC6809;
+} // namespace chip::cpu

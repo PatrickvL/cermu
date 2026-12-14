@@ -5,7 +5,7 @@
 #include "devices/keyboard/commodore_keyboard_device.hpp"
 #include "core/device_registry.hpp"
 
-CommodoreKeyboardDevice::CommodoreKeyboardDevice(commodore_keyboard_t* keyboard)
+CommodoreKeyboardDevice::CommodoreKeyboardDevice(chip::commodore_keyboard_t* keyboard)
     : keyboard_(keyboard)
 {
     binding_.type  = HostInputType::KEYBOARD;

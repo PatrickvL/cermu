@@ -72,6 +72,7 @@
     REG(0x0A, WY,    "Window Y position")                                          \
     REG(0x0B, WX,    "Window X position")
 
+namespace chip::inline video {
 namespace gb_ppu {
     namespace reg {
         GB_PPU_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -724,3 +725,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

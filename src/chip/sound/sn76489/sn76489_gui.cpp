@@ -15,6 +15,7 @@
 #include "gui/global_chip_style.hpp"
 #endif
 
+namespace chip::inline sound {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -52,3 +53,4 @@ std::vector<PinSignalState> sn76489_t::get_layout_pin_states(ChipLayout& layout)
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::sound

@@ -97,6 +97,7 @@
     REG(35, R35_DISP_END,         "Display end")                            \
     REG(36, R36_DRAM_REFRESH,     "DRAM refresh rate")
 
+namespace chip::inline video {
 // --- Extract address constants ---
 namespace fam6845 {
 namespace reg {
@@ -462,3 +463,5 @@ struct crtc_t : public crtc_base_t {
         crtc_base_t::init();
     }
 };
+} // namespace chip::video
+using namespace chip::fam6845::reg;

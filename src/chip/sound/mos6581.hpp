@@ -9,7 +9,8 @@
 
 #include <cmath>
 
-struct AudioPort;  // Forward declaration for analog signal output
+struct AudioPort;
+namespace chip::inline sound {
 enum mos6581_pin_t {
     SID_PIN_CAP1A = 1, SID_PIN_VDD = 28,
     SID_PIN_CAP1B = 2, SID_PIN_AUDIO_OUT = 27,
@@ -542,3 +543,4 @@ private:
     uint32_t calculate_envelope_time_ms(voice_t* v, envelope_cycle_t cycle, uint8_t rate_index);
     
 };
+} // namespace chip::sound

@@ -59,6 +59,7 @@
       FLD(SLOT7_CTRL, ACTIVE_7, 0:0, "Active",        Flag, 0, 0) \
       FLD(SLOT7_CTRL, WPROT_7,  1:1, "Write protect", Flag, 0, 0)
 
+namespace chip::inline io {
 namespace kc85_mod {
 namespace reg {
     KC85_MOD_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -194,3 +195,4 @@ private:
     }
 #endif
 };
+} // namespace chip::io

@@ -19,7 +19,7 @@
 #include <memory>
 
 // BBC Micro bus is derived from 6502 — shares address, data, and control signals.
-#define BBC_BUS_DEFAULT_STATE (MOS6502::default_bus_state())
+#define BBC_BUS_DEFAULT_STATE (chip::MOS6502::default_bus_state())
 
 // =============================================================================
 // BBC Micro chip manifest — declarative memory layout
@@ -36,15 +36,15 @@
 
 inline constexpr auto kBBCMicroManifest = make_manifest(
     // Chips
-    Slot<MOS6502>{.label = "MOS 6502"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "RAM"},
-    Slot<ROMChip>{.base_addr = 0x8000, .size_bytes = 0x00040000, .label = "Paged ROM", .bank_size = 16384},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "MOS ROM", .rom = {"os12.rom|OS12.ROM|os.rom|OS-1.20.rom|MOS120.rom|bbc_os.rom|os1.2.rom"}},
-    Slot<mc6845_t>{.base_addr = 0xFE00, .addr_mask = 0xFFF8, .label = "MC6845 CRTC"},
-    Slot<sn76489_t>{.label = "SN76489 PSG"},
-    Slot<mos6522_t>{.base_addr = 0xFE40, .addr_mask = 0xFFF0, .label = "System VIA"},
-    Slot<mos6522_t>{.base_addr = 0xFE60, .addr_mask = 0xFFF0, .label = "User VIA"},
-    Slot<bbc_vidproc_t>{.base_addr = 0xFE20, .addr_mask = 0xFFF0, .label = "Video ULA"},
+    Slot<chip::MOS6502>{.label = "MOS 6502"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "RAM"},
+    Slot<chip::ROMChip>{.base_addr = 0x8000, .size_bytes = 0x00040000, .label = "Paged ROM", .bank_size = 16384},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "MOS ROM", .rom = {"os12.rom|OS12.ROM|os.rom|OS-1.20.rom|MOS120.rom|bbc_os.rom|os1.2.rom"}},
+    Slot<chip::mc6845_t>{.base_addr = 0xFE00, .addr_mask = 0xFFF8, .label = "MC6845 CRTC"},
+    Slot<chip::sn76489_t>{.label = "SN76489 PSG"},
+    Slot<chip::mos6522_t>{.base_addr = 0xFE40, .addr_mask = 0xFFF0, .label = "System VIA"},
+    Slot<chip::mos6522_t>{.base_addr = 0xFE60, .addr_mask = 0xFFF0, .label = "User VIA"},
+    Slot<chip::bbc_vidproc_t>{.base_addr = 0xFE20, .addr_mask = 0xFFF0, .label = "Video ULA"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortUserPort>{.name = "User Port"},
@@ -62,15 +62,15 @@ struct BBCMicroBoard : Board<BBCMicroBusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    MOS6502&       m6502     = std::get<0>(components_);
-    RAMChip&       ram       = std::get<1>(components_);
-    ROMChip&       paged_rom = std::get<2>(components_);
-    ROMChip&       os_rom    = std::get<3>(components_);
-    mc6845_t&      crtc      = std::get<4>(components_);
-    sn76489_t&     psg       = std::get<5>(components_);
-    mos6522_t&     sys_via   = std::get<6>(components_);
-    mos6522_t&     user_via  = std::get<7>(components_);
-    bbc_vidproc_t& vidproc   = std::get<8>(components_);
+    chip::MOS6502&       m6502     = std::get<0>(components_);
+    chip::RAMChip&       ram       = std::get<1>(components_);
+    chip::ROMChip&       paged_rom = std::get<2>(components_);
+    chip::ROMChip&       os_rom    = std::get<3>(components_);
+    chip::mc6845_t&      crtc      = std::get<4>(components_);
+    chip::sn76489_t&     psg       = std::get<5>(components_);
+    chip::mos6522_t&     sys_via   = std::get<6>(components_);
+    chip::mos6522_t&     user_via  = std::get<7>(components_);
+    chip::bbc_vidproc_t& vidproc   = std::get<8>(components_);
 
     // Port aliases
     PortCassette&       cassette_port  = std::get<9>(components_);
@@ -137,7 +137,7 @@ public:
 private:
     // Audio thread — SN76489 synthesis runs off the emulation thread
     AudioThread audio_thread_;
-    std::unique_ptr<WriteOnlySynthAdapter<sn76489_t>> psg_adapter_;
+    std::unique_ptr<WriteOnlySynthAdapter<chip::sn76489_t>> psg_adapter_;
     std::unique_ptr<AudioPort> audio_port_;  // Audio signal output
 
     // ── MemoryBus — declarative setup via chip manifest ──────────────────

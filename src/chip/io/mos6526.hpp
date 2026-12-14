@@ -10,6 +10,7 @@
 
 #include "utils/shift_register.hpp" // For delay line implementation
 
+namespace chip::inline io {
 // CIA MOS 6526 DIP has 40 pins; Pinout :
 enum mos6526_pin_t {
     PIN_VSS = 1, PIN_CNT = 40,
@@ -361,6 +362,7 @@ namespace MOS6526 {
         inline constexpr uint32_t B = 1;
     } // namespace cia_detail
 }
+} // namespace chip::io
 
 // Note: implementation files should add their own using-directives:
 //   using namespace MOS6526;

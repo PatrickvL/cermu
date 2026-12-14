@@ -27,6 +27,7 @@
  * @param buf_size Size of output buffer
  * @return         Instruction length in bytes (1-4)
  */
+namespace chip::inline cpu {
 int z80_disassemble(uint16_t pc, const uint8_t* memory, char* buffer, size_t buf_size);
 
 /**
@@ -50,3 +51,4 @@ int z80_disassemble_monitor(uint16_t pc, const uint8_t* memory, char* buffer, si
  * @return         Instruction length in bytes (1-4)
  */
 int z80_instruction_length(const uint8_t* memory);
+} // namespace chip::cpu

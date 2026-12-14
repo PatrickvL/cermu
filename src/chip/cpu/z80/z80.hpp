@@ -65,6 +65,7 @@
 // Opcode table generation — self-contained with own namespace wrapper
 #include "chip/cpu/z80/z80_opcode_tables.inc.hpp"
 
+namespace chip::inline cpu {
 namespace z80 {
 
 // ============================================================================
@@ -1602,3 +1603,4 @@ private:
 };
 
 } // namespace z80
+} // namespace chip::cpu

@@ -8,6 +8,7 @@
 
 #include <cstdint>
 
+namespace chip::inline cpu {
 namespace z80 {
 
 // ============================================================================
@@ -88,3 +89,4 @@ enum class IntMode : uint8_t {
 };
 
 } // namespace z80
+} // namespace chip::cpu

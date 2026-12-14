@@ -11,6 +11,7 @@
 
 #include <cstdint>
 
+namespace chip::inline cpu {
 namespace m680x0 {
 
 // ============================================================================
@@ -133,3 +134,4 @@ inline constexpr uint8_t instr_condition(uint16_t opcode) {
 }
 
 } // namespace m680x0
+} // namespace chip::cpu

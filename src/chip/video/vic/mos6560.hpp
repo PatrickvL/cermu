@@ -9,6 +9,7 @@
 
 #include "chip/video/vic/vic_common.hpp"
 
+namespace chip::inline video {
 inline constexpr VicTraits MOS6560_traits = {
     .chip_name       = "MOS6560 NTSC",
     .chip_id         = "MOS6560",
@@ -20,3 +21,4 @@ inline constexpr VicTraits MOS6560_traits = {
 };
 
 using mos6560_t = vic_t<MOS6560_traits>;
+} // namespace chip::video

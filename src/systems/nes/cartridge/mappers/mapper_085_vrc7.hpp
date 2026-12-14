@@ -31,7 +31,7 @@
 namespace nes_system {
 
 // VRC7 traits — stripped-down OPLL with 6 channels, no rhythm
-inline constexpr YMTraits VRC7_Traits = {
+inline constexpr chip::YMTraits VRC7_Traits = {
     .vendor               = "Konami",
     .chip_id              = "VRC7",
     .display_name         = "Konami VRC7 (OPLL)",
@@ -63,13 +63,13 @@ private:
     mapper_helpers::VRCIRQ irq_;
 
     // VRC7 FM expansion audio — 6-channel OPLL with Konami custom patches
-    ym_fm_t<VRC7_Traits> fm_;
+    chip::ym_fm_t<VRC7_Traits> fm_;
     uint8_t fm_reg_select_ = 0;
     uint16_t fm_divider_ = 0;
 
 public:
     Mapper085(uint8_t /*prgBanks*/, uint8_t /*chrBanks*/) {
-        fm_.set_opll_rom_patches(opll_patches::VRC7_ROM);
+        fm_.set_opll_rom_patches(chip::opll_patches::VRC7_ROM);
     }
 
     void reset() override {
@@ -78,7 +78,7 @@ public:
         mirror_mode_ = header_mirror_;
         irq_.reset();
         fm_.reset();
-        fm_.set_opll_rom_patches(opll_patches::VRC7_ROM);
+        fm_.set_opll_rom_patches(chip::opll_patches::VRC7_ROM);
         fm_reg_select_ = 0;
         fm_divider_ = 0;
     }

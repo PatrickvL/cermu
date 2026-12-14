@@ -7,6 +7,7 @@
 #include "chip/io/mk68901/mk68901.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline io {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* mk68901_t::create_chip_layout() const {
@@ -50,3 +51,4 @@ std::vector<PinSignalState> mk68901_t::get_layout_pin_states(ChipLayout& layout)
 }
 
 #endif
+} // namespace chip::io

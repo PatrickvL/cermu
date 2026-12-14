@@ -18,6 +18,7 @@
 
 // ── Helper: read big-endian word from memory ────────────────────
 
+namespace chip::inline cpu {
 static inline uint16_t read_word(const uint8_t* p) {
     return static_cast<uint16_t>((p[0] << 8) | p[1]);
 }
@@ -1004,3 +1005,4 @@ int m68k_instruction_length(uint32_t /*pc*/, const uint8_t* memory) {
     if (!memory) return 2;
     return length_only(memory);
 }
+} // namespace chip::cpu

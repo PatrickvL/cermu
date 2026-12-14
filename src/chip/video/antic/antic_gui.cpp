@@ -7,6 +7,7 @@
 #include "chip/video/antic/antic.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* antic_t::create_chip_layout() const {
@@ -46,3 +47,4 @@ std::vector<PinSignalState> antic_t::get_layout_pin_states(ChipLayout& layout) {
 }
 
 #endif
+} // namespace chip::video

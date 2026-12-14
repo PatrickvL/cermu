@@ -52,7 +52,7 @@
 #include "../src/chip/cpu/m680x0/mc68010.hpp"
 #include "../src/chip/cpu/m680x0/mc68020.hpp"
 
-using namespace m680x0;
+using namespace chip::m680x0;
 
 namespace fs = std::filesystem;
 
@@ -494,7 +494,7 @@ public:
         cpu.set(SSP, s->ssp);
 
         // A7 depends on supervisor mode: if S bit set, A7 = SSP; else A7 = USP
-        if (s->sr & m680x0::SRBits::S) {
+        if (s->sr & chip::m680x0::SRBits::S) {
             cpu.set_reg_a(7, s->ssp);
         } else {
             cpu.set_reg_a(7, s->usp);
@@ -1218,12 +1218,12 @@ int main(int argc, char* argv[]) {
 
     // Dispatch to the selected processor variant
     if (processor == "mc68000" || processor == "68000") {
-        return run_all_tests<MC68000>(test_paths, opcode_filter, num_workers, "Motorola MC68000");
+        return run_all_tests<chip::MC68000>(test_paths, opcode_filter, num_workers, "Motorola MC68000");
     } else if (processor == "mc68010" || processor == "68010") {
-        return run_all_tests<m680x0::m680x0_t<m680x0::MC68010Traits>>(
+        return run_all_tests<chip::m680x0::m680x0_t<chip::m680x0::MC68010Traits>>(
             test_paths, opcode_filter, num_workers, "Motorola MC68010");
     } else if (processor == "mc68020" || processor == "68020") {
-        return run_all_tests<m680x0::m680x0_t<m680x0::MC68020Traits>>(
+        return run_all_tests<chip::m680x0::m680x0_t<chip::m680x0::MC68020Traits>>(
             test_paths, opcode_filter, num_workers, "Motorola MC68020");
     } else {
         std::cout << "ERROR: Unknown processor variant: " << processor << "\n";

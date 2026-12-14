@@ -19,14 +19,14 @@
 #include "systems/commodore/prg_content_analysis.hpp"
 
 // Forward declarations
-static KeyboardMapper* create_c16_keyboard_mapper(commodore_keyboard_t* keyboard);
+static KeyboardMapper* create_c16_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
 #include <cctype>
 #include <algorithm>
 
-using namespace ted::reg;
+using namespace chip::ted::reg;
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -444,7 +444,7 @@ const SystemDescriptor& Commodore264System<V>::static_descriptor() {
         formats,
         create_hardware_traits(),
         probe_file_static,
-        "Commodore", 1984, fam65xx::CSG7501Traits.display_name, SystemType::Home
+        "Commodore", 1984, chip::fam65xx::CSG7501Traits.display_name, SystemType::Home
     };
     return desc;
 }
@@ -504,7 +504,7 @@ bool Commodore264System<V>::initialize() {
     // TED is a value member of board_ — configure via two-phase init.
     {
         bool is_pal_region = (config_.region_option_index <= 0);
-        ted7360_desc_t ted_desc = {};
+        chip::ted7360_desc_t ted_desc = {};
         ted_desc.is_pal = is_pal_region;
         ted_desc.keyboard_scan = ted_keyboard_scan;
         ted_desc.keyboard_user_data = this;
@@ -568,7 +568,7 @@ bool Commodore264System<V>::initialize() {
     bus_state_ = C264_BUS_DEFAULT_STATE;
     
     // Create keyboard matrix (8x8, scanned by TED)
-    keyboard_ = new commodore_keyboard_t();
+    keyboard_ = new chip::commodore_keyboard_t();
     if (!keyboard_->init(&c16_keyboard_config)) {
         delete keyboard_;
         keyboard_ = nullptr;
@@ -708,7 +708,7 @@ void Commodore264System<V>::tick() {
         BUS_CLR_BIT(s, BUS_RDY_BIT);
     
     // PHASE 2: CPU PHI2
-    s = board_.csg7501.tick<CSG7501::Phase::PHI2>(s);
+    s = board_.csg7501.tick<chip::CSG7501::Phase::PHI2>(s);
     
     // PHASE 3: Address decode + flat-mem service + MMIO self-dispatch
     s = bus_.resolve(s);
@@ -754,7 +754,7 @@ void Commodore264System<V>::tick() {
     }
 
     // PHASE 4: CPU PHI1
-    s = board_.csg7501.tick<CSG7501::Phase::PHI1>(s);
+    s = board_.csg7501.tick<chip::CSG7501::Phase::PHI1>(s);
     
     // =========================================================================
     // PHASE 4.5: Cycle-accurate IEC drive integration
@@ -979,7 +979,7 @@ bool Commodore264System<V>::load_roms() {
 // mask 0x3FFF so all accesses wrap to the first 16KB of the 64KB buffer.
 template<C264SeriesVariant V>
 void Commodore264System<V>::setup_ram_mirroring() {
-    constexpr size_t kRamBase = kC264Manifest.base_id(kC264Manifest.find<RAMChip>(), 8);
+    constexpr size_t kRamBase = kC264Manifest.base_id(kC264Manifest.find<chip::RAMChip>(), 8);
 
     // Update chip_info_ address mask to reflect actual RAM size.
     // 16KB: mask = 0x3FFF → hardware address mirroring.
@@ -1127,9 +1127,9 @@ uint8_t Commodore264System<V>::ted_mem_read(void* user_data, uint16_t address) {
 template<C264SeriesVariant V>
 void Commodore264System<V>::ted_banking_changed(void* user_data, uint8_t changes) {
     auto* sys = static_cast<Commodore264System<V>*>(user_data);
-    if (changes & TED_BANK_ROM_LATCH)
+    if (changes & chip::TED_BANK_ROM_LATCH)
         sys->apply_cpu_banking();
-    if (changes & TED_BANK_VIDEO_ROMSEL)
+    if (changes & chip::TED_BANK_VIDEO_ROMSEL)
         sys->apply_ted_video_banking();
 }
 
@@ -1169,7 +1169,7 @@ REGISTER_SYSTEM(C116System::static_descriptor(), []() {
 // Keyboard mapper factory
 // ============================================================================
 
-static KeyboardMapper* create_c16_keyboard_mapper(commodore_keyboard_t* keyboard) {
+static KeyboardMapper* create_c16_keyboard_mapper(chip::commodore_keyboard_t* keyboard) {
     KeyboardMapper* mapper = new KeyboardMapper();
     mapper->set_guest_keyboard(keyboard);
     mapper->build_character_map_from_matrix(&c16_keyboard_config);

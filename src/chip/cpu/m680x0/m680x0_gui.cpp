@@ -19,6 +19,7 @@
 #include <imgui.h>
 #endif
 
+namespace chip::inline cpu {
 namespace m680x0 {
 
 // ════════════════════════════════════════════════════════════════════
@@ -262,3 +263,4 @@ template void                        m680x0_t<MC68020Traits>::render_debug_conte
 #endif // CERMU_HAS_GUI
 
 } // namespace m680x0
+} // namespace chip::cpu

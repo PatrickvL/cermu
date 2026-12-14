@@ -60,7 +60,7 @@ static SystemDescriptor sg1000_descriptor = {
     nullptr,
     create_sg1000_hardware_traits<SG1000Variant::SG1000>(),
     nullptr,
-    "Sega", 1983, z80::ZilogZ80ATraits.display_name, SystemType::Console
+    "Sega", 1983, chip::z80::ZilogZ80ATraits.display_name, SystemType::Console
 };
 
 static SystemDescriptor sc3000_descriptor = {
@@ -70,7 +70,7 @@ static SystemDescriptor sc3000_descriptor = {
     nullptr,
     create_sg1000_hardware_traits<SG1000Variant::SC3000>(),
     nullptr,
-    "Sega", 1983, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Sega", 1983, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -244,10 +244,10 @@ bus_state_t SegaSG1000System<V>::io_tick(bus_state_t pins) {
         BUS_SET_ADDR(vdp_bus, 0);  // port 0 = data
         BUS_SET_DATA(vdp_bus, BUS_GET_DATA(pins));
         if (is_read) {
-            vdp_bus = TMS9918A::port_read(&board_.vdp, vdp_bus);
+            vdp_bus = chip::TMS9918A::port_read(&board_.vdp, vdp_bus);
             BUS_SET_DATA(pins, BUS_GET_DATA(vdp_bus));
         } else {
-            TMS9918A::port_write(&board_.vdp, vdp_bus);
+            chip::TMS9918A::port_write(&board_.vdp, vdp_bus);
         }
         return pins;
     }
@@ -258,10 +258,10 @@ bus_state_t SegaSG1000System<V>::io_tick(bus_state_t pins) {
         BUS_SET_ADDR(vdp_bus, 1);  // port 1 = control/status
         BUS_SET_DATA(vdp_bus, BUS_GET_DATA(pins));
         if (is_read) {
-            vdp_bus = TMS9918A::port_read(&board_.vdp, vdp_bus);
+            vdp_bus = chip::TMS9918A::port_read(&board_.vdp, vdp_bus);
             BUS_SET_DATA(pins, BUS_GET_DATA(vdp_bus));
         } else {
-            TMS9918A::port_write(&board_.vdp, vdp_bus);
+            chip::TMS9918A::port_write(&board_.vdp, vdp_bus);
         }
         return pins;
     }

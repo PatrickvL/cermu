@@ -1,5 +1,6 @@
 #include "chip/video/kc85_video/kc85_video.hpp"
 
+namespace chip::inline video {
 using namespace kc85_video_constants;
 
 // ============================================================================
@@ -123,3 +124,4 @@ void KC85VideoGenerator::render_frame() {
     }
     drive_video_out();
 }
+} // namespace chip::video

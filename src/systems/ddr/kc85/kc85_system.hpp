@@ -30,7 +30,7 @@
 #include <cstdint>
 #include <vector>
 
-#define KC85_BUS_DEFAULT_STATE (U880::default_bus_state())
+#define KC85_BUS_DEFAULT_STATE (chip::U880::default_bus_state())
 
 // ── Variants ─────────────────────────────────────────────────────────────
 enum class KC85Variant { KC85_2, KC85_3, KC85_4 };
@@ -71,14 +71,14 @@ enum class KC85Variant { KC85_2, KC85_3, KC85_4 };
 //
 inline constexpr auto kKC852Manifest = make_manifest(
     // Chips
-    Slot<U880>{.base_addr = 0, .label = "U880"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 16384, .label = "RAM"},
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 16384, .label = "IRM", .overlay_group = 1},
-    Slot<ROMChip>{.base_addr = 0xE000, .size_bytes = 8192, .label = "CAOS ROM", .overlay_group = 2, .rom = {"caos.rom|CAOS.ROM"}},
-    Slot<z80_pio_t>{.base_addr = 0x0088, .addr_mask = 0x00FC, .label = "U855 PIO #1"},
-    Slot<z80_pio_t>{.base_addr = 0, .label = "U855 PIO #2"},
-    Slot<z80_ctc_t>{.base_addr = 0x008C, .addr_mask = 0x00FC, .label = "U857 CTC"},
-    Slot<kc85_module_system_t>{.base_addr = 0x0080, .label = "Module System"},
+    Slot<chip::U880>{.base_addr = 0, .label = "U880"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 16384, .label = "RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 16384, .label = "IRM", .overlay_group = 1},
+    Slot<chip::ROMChip>{.base_addr = 0xE000, .size_bytes = 8192, .label = "CAOS ROM", .overlay_group = 2, .rom = {"caos.rom|CAOS.ROM"}},
+    Slot<chip::z80_pio_t>{.base_addr = 0x0088, .addr_mask = 0x00FC, .label = "U855 PIO #1"},
+    Slot<chip::z80_pio_t>{.base_addr = 0, .label = "U855 PIO #2"},
+    Slot<chip::z80_ctc_t>{.base_addr = 0x008C, .addr_mask = 0x00FC, .label = "U857 CTC"},
+    Slot<chip::kc85_module_system_t>{.base_addr = 0x0080, .label = "Module System"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Module Slot"},
@@ -87,15 +87,15 @@ inline constexpr auto kKC852Manifest = make_manifest(
 
 inline constexpr auto kKC853Manifest = make_manifest(
     // Chips
-    Slot<U880>{.base_addr = 0, .label = "U880"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 16384, .label = "RAM"},
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 16384, .label = "IRM", .overlay_group = 1},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 8192, .label = "BASIC ROM", .overlay_group = 2, .rom = {"basic.rom|BASIC.ROM"}},
-    Slot<ROMChip>{.base_addr = 0xE000, .size_bytes = 8192, .label = "CAOS ROM", .overlay_group = 3, .rom = {"caos.rom|CAOS.ROM"}},
-    Slot<z80_pio_t>{.base_addr = 0x0088, .addr_mask = 0x00FC, .label = "U855 PIO #1"},
-    Slot<z80_pio_t>{.base_addr = 0, .label = "U855 PIO #2"},
-    Slot<z80_ctc_t>{.base_addr = 0x008C, .addr_mask = 0x00FC, .label = "U857 CTC"},
-    Slot<kc85_module_system_t>{.base_addr = 0x0080, .label = "Module System"},
+    Slot<chip::U880>{.base_addr = 0, .label = "U880"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 16384, .label = "RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 16384, .label = "IRM", .overlay_group = 1},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 8192, .label = "BASIC ROM", .overlay_group = 2, .rom = {"basic.rom|BASIC.ROM"}},
+    Slot<chip::ROMChip>{.base_addr = 0xE000, .size_bytes = 8192, .label = "CAOS ROM", .overlay_group = 3, .rom = {"caos.rom|CAOS.ROM"}},
+    Slot<chip::z80_pio_t>{.base_addr = 0x0088, .addr_mask = 0x00FC, .label = "U855 PIO #1"},
+    Slot<chip::z80_pio_t>{.base_addr = 0, .label = "U855 PIO #2"},
+    Slot<chip::z80_ctc_t>{.base_addr = 0x008C, .addr_mask = 0x00FC, .label = "U857 CTC"},
+    Slot<chip::kc85_module_system_t>{.base_addr = 0x0080, .label = "Module System"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Module Slot"},
@@ -104,16 +104,16 @@ inline constexpr auto kKC853Manifest = make_manifest(
 
 inline constexpr auto kKC854Manifest = make_manifest(
     // Chips
-    Slot<U880>{.base_addr = 0, .label = "U880"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "RAM"},
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 65536, .label = "IRM", .bank_size = 16384, .effective_size = 16384},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 8192, .label = "BASIC ROM", .overlay_group = 1, .rom = {"basic.rom|BASIC.ROM"}},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 4096, .label = "CAOS-C ROM", .overlay_group = 3, .rom = {"caos_c.rom|CAOS_C.ROM", true}},
-    Slot<ROMChip>{.base_addr = 0xE000, .size_bytes = 8192, .label = "CAOS ROM", .overlay_group = 2, .rom = {"caos.rom|CAOS.ROM"}},
-    Slot<z80_pio_t>{.base_addr = 0x0088, .addr_mask = 0x00FC, .label = "U855 PIO #1"},
-    Slot<z80_pio_t>{.base_addr = 0, .label = "U855 PIO #2"},
-    Slot<z80_ctc_t>{.base_addr = 0x008C, .addr_mask = 0x00FC, .label = "U857 CTC"},
-    Slot<kc85_module_system_t>{.base_addr = 0x0080, .label = "Module System"},
+    Slot<chip::U880>{.base_addr = 0, .label = "U880"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 65536, .label = "IRM", .bank_size = 16384, .effective_size = 16384},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 8192, .label = "BASIC ROM", .overlay_group = 1, .rom = {"basic.rom|BASIC.ROM"}},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 4096, .label = "CAOS-C ROM", .overlay_group = 3, .rom = {"caos_c.rom|CAOS_C.ROM", true}},
+    Slot<chip::ROMChip>{.base_addr = 0xE000, .size_bytes = 8192, .label = "CAOS ROM", .overlay_group = 2, .rom = {"caos.rom|CAOS.ROM"}},
+    Slot<chip::z80_pio_t>{.base_addr = 0x0088, .addr_mask = 0x00FC, .label = "U855 PIO #1"},
+    Slot<chip::z80_pio_t>{.base_addr = 0, .label = "U855 PIO #2"},
+    Slot<chip::z80_ctc_t>{.base_addr = 0x008C, .addr_mask = 0x00FC, .label = "U857 CTC"},
+    Slot<chip::kc85_module_system_t>{.base_addr = 0x0080, .label = "Module System"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Module Slot"},
@@ -182,14 +182,14 @@ struct KC85Board2 : Board<BSpec> {
     using ComponentTuple = decltype(kKC852Manifest)::component_tuple;
     ComponentTuple components_;
 
-    U880&                 z80       = std::get<0>(components_);
-    RAMChip&              ram       = std::get<1>(components_);
-    RAMChip&              irm       = std::get<2>(components_);
-    ROMChip&              caos_rom  = std::get<3>(components_);
-    z80_pio_t&            pio1      = std::get<4>(components_);
-    z80_pio_t&            pio2      = std::get<5>(components_);
-    z80_ctc_t&            ctc       = std::get<6>(components_);
-    kc85_module_system_t& modules   = std::get<7>(components_);
+    chip::U880&                 z80       = std::get<0>(components_);
+    chip::RAMChip&              ram       = std::get<1>(components_);
+    chip::RAMChip&              irm       = std::get<2>(components_);
+    chip::ROMChip&              caos_rom  = std::get<3>(components_);
+    chip::z80_pio_t&            pio1      = std::get<4>(components_);
+    chip::z80_pio_t&            pio2      = std::get<5>(components_);
+    chip::z80_ctc_t&            ctc       = std::get<6>(components_);
+    chip::kc85_module_system_t& modules   = std::get<7>(components_);
 
     PortCassette&       cassette_port  = std::get<8>(components_);
     PortExpansion&      expansion_port = std::get<9>(components_);
@@ -206,15 +206,15 @@ struct KC85Board3 : Board<BSpec> {
     using ComponentTuple = decltype(kKC853Manifest)::component_tuple;
     ComponentTuple components_;
 
-    U880&                 z80        = std::get<0>(components_);
-    RAMChip&              ram        = std::get<1>(components_);
-    RAMChip&              irm        = std::get<2>(components_);
-    ROMChip&              basic_rom  = std::get<3>(components_);
-    ROMChip&              caos_rom   = std::get<4>(components_);
-    z80_pio_t&            pio1       = std::get<5>(components_);
-    z80_pio_t&            pio2       = std::get<6>(components_);
-    z80_ctc_t&            ctc        = std::get<7>(components_);
-    kc85_module_system_t& modules    = std::get<8>(components_);
+    chip::U880&                 z80        = std::get<0>(components_);
+    chip::RAMChip&              ram        = std::get<1>(components_);
+    chip::RAMChip&              irm        = std::get<2>(components_);
+    chip::ROMChip&              basic_rom  = std::get<3>(components_);
+    chip::ROMChip&              caos_rom   = std::get<4>(components_);
+    chip::z80_pio_t&            pio1       = std::get<5>(components_);
+    chip::z80_pio_t&            pio2       = std::get<6>(components_);
+    chip::z80_ctc_t&            ctc        = std::get<7>(components_);
+    chip::kc85_module_system_t& modules    = std::get<8>(components_);
 
     PortCassette&       cassette_port  = std::get<9>(components_);
     PortExpansion&      expansion_port = std::get<10>(components_);
@@ -231,16 +231,16 @@ struct KC85Board4 : Board<BSpec> {
     using ComponentTuple = decltype(kKC854Manifest)::component_tuple;
     ComponentTuple components_;
 
-    U880&                 z80        = std::get<0>(components_);
-    RAMChip&              ram        = std::get<1>(components_);
-    RAMChip&              irm        = std::get<2>(components_);
-    ROMChip&              basic_rom  = std::get<3>(components_);
-    ROMChip&              caos_c_rom = std::get<4>(components_);
-    ROMChip&              caos_rom   = std::get<5>(components_);
-    z80_pio_t&            pio1       = std::get<6>(components_);
-    z80_pio_t&            pio2       = std::get<7>(components_);
-    z80_ctc_t&            ctc        = std::get<8>(components_);
-    kc85_module_system_t& modules    = std::get<9>(components_);
+    chip::U880&                 z80        = std::get<0>(components_);
+    chip::RAMChip&              ram        = std::get<1>(components_);
+    chip::RAMChip&              irm        = std::get<2>(components_);
+    chip::ROMChip&              basic_rom  = std::get<3>(components_);
+    chip::ROMChip&              caos_c_rom = std::get<4>(components_);
+    chip::ROMChip&              caos_rom   = std::get<5>(components_);
+    chip::z80_pio_t&            pio1       = std::get<6>(components_);
+    chip::z80_pio_t&            pio2       = std::get<7>(components_);
+    chip::z80_ctc_t&            ctc        = std::get<8>(components_);
+    chip::kc85_module_system_t& modules    = std::get<9>(components_);
 
     PortCassette&       cassette_port  = std::get<10>(components_);
     PortExpansion&      expansion_port = std::get<11>(components_);
@@ -296,12 +296,12 @@ public:
 
 private:
     // ── Chips (value-typed via Board Chips) ────────────────────────────
-    kc85_module_system_t* modules_ = nullptr; // Expansion module slot controller — owned by board_
+    chip::kc85_module_system_t* modules_ = nullptr; // Expansion module slot controller — owned by board_
 
     // ── Memory — owned by Board, accessed via chip_as<>() ────────────
-    ROMChip* basic_rom_chip_ = nullptr;   // KC85/3, /4 only
-    ROMChip* caos_rom_chip_  = nullptr;
-    RAMChip* irm_chip_       = nullptr;   // Image RAM (video memory)
+    chip::ROMChip* basic_rom_chip_ = nullptr;   // KC85/3, /4 only
+    chip::ROMChip* caos_rom_chip_  = nullptr;
+    chip::RAMChip* irm_chip_       = nullptr;   // Image RAM (video memory)
 
     // ── MemoryBus — declarative setup via chip manifest ──────────────────
     using BT  = KC85BusTraits<V>;
@@ -313,14 +313,14 @@ private:
 
     // ── Display ──────────────────────────────────────────────────────────
     std::unique_ptr<CompositeVideoPort> video_port_;  // Video output
-    KC85VideoGenerator video_gen_;                    // Video generation circuitry
+    chip::KC85VideoGenerator video_gen_;                    // Video generation circuitry
 
     // ── Keyboard ─────────────────────────────────────────────────────────
     uint8_t keyboard_matrix_[kc85_constants::KEYBOARD_ROWS] = {};
     uint8_t cur_key_code_   = 0;     // Most recently pressed KC85 key code
     uint32_t key_sticky_count_ = 0;  // Frames remaining for key "hold"
     KC85KeyboardMode kbd_mode_ = KC85KeyboardMode::MEMORY_INJECT;
-    KeyboardEncoder kbd_encoder_;    // U807 serial keyboard encoder (SERIAL_PIO mode)
+    chip::KeyboardEncoder kbd_encoder_;    // U807 serial keyboard encoder (SERIAL_PIO mode)
 
     // Reverse KTAB: keycode → scancode lookup (built from CAOS ROM at runtime)
     uint8_t reverse_ktab_[256] = {};

@@ -34,6 +34,8 @@ namespace nes_system {
     class Cartridge;
 }
 
+namespace chip::inline video {
+
 // PPU timing constants — worst-case (PAL) frame dimensions for buffer sizing.
 inline constexpr uint32_t NES_PPU_DOTS_PER_SCANLINE = 341;
 inline constexpr uint32_t NES_PPU_TOTAL_SCANLINES_PAL = 312;
@@ -92,7 +94,7 @@ namespace reg {
 } // namespace reg
 } // namespace nes_ppu
 
-namespace nes_system {
+namespace nes_ppu {
 
 using namespace nes_ppu::reg;
 
@@ -399,7 +401,7 @@ public:
     ppu_bus_state_t clock(ppu_bus_state_t ppu_bus);
 
     // Connect cartridge for CHR data access and mapper interaction
-    void connect_cartridge(Cartridge* cartridge);
+    void connect_cartridge(nes_system::Cartridge* cartridge);
 
     // Connect bus for page-pointer VRAM access and CIRAM pointer
     void connect_bus(nes_bus::nes_bus_t* bus) {
@@ -418,7 +420,7 @@ public:
     }
 
 private:
-    Cartridge* cart_ = nullptr;
+    nes_system::Cartridge* cart_ = nullptr;
     nes_bus::nes_bus_t* bus_ptr_ = nullptr;   // Page-pointer bus for VRAM reads
 
     // CPU data bus helpers — model the capacitive retention on the
@@ -579,4 +581,5 @@ private:
 // can inline clock() and helpers into the system tick loop.
 #include "chip/video/nes_ppu/nes_ppu_clock.inl"
 
-} // namespace nes_system
+} // namespace nes_ppu
+} // namespace chip::video

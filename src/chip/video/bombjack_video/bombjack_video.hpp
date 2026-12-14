@@ -32,6 +32,7 @@
 #include <cstdint>
 #include <cstring>
 
+namespace chip::inline video {
 namespace bombjack_video_constants {
     inline constexpr int WIDTH       = 256;
     inline constexpr int HEIGHT      = 224;
@@ -108,3 +109,4 @@ private:
 
     uint8_t pixel_buf_[WIDTH * HEIGHT] = {};
 };
+} // namespace chip::video

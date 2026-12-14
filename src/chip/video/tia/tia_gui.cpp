@@ -11,8 +11,10 @@
 #include "chip/video/tia/tia.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 using namespace tia_w::reg;
 using namespace tia_r::reg;
+} // namespace chip::video
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -46,6 +48,7 @@ using namespace tia_r::reg;
 //   Pin 20: BLK           Pin 21: CSYNC
 //
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -185,3 +188,4 @@ std::vector<PinSignalState> tia_t::get_layout_pin_states(ChipLayout& layout) {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

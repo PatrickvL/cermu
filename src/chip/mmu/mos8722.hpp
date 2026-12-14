@@ -27,6 +27,7 @@
 // 8722 MMU register map
 // ============================================================================
 
+namespace chip::inline mmu {
 namespace mos8722 {
 
 // Register offsets within the $D500 I/O window
@@ -494,3 +495,4 @@ private:
     }
 #endif
 };
+} // namespace chip::mmu

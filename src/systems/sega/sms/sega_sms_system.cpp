@@ -64,7 +64,7 @@ static SystemDescriptor sms_descriptor = {
     nullptr,
     create_sms_hardware_traits(),
     nullptr,
-    "Sega", 1986, z80::ZilogZ80ATraits.display_name, SystemType::Console
+    "Sega", 1986, chip::z80::ZilogZ80ATraits.display_name, SystemType::Console
 };
 
 // ============================================================================
@@ -245,10 +245,10 @@ bus_state_t SegaSMSSystem::io_tick(bus_state_t pins) {
         BUS_SET_ADDR(vdp_bus, 0);  // port 0 = data
         BUS_SET_DATA(vdp_bus, BUS_GET_DATA(pins));
         if (is_read) {
-            vdp_bus = SEGA_315_5124::port_read(&board_.vdp, vdp_bus);
+            vdp_bus = chip::SEGA_315_5124::port_read(&board_.vdp, vdp_bus);
             BUS_SET_DATA(pins, BUS_GET_DATA(vdp_bus));
         } else {
-            SEGA_315_5124::port_write(&board_.vdp, vdp_bus);
+            chip::SEGA_315_5124::port_write(&board_.vdp, vdp_bus);
         }
         return pins;
     }
@@ -259,10 +259,10 @@ bus_state_t SegaSMSSystem::io_tick(bus_state_t pins) {
         BUS_SET_ADDR(vdp_bus, 1);  // port 1 = control/status
         BUS_SET_DATA(vdp_bus, BUS_GET_DATA(pins));
         if (is_read) {
-            vdp_bus = SEGA_315_5124::port_read(&board_.vdp, vdp_bus);
+            vdp_bus = chip::SEGA_315_5124::port_read(&board_.vdp, vdp_bus);
             BUS_SET_DATA(pins, BUS_GET_DATA(vdp_bus));
         } else {
-            SEGA_315_5124::port_write(&board_.vdp, vdp_bus);
+            chip::SEGA_315_5124::port_write(&board_.vdp, vdp_bus);
         }
         return pins;
     }

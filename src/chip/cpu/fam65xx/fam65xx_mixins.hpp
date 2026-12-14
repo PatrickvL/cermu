@@ -16,6 +16,7 @@
 #include <cstdio>          // For printf in debug output
 #include <type_traits>
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // ============================================================================
@@ -268,3 +269,4 @@ using apu_base_t = std::conditional_t<Traits.peripheral.has_sound(),
                                       apu_mixin_t<Traits>, empty_apu_mixin_t>;
 
 } // namespace fam65xx
+} // namespace chip::cpu

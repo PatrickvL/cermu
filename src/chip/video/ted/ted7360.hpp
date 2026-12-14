@@ -39,6 +39,7 @@
 #include "utils/ring_buffer.hpp"
 
 struct AudioPort;
+namespace chip::inline video {
 
 // ============================================================================
 // TED REGISTER TABLE — single source of truth
@@ -668,3 +669,5 @@ private:
     bus_state_t bus_snapshot_ = {};     // Last bus state captured at end of PHI2 (for debugger)
 #endif
 };
+} // namespace chip::video
+using namespace chip::ted::reg;

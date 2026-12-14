@@ -14,6 +14,7 @@
 // MOS6581 SID LAYOUT (28-pin DIP)
 // ============================================================================
 
+namespace chip::inline sound {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -199,3 +200,4 @@ void mos6581_t::render_settings_content() {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::sound

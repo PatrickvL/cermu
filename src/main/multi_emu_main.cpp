@@ -1009,7 +1009,7 @@ int main(int argc, char** argv) {
 
         // Set up write-capture callback
         sid_log::write_log_t log;
-        log.chip_model = (c64->board_.sid.revision == SID_REVISION_8580_R5) ? 1 : 0;
+        log.chip_model = (c64->board_.sid.revision == chip::SID_REVISION_8580_R5) ? 1 : 0;
         log.cpu_clock  = system->get_current_timing().cpu_frequency_hz;
         log.entries.reserve(256 * 1024);  // Pre-allocate ~1.5 MB
 
@@ -1072,7 +1072,7 @@ int main(int argc, char** argv) {
         printf("VICII-DUMP: Normal boot, %dx%d framebuffer\n", fb_width, fb_height);
 
         // Palette lookup
-        const uint32_t* PAL = vicii_base_t::get_default_palette();
+        const uint32_t* PAL = chip::vicii_base_t::get_default_palette();
         [[maybe_unused]] auto color_name = [&](uint32_t rgba) -> const char* {
             for (int i = 0; i < 16; i++) {
                 if (PAL[i] == rgba) {
@@ -1159,7 +1159,7 @@ int main(int argc, char** argv) {
             printf("\nSprite internal state (emulator):\n");
             for (int s = 0; s < 8; s++) {
                 auto& spr = vicii.sprites.sprites[s];
-                bool enabled = (vicii.regs_[vicii_regs::MXE] & (1 << s)) != 0;
+                bool enabled = (vicii.regs_[chip::vicii_regs::MXE] & (1 << s)) != 0;
                 printf("  Spr%d: enabled=%d dma=%d display=%d dp=$%02X mc=%d shift=$%06X\n",
                        s, enabled, spr.dma_enabled, spr.display_state,
                        spr.data_pointer, spr.mc, spr.shift_reg);

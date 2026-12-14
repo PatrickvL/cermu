@@ -10,6 +10,7 @@
 
 #include "chip/cpu/fam65xx/fam65xx.hpp"
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 inline constexpr CPUTraits CSG_65CE02Traits = {
@@ -25,6 +26,7 @@ inline constexpr CPUTraits CSG_65CE02Traits = {
 };
 
 } // namespace fam65xx
+} // namespace chip::cpu
 
 // Trait constants remain internal to namespace fam65xx.
 // No type alias — the 65CE02 is not yet instantiated as a distinct type.

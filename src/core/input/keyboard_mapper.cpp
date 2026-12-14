@@ -12,7 +12,7 @@
 
 KeyboardMapper::KeyboardMapper()
     : keyboard_(nullptr)
-    , model_(KEYBOARD_MODEL_UNKNOWN)
+    , model_(chip::KEYBOARD_MODEL_UNKNOWN)
     , emu_modifier_key_(SDLK_RALT)
     , emu_modifier_held_(false)
     , host_lshift_held_(false)
@@ -40,7 +40,7 @@ KeyboardMapper::~KeyboardMapper() {
 // Configuration
 // ============================================================================
 
-void KeyboardMapper::set_guest_keyboard(commodore_keyboard_t* keyboard) {
+void KeyboardMapper::set_guest_keyboard(chip::commodore_keyboard_t* keyboard) {
     keyboard_ = keyboard;
     if (keyboard) {
         model_ = keyboard->model;
@@ -49,7 +49,7 @@ void KeyboardMapper::set_guest_keyboard(commodore_keyboard_t* keyboard) {
     }
 }
 
-void KeyboardMapper::build_character_map_from_matrix(const keyboard_matrix_config_t* config) {
+void KeyboardMapper::build_character_map_from_matrix(const chip::keyboard_matrix_config_t* config) {
     if (!config || !config->entries || config->num_entries == 0) return;
 
     model_ = config->model;

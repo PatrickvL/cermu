@@ -34,6 +34,7 @@
     REG(0x03, CTW_LO,   "Color Table Data (low)")                                   \
     REG(0x04, CTW_HI,   "Color Table Data (high)")
 
+namespace chip::inline video {
 namespace huc6260 {
     namespace reg {
         HUC6260_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -165,3 +166,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

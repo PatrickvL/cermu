@@ -1,5 +1,6 @@
 #include "chip/video/namco_video/namco_video.hpp"
 
+namespace chip::inline video {
 using namespace namco_video_constants;
 
 // ============================================================================
@@ -71,3 +72,4 @@ void NamcoVideo::drive_video_out() {
     }
     video_out_->drive({0, SyncFlag::FrameEnd});
 }
+} // namespace chip::video

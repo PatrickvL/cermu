@@ -17,6 +17,7 @@
 #include "gui/global_chip_style.hpp"
 #endif
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -64,3 +65,4 @@ std::vector<PinSignalState> ferranti_ula_t::get_layout_pin_states(ChipLayout& la
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

@@ -15,7 +15,7 @@
 
 class CommodoreKeyboardDevice : public InputPeripheralDevice {
 public:
-    explicit CommodoreKeyboardDevice(commodore_keyboard_t* keyboard = nullptr);
+    explicit CommodoreKeyboardDevice(chip::commodore_keyboard_t* keyboard = nullptr);
     ~CommodoreKeyboardDevice() override = default;
 
     const char* get_name() const override { return "Keyboard"; }
@@ -32,9 +32,9 @@ public:
         (void)index; return HostInputType::KEYBOARD;
     }
     /// Set/get the underlying keyboard
-    void set_keyboard(commodore_keyboard_t* kb) { keyboard_ = kb; }
-    commodore_keyboard_t* get_keyboard() const   { return keyboard_; }
+    void set_keyboard(chip::commodore_keyboard_t* kb) { keyboard_ = kb; }
+    chip::commodore_keyboard_t* get_keyboard() const   { return keyboard_; }
 
 private:
-    commodore_keyboard_t* keyboard_;
+    chip::commodore_keyboard_t* keyboard_;
 };

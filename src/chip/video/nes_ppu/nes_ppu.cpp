@@ -20,7 +20,9 @@
 #include "core/chip_manifest.hpp"
 #include "core/chip_registry.hpp"
 
-REGISTER_CHIP_TYPE("PPU", nes_system::PPU)
+namespace chip::inline video {
+REGISTER_CHIP_TYPE("PPU", nes_ppu::PPU)
+} // namespace chip::video
 
 // ============================================================================
 // Optional PPU sub-component profiling — enabled with -DNES_PROFILING
@@ -28,6 +30,7 @@ REGISTER_CHIP_TYPE("PPU", nes_system::PPU)
 #ifdef NES_PROFILING
 #include <x86intrin.h>
 
+namespace chip::inline video {
 struct PpuSubProfile {
     uint64_t bg_fetch_cycles = 0;      // BG tile fetch switch statement
     uint64_t pixel_render_cycles = 0;  // Pixel compositing + screen write
@@ -64,6 +67,7 @@ struct PpuSubProfile {
 };
 
 PpuSubProfile g_ppu_subprofile;
+} // namespace chip::video
 #define PPU_PROF_START(var)       uint64_t ppu_##var##_t0 = __rdtsc()
 #define PPU_PROF_END(counter, var) g_ppu_subprofile.counter += __rdtsc() - ppu_##var##_t0
 #define PPU_PROF_DOT()            g_ppu_subprofile.total_dots++
@@ -73,7 +77,8 @@ PpuSubProfile g_ppu_subprofile;
 #define PPU_PROF_DOT()            ((void)0)
 #endif
 
-namespace nes_system {
+namespace chip::inline video {
+namespace nes_ppu {
 
 // ============================================================================
 // PPU — CPU BUS INTERFACE
@@ -287,7 +292,7 @@ void PPU::ppu_write_byte(uint16_t addr, uint8_t data) {
 // PPU — Cartridge connection
 // ============================================================================
 
-void PPU::connect_cartridge(Cartridge* cartridge) {
+void PPU::connect_cartridge(nes_system::Cartridge* cartridge) {
     cart_ = cartridge;
 }
 
@@ -342,4 +347,5 @@ void PPU::register_debug_fields() {
 }
 #endif // CERMU_HAS_CHIP_DEBUG
 
-} // namespace nes_system
+} // namespace nes_ppu
+} // namespace chip::video

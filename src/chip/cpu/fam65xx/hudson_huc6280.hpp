@@ -10,6 +10,7 @@
 
 #include "chip/cpu/fam65xx/fam65xx.hpp"
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 inline constexpr CPUTraits HUDSON_HUC6280Traits = {
@@ -27,3 +28,4 @@ inline constexpr CPUTraits HUDSON_HUC6280Traits = {
 } // namespace fam65xx
 
 using HUDSON_HUC6280 = fam65xx::fam65xx_t<fam65xx::HUDSON_HUC6280Traits>;
+} // namespace chip::cpu

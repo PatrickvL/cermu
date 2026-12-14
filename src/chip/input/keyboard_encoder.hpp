@@ -45,6 +45,7 @@
 // Configuration — timing and matrix parameters
 // ============================================================================
 
+namespace chip::inline input {
 struct KeyboardEncoderConfig {
     // Matrix dimensions
     uint8_t rows = 8;
@@ -299,3 +300,4 @@ private:
     }
 #endif
 };
+} // namespace chip::input

@@ -39,6 +39,7 @@
 #include <cstdint>
 #include <cstring>
 
+namespace chip::inline video {
 class bbc_vidproc_t : public VideoChipBase {
 public:
     bbc_vidproc_t()
@@ -551,3 +552,4 @@ private:
     // Internal pixel buffer — replaces the former IndexedFrameBuffer dependency.
     uint8_t frame_indices_[bbc_constants::DISPLAY_WIDTH * bbc_constants::DISPLAY_HEIGHT] = {};
 };
+} // namespace chip::video

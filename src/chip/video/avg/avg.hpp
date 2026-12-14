@@ -57,6 +57,7 @@
 // AVG CONSTANTS
 // ============================================================================
 
+namespace chip::inline video {
 namespace avg_constants {
 
     // AVG opcode address field is 13 bits [12:0] (word address).
@@ -490,3 +491,4 @@ private:
         });
     }
 };
+} // namespace chip::video

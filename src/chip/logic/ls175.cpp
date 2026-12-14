@@ -9,6 +9,7 @@
 #ifdef CERMU_HAS_GUI
 #include "core/chip_layout.hpp"
 
+namespace chip::inline logic {
 // 74LS175 — Quad D flip-flop with clear — DIP-16
 // Pinout from TI SN74LS175 datasheet
 ChipLayout* LS175::create_chip_layout() const {
@@ -32,6 +33,9 @@ ChipLayout* LS175::create_chip_layout() const {
 std::vector<PinSignalState> LS175::get_layout_pin_states(ChipLayout& /*layout*/) {
     return {};
 }
+} // namespace chip::logic
 #endif
 
+namespace chip::inline logic {
 LS175::~LS175() = default;
+} // namespace chip::logic

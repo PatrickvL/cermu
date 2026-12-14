@@ -27,7 +27,7 @@
 // SMS default bus state
 // ============================================================================
 
-#define SMS_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define SMS_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 // =============================================================================
 // SMS chip manifest
@@ -38,11 +38,11 @@
 //
 inline constexpr auto kSMSManifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x00080000, .label = "Cartridge ROM", .bank_size = 16384},
-    Slot<RAMChip>{.base_addr = 0xC000, .size_bytes = 0x2000, .addr_mask = 0x1FFF, .label = "System RAM"},
-    Slot<SEGA_315_5124>{.base_addr = 0x00BE, .addr_mask = 0x00FE, .label = "315-5124 VDP"},
-    Slot<sn76489_t>{.base_addr = 0x007E, .addr_mask = 0x00FE, .label = "SN76489 PSG"},
+    Slot<chip::ZilogZ80A>{.label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x00080000, .label = "Cartridge ROM", .bank_size = 16384},
+    Slot<chip::RAMChip>{.base_addr = 0xC000, .size_bytes = 0x2000, .addr_mask = 0x1FFF, .label = "System RAM"},
+    Slot<chip::SEGA_315_5124>{.base_addr = 0x00BE, .addr_mask = 0x00FE, .label = "315-5124 VDP"},
+    Slot<chip::sn76489_t>{.base_addr = 0x007E, .addr_mask = 0x00FE, .label = "SN76489 PSG"},
     // Ports
     Slot<PortControlDB9>{.name = "Controller Port 1", .port_number = 1, .default_device = "joystick"},
     Slot<PortControlDB9>{.name = "Controller Port 2", .port_number = 2, .default_device = "joystick"},
@@ -60,11 +60,11 @@ struct SMSBoard : Board<SMSBusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    ZilogZ80A&     z80        = std::get<0>(components_);
-    ROMChip&       cart_rom   = std::get<1>(components_);
-    RAMChip&       system_ram = std::get<2>(components_);
-    SEGA_315_5124& vdp        = std::get<3>(components_);
-    sn76489_t&     psg        = std::get<4>(components_);
+    chip::ZilogZ80A&     z80        = std::get<0>(components_);
+    chip::ROMChip&       cart_rom   = std::get<1>(components_);
+    chip::RAMChip&       system_ram = std::get<2>(components_);
+    chip::SEGA_315_5124& vdp        = std::get<3>(components_);
+    chip::sn76489_t&     psg        = std::get<4>(components_);
 
     // Port aliases
     PortControlDB9&     ctrl1_port     = std::get<5>(components_);
@@ -113,7 +113,7 @@ private:
     MainBoard board_;
 
     // ── Mapper state ─────────────────────────────────────────────────────
-    static constexpr size_t kCartRomSlot = kSMSManifest.find<ROMChip>();
+    static constexpr size_t kCartRomSlot = kSMSManifest.find<chip::ROMChip>();
     uint8_t mapper_ctrl_  = 0;
     uint8_t mapper_bank_[3] = {0, 1, 2};  // Default bank mapping
     uint8_t rom_banks_    = 32;           // 16KB banks in loaded ROM (max 32 = 512KB)

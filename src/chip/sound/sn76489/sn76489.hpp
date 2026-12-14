@@ -53,6 +53,7 @@
 // SN76489 Variant Configuration
 // ============================================================================
 
+namespace chip::inline sound {
 enum class SN76489Variant : uint8_t {
     SN76489,      // Original TI — noise taps: bits 0,1 (0x0003)
     SN76489A,     // Revised TI  — noise taps: bits 0,3 (0x0009)
@@ -343,3 +344,4 @@ private:
     }
 #endif
 };
+} // namespace chip::sound

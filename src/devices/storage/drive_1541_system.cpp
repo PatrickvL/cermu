@@ -131,7 +131,7 @@ void C1541System<Traits>::reset() {
 
     prev_atn_ = 1;
     total_cycles_ = 0;
-    pins_ = MOS6502::default_bus_state();
+    pins_ = chip::MOS6502::default_bus_state();
 }
 
 // ============================================================================
@@ -184,7 +184,7 @@ void C1541System<Traits>::tick() {
     // Start each cycle with default bus state (all control lines released).
     // VIAs re-assert IRQ each cycle if they still have enabled interrupts.
     // Without this precharge, IRQ stays asserted forever once any VIA fires.
-    bus_state_t s = MOS6502::default_bus_state();
+    bus_state_t s = chip::MOS6502::default_bus_state();
     BUS_SET_ADDR(s, BUS_GET_ADDR(pins_));
     BUS_SET_DATA(s, BUS_GET_DATA(pins_));
 
@@ -209,7 +209,7 @@ void C1541System<Traits>::tick() {
     }
 
     // Phase 3: CPU PHI2 — instruction execution
-    s = board_.cpu.template tick<MOS6502::Phase::PHI2>(s);
+    s = board_.cpu.template tick<chip::MOS6502::Phase::PHI2>(s);
 
     // Phase 4: Bus resolve + service + MMIO self-dispatch
     //   resolve() decodes address → chip ID in CS field
@@ -221,7 +221,7 @@ void C1541System<Traits>::tick() {
     s = board_.via2.tick_mmio(s);
 
     // Phase 5: CPU PHI1 — prepare next fetch
-    s = board_.cpu.template tick<MOS6502::Phase::PHI1>(s);
+    s = board_.cpu.template tick<chip::MOS6502::Phase::PHI1>(s);
     board_.cpu.sample_nmi_pin(s);
     board_.cpu.sample_so_pin(s);
 

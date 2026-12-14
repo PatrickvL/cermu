@@ -12,6 +12,7 @@
 
 #include "chip/video/vic/vic_common.hpp"
 
+namespace chip::inline video {
 inline constexpr VicTraits MOS6561_traits = {
     .chip_name       = "MOS6561 PAL",
     .chip_id         = "MOS6561",
@@ -23,3 +24,4 @@ inline constexpr VicTraits MOS6561_traits = {
 };
 
 using mos6561_t = vic_t<MOS6561_traits>;
+} // namespace chip::video

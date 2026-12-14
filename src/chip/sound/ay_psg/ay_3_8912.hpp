@@ -8,9 +8,11 @@
 
 #include "chip/sound/ay_psg/ay_psg.hpp"
 
+namespace chip::inline sound {
 inline constexpr AYTraits AY_3_8912_Traits = {
     "General Instrument", "AY-3-8912", "GI AY-3-8912",
     1, 2, 16, AYRegisterMap::STANDARD, false
 };
 
 using AY_3_8912 = ay_psg_t<AY_3_8912_Traits>;
+} // namespace chip::sound

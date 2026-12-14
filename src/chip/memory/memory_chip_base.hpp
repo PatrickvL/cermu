@@ -29,6 +29,7 @@
 //           with its own inline storage).
 //
 
+namespace chip::inline memory {
 class MemoryChipBase : public ChipBase {
 public:
     enum MemoryType { RAM, ROM, PROM, EPROM, SRAM };
@@ -119,3 +120,4 @@ private:
     void register_debug_fields();
 #endif
 };
+} // namespace chip::memory

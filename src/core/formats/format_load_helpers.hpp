@@ -16,7 +16,7 @@
 #include <cstddef>
 #include <string>
 
-class CpuChipBase;
+namespace chip::inline cpu { class CpuChipBase; }
 
 // ============================================================================
 // Configuration for format_apply_program
@@ -27,7 +27,7 @@ struct format_apply_config_t {
     size_t       ram_size;      ///< Total size of the RAM buffer in bytes
     uint16_t     ram_base;      ///< Base address of the RAM in the address space
                                 ///< (0 for most systems, $7800 for VZ, etc.)
-    CpuChipBase* cpu;           ///< CPU chip for set_pc() — may be nullptr
+    chip::CpuChipBase* cpu;           ///< CPU chip for set_pc() — may be nullptr
     const char*  system_name;   ///< System name for log messages
     uint16_t     raw_load_addr; ///< Default load address for FORMAT_LOAD_RAW
 };

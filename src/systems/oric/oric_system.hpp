@@ -79,15 +79,15 @@ template<> struct OricVariantTraits<OricVariant::ORIC_ATMOS> {
 // Oric default bus state
 // ============================================================================
 
-#define ORIC_BUS_DEFAULT_STATE (MOS6502::default_bus_state())
+#define ORIC_BUS_DEFAULT_STATE (chip::MOS6502::default_bus_state())
 
 inline constexpr auto kOric1Manifest = make_manifest(
     // Chips
-    Slot<MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00010000, .label = "RAM"},
-    Slot<mos6522_t>{.base_addr = 0x0300, .addr_mask = 0xFFF0, .label = "VIA 6522"},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "ROM", .rom = {"oric1.rom|basic10.rom|BASIC10.ROM"}},
-    Slot<AY_3_8912>{.base_addr = 0x0000, .label = "AY-3-8912"},
+    Slot<chip::MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00010000, .label = "RAM"},
+    Slot<chip::mos6522_t>{.base_addr = 0x0300, .addr_mask = 0xFFF0, .label = "VIA 6522"},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "ROM", .rom = {"oric1.rom|basic10.rom|BASIC10.ROM"}},
+    Slot<chip::AY_3_8912>{.base_addr = 0x0000, .label = "AY-3-8912"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Expansion Port"},
@@ -97,11 +97,11 @@ inline constexpr auto kOric1Manifest = make_manifest(
 
 inline constexpr auto kOricAtmosManifest = make_manifest(
     // Chips
-    Slot<MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00010000, .label = "RAM"},
-    Slot<mos6522_t>{.base_addr = 0x0300, .addr_mask = 0xFFF0, .label = "VIA 6522"},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "ROM", .rom = {"atmos.rom|basic11.rom|BASIC11.ROM"}},
-    Slot<AY_3_8912>{.base_addr = 0x0000, .label = "AY-3-8912"},
+    Slot<chip::MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00010000, .label = "RAM"},
+    Slot<chip::mos6522_t>{.base_addr = 0x0300, .addr_mask = 0xFFF0, .label = "VIA 6522"},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "ROM", .rom = {"atmos.rom|basic11.rom|BASIC11.ROM"}},
+    Slot<chip::AY_3_8912>{.base_addr = 0x0000, .label = "AY-3-8912"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Expansion Port"},
@@ -130,11 +130,11 @@ struct OricBoard : Board<BSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    MOS6502&   cpu = std::get<0>(components_);
-    RAMChip&   ram = std::get<1>(components_);
-    mos6522_t& via = std::get<2>(components_);
-    ROMChip&   rom = std::get<3>(components_);
-    AY_3_8912& psg = std::get<4>(components_);
+    chip::MOS6502&   cpu = std::get<0>(components_);
+    chip::RAMChip&   ram = std::get<1>(components_);
+    chip::mos6522_t& via = std::get<2>(components_);
+    chip::ROMChip&   rom = std::get<3>(components_);
+    chip::AY_3_8912& psg = std::get<4>(components_);
 
     // Port aliases
     PortCassette&       cassette_port  = std::get<5>(components_);

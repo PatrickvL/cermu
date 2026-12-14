@@ -83,6 +83,7 @@
     REG(0x12, LENR,  "DMA Transfer Length")                                        \
     REG(0x13, DVSSR, "VRAM→SATB DMA Source")
 
+namespace chip::inline video {
 namespace huc6270 {
     namespace reg {
         HUC6270_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -305,3 +306,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

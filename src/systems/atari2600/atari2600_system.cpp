@@ -28,8 +28,8 @@
 #include <cstring>
 #include <cstdio>
 
-using namespace tia_w::reg;
-using namespace tia_r::reg;
+using namespace chip::tia_w::reg;
+using namespace chip::tia_r::reg;
 #include <algorithm>
 
 #ifdef CERMU_HAS_GUI
@@ -55,7 +55,7 @@ static HardwareTraits create_atari2600_hardware_traits() {
 
     // Build palette from TIA NTSC palette
     for (int i = 0; i < 128; ++i) {
-        uint32_t c = tia_t::ntsc_palette[i];
+        uint32_t c = chip::tia_t::ntsc_palette[i];
         // NTSC palette in TIA is ARGB; extract components
         uint8_t r = (c >> 16) & 0xFF;
         uint8_t g = (c >> 8)  & 0xFF;
@@ -122,7 +122,7 @@ static SystemDescriptor atari2600_descriptor = {
     nullptr,                            // supported_formats
     create_atari2600_hardware_traits(), // hardware_traits
     atari2600_probe_file,               // probe
-    "Atari", 1977, fam65xx::MOS6507Traits.display_name, SystemType::Console
+    "Atari", 1977, chip::fam65xx::MOS6507Traits.display_name, SystemType::Console
 };
 
 // ============================================================================
@@ -299,7 +299,7 @@ void Atari2600System::run_frame() {
 
 void Atari2600System::tick_cpu() {
     {
-        pins_ = board_.cpu.tick<MOS6507::Phase::PHI2>(pins_);
+        pins_ = board_.cpu.tick<chip::MOS6507::Phase::PHI2>(pins_);
 
         // Address decode + MMIO self-dispatch (all chips MMIO on the 2600)
         pins_ = bus_.resolve(pins_);
@@ -316,7 +316,7 @@ void Atari2600System::tick_cpu() {
                                !BUS_GET_BIT(pins_, BUS_RW_BIT));
         }
 
-        pins_ = board_.cpu.tick<MOS6507::Phase::PHI1>(pins_);
+        pins_ = board_.cpu.tick<chip::MOS6507::Phase::PHI1>(pins_);
         // MOS6507 has no IRQ pin, and NMI is unused — still call sample_nmi_pin
         // for completeness (the 6507 traits disable it internally)
         board_.cpu.sample_nmi_pin(pins_);

@@ -1,5 +1,6 @@
 #include "chip/video/bombjack_video/bombjack_video.hpp"
 
+namespace chip::inline video {
 using namespace bombjack_video_constants;
 
 // ============================================================================
@@ -297,3 +298,4 @@ void BombJackVideo::drive_video_out() {
     }
     video_out_->drive({0, SyncFlag::FrameEnd});
 }
+} // namespace chip::video

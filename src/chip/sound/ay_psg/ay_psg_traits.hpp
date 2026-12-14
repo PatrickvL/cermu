@@ -21,6 +21,7 @@
 // AY Register Map — standard vs. Intellivision-reshuffled
 // ============================================================================
 
+namespace chip::inline sound {
 enum class AYRegisterMap : uint8_t {
     STANDARD,       // AY-3-8910/8912/8913, YM2149, YM3439, AY8930
     INTELLIVISION,  // AY-3-8914 — shuffled register indices
@@ -50,6 +51,7 @@ struct AYTraits {
     constexpr bool has_extended_mode() const { return extended_mode; }
     constexpr uint8_t envelope_max() const { return envelope_steps - 1; }
 };
+} // namespace chip::sound
 
 // Concrete trait instances live in their respective variant headers:
 //   ay_3_8910.hpp, ay_3_8912.hpp, ay_3_8913.hpp, ay_3_8914.hpp,

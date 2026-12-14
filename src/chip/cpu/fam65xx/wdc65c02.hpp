@@ -12,6 +12,7 @@
 #include "chip/cpu/fam65xx/fam65xx_pin_layout.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // WDC 65C02 (early) — CMOS base without Rockwell/WAI/STP extensions
@@ -75,3 +76,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::WDC_65C02_EARLYTrait
     return create_wdc65c02_early_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

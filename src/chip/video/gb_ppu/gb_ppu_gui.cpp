@@ -8,6 +8,7 @@
 #include "chip/video/gb_ppu/gb_ppu.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* gb_ppu_t::create_chip_layout() const {
@@ -47,3 +48,4 @@ std::vector<PinSignalState> gb_ppu_t::get_layout_pin_states(ChipLayout& layout) 
 }
 
 #endif
+} // namespace chip::video

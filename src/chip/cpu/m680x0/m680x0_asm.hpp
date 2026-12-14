@@ -17,6 +17,7 @@
 #include <cstdint>
 #include <cstring>
 
+namespace chip::inline cpu {
 namespace m680x0 {
 
 struct m68k_asm {
@@ -319,3 +320,4 @@ struct m68k_asm {
 };
 
 } // namespace m680x0
+} // namespace chip::cpu

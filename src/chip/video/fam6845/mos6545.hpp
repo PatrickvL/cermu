@@ -10,6 +10,7 @@
 
 #include "chip/video/fam6845/crtc_common.hpp"
 
+namespace chip::inline video {
 inline constexpr CRTCTraits MOS6545_traits = {
     .chip_name          = "MOS 6545",
     .chip_id            = "MOS6545",
@@ -32,3 +33,4 @@ inline constexpr CRTCTraits MOS6545_traits = {
 };
 
 using mos6545_t = crtc_t<MOS6545_traits>;
+} // namespace chip::video

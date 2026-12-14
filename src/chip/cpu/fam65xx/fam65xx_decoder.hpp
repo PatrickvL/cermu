@@ -25,6 +25,7 @@
  * @param buffer_size Size of output buffer
  * @return Number of characters written to buffer (excluding null terminator), like snprintf
  */
+namespace chip::inline cpu {
 int fam65xx_disassemble_instruction(uint16_t pc, opcode_info_t entry, uint8_t operand1, uint8_t operand2, char* buffer, size_t buffer_size);
 
 /**
@@ -41,4 +42,5 @@ int fam65xx_disassemble_instruction(uint16_t pc, opcode_info_t entry, uint8_t op
  * @return Number of characters written to buffer (excluding null terminator)
  */
 int fam65xx_disassemble_vice_format(uint16_t pc, opcode_info_t entry, uint8_t opcode, uint8_t operand1, uint8_t operand2, char* buffer, size_t buffer_size);
+} // namespace chip::cpu
 

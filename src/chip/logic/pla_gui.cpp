@@ -16,6 +16,7 @@
 #include "gui/global_chip_style.hpp"
 #endif
 
+namespace chip::inline logic {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -92,3 +93,4 @@ std::vector<PinSignalState> PLA906114::get_layout_pin_states(ChipLayout& layout)
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::logic

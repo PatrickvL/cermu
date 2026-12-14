@@ -19,6 +19,7 @@
 // VicIITraits — compile-time descriptor for each chip variant
 // ============================================================================
 
+namespace chip::inline video {
 // VicIITraits — compile-time chip configuration for VIC-II NTTP variants.
 // Follows the fam65xx_t<CPUTraits> pattern: all variant-specific constants
 // are baked into the type, enabling zero-overhead dispatch and constexpr
@@ -56,3 +57,4 @@ struct VicIITraits {
     // Helpers
     constexpr bool is_ntsc() const { return !is_pal; }
 };
+} // namespace chip::video

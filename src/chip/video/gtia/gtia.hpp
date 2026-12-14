@@ -81,6 +81,7 @@
     REG(0x1E, HITCLR, "Collision clear (write)")           \
     REG(0x1F, CONSOL, "Console keys (read=status, write=speaker)")
 
+namespace chip::inline video {
 namespace gtia {
     namespace reg {
         GTIA_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -217,3 +218,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

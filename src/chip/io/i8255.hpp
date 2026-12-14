@@ -41,6 +41,7 @@
       FLD(CONTROL, PB_DIR,     1:1, "Port B dir (1=in)",     Flag,  0, 0)       \
       FLD(CONTROL, PC_LO_DIR,  0:0, "Port C lo dir (1=in)",  Flag,  0, 0)
 
+namespace chip::inline io {
 namespace i8255 {
 namespace reg {
     I8255_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -204,3 +205,4 @@ private:
     void register_debug_fields();
 #endif
 };
+} // namespace chip::io

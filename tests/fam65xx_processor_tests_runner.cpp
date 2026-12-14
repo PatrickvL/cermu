@@ -36,7 +36,7 @@ extern "C" {
 #include "../src/chip/cpu/fam65xx/wdc_w65c02s.hpp"
 #include "../src/chip/cpu/fam65xx/wdc65c816.hpp"
 
-using namespace fam65xx;
+using namespace chip::fam65xx;
 
 namespace fs = std::filesystem;
 
@@ -432,7 +432,7 @@ public:
     
     // Clear interrupt state to prevent false detection
     void clear_interrupt_state() {
-        cpu.active_interrupt = FAM65XX_INT_NONE;
+        cpu.active_interrupt = chip::FAM65XX_INT_NONE;
         cpu.interrupt_shift_register = 0;
         cpu.nmi_prev = 1;  // NMI starts high (inactive)
         cpu.nmi_edge_latch = 0;
@@ -1660,19 +1660,19 @@ int main(int argc, char* argv[]) {
     // Single dispatch point — everything below is monomorphic (no virtual calls)
     switch (detected_processor_type) {
         case ProcessorType::MOS6502:
-            return run_all_tests<MOS6502>(test_paths, opcode_filter, num_workers, processor_specified);
+            return run_all_tests<chip::MOS6502>(test_paths, opcode_filter, num_workers, processor_specified);
         case ProcessorType::NES6502:
-            return run_all_tests<RICOH_2A03>(test_paths, opcode_filter, num_workers, processor_specified);
+            return run_all_tests<chip::RICOH_2A03>(test_paths, opcode_filter, num_workers, processor_specified);
         case ProcessorType::MOS6510:
-            return run_all_tests<MOS6510>(test_paths, opcode_filter, num_workers, processor_specified);
+            return run_all_tests<chip::MOS6510>(test_paths, opcode_filter, num_workers, processor_specified);
         case ProcessorType::SYNERTEK65C02:
-            return run_all_tests<SYNERTEK_65C02>(test_paths, opcode_filter, num_workers, processor_specified);
+            return run_all_tests<chip::SYNERTEK_65C02>(test_paths, opcode_filter, num_workers, processor_specified);
         case ProcessorType::ROCKWELL65C02:
-            return run_all_tests<ROCKWELL_R65C02>(test_paths, opcode_filter, num_workers, processor_specified);
+            return run_all_tests<chip::ROCKWELL_R65C02>(test_paths, opcode_filter, num_workers, processor_specified);
         case ProcessorType::WDC65C02:
-            return run_all_tests<WDC_W65C02S>(test_paths, opcode_filter, num_workers, processor_specified);
+            return run_all_tests<chip::WDC_W65C02S>(test_paths, opcode_filter, num_workers, processor_specified);
         case ProcessorType::WDC65C816:
-            return run_all_tests<WDC_65C816>(test_paths, opcode_filter, num_workers, processor_specified);
+            return run_all_tests<chip::WDC_65C816>(test_paths, opcode_filter, num_workers, processor_specified);
         default:
             std::cout << "ERROR: Unsupported processor type\n";
             return 1;

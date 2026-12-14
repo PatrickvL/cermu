@@ -19,5 +19,5 @@
 
 // Pre-built configuration struct for commodore_keyboard_t::init()
 // Contains keys[] (SDL_Keycode values) and decode tables.
-extern const keyboard_matrix_config_t vic20_keyboard_config;
+extern const chip::keyboard_matrix_config_t vic20_keyboard_config;
 

@@ -65,7 +65,7 @@ static SystemDescriptor einstein_descriptor = {
     nullptr,
     create_einstein_hardware_traits(),
     nullptr,
-    "Tatung", 1984, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Tatung", 1984, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -224,7 +224,7 @@ void TatungEinsteinSystem::configure_bus_memory_map() {
     // When ROM is enabled, overlay OS ROM reads at $0000-$1FFF (32 pages).
     if (rom_enabled_) {
         constexpr auto kRomBase = Bus::ChipId(
-            kEinsteinManifest.base_id(kEinsteinManifest.find<ROMChip>(), 8));
+            kEinsteinManifest.base_id(kEinsteinManifest.find<chip::ROMChip>(), 8));
         constexpr size_t kRomPages = 0x2000 >> 8;  // 32 pages
         bus_.fill_read_pages(0, 0, kRomPages, kRomBase);
     }
@@ -262,10 +262,10 @@ bus_state_t TatungEinsteinSystem::io_tick(bus_state_t pins) {
         BUS_SET_ADDR(vdp_bus, 0);  // port 0 = data
         BUS_SET_DATA(vdp_bus, BUS_GET_DATA(pins));
         if (is_read) {
-            vdp_bus = TMS9929A::port_read(&board_.vdp, vdp_bus);
+            vdp_bus = chip::TMS9929A::port_read(&board_.vdp, vdp_bus);
             BUS_SET_DATA(pins, BUS_GET_DATA(vdp_bus));
         } else {
-            TMS9929A::port_write(&board_.vdp, vdp_bus);
+            chip::TMS9929A::port_write(&board_.vdp, vdp_bus);
         }
         return pins;
     }
@@ -276,10 +276,10 @@ bus_state_t TatungEinsteinSystem::io_tick(bus_state_t pins) {
         BUS_SET_ADDR(vdp_bus, 1);  // port 1 = control/status
         BUS_SET_DATA(vdp_bus, BUS_GET_DATA(pins));
         if (is_read) {
-            vdp_bus = TMS9929A::port_read(&board_.vdp, vdp_bus);
+            vdp_bus = chip::TMS9929A::port_read(&board_.vdp, vdp_bus);
             BUS_SET_DATA(pins, BUS_GET_DATA(vdp_bus));
         } else {
-            TMS9929A::port_write(&board_.vdp, vdp_bus);
+            chip::TMS9929A::port_write(&board_.vdp, vdp_bus);
         }
         return pins;
     }

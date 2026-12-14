@@ -56,6 +56,7 @@
       FLD(IER, CA2_IE,  0:0, "CA2",         Flag, 0, 0)                 \
     REG(0x0F, PORTA_NH, "Port A no handshake")
 
+namespace chip::inline io {
 // --- Extract address constants ---
 namespace mos6522 { namespace reg {
 MOS6522_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -276,5 +277,7 @@ private:
     }
 #endif
 };
+} // namespace chip::io
+using namespace chip::mos6522::reg;
 
 // Function declarations

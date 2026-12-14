@@ -200,9 +200,9 @@ static const HostKeyBinding c128_host_bindings[] = {
     { SDLK_KP_PERIOD,  UKEY_CBM_KP_PERIOD  },
 };
 
-const keyboard_matrix_config_t c128_keyboard_config = {
-    .model = KEYBOARD_MODEL_C128,
-    .scan_chip = KEYBOARD_SCAN_CIA,
+const chip::keyboard_matrix_config_t c128_keyboard_config = {
+    .model = chip::KEYBOARD_MODEL_C128,
+    .scan_chip = chip::KEYBOARD_SCAN_CIA,
     .rows = C128_KEYBOARD_ROWS,
     .cols = C128_KEYBOARD_COLS,
     .description = "C128 11x8 keyboard matrix (CIA 1, C64-compatible + extended)",

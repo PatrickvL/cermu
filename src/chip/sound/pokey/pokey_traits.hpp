@@ -26,6 +26,7 @@
 
 #include <cstdint>
 
+namespace chip::inline sound {
 namespace pokey {
 namespace detail {
 
@@ -126,3 +127,4 @@ struct POKEYTraits {
 using namespace detail;
 
 } // namespace pokey
+} // namespace chip::sound

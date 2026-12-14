@@ -27,6 +27,7 @@
 // Debug field registration
 // ============================================================================
 
+namespace chip::inline sound {
 #ifdef CERMU_HAS_CHIP_DEBUG
 template <const pokey::POKEYTraits& Traits>
 void pokey::pokey_t<Traits>::register_debug_fields() {
@@ -146,3 +147,4 @@ template ChipLayout* pokey::pokey_t<pokey::C014795_Traits>::create_chip_layout()
 template std::vector<PinSignalState> pokey::pokey_t<pokey::C014795_Traits>::get_layout_pin_states(ChipLayout&);
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::sound

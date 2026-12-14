@@ -48,7 +48,7 @@
 #include "../src/chip/cpu/z80/zilog_z80b.hpp"
 #include "../src/chip/cpu/z80/u880.hpp"
 
-using namespace z80;
+using namespace chip::z80;
 
 namespace fs = std::filesystem;
 
@@ -1185,5 +1185,5 @@ int main(int argc, char* argv[]) {
 
     // Currently targets the standard NMOS Z80.
     // Future: add -p flag for Z80A/Z80B/U880 variants.
-    return run_all_tests<ZilogZ80>(test_paths, opcode_filter, num_workers);
+    return run_all_tests<chip::ZilogZ80>(test_paths, opcode_filter, num_workers);
 }

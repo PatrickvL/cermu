@@ -35,6 +35,7 @@
 // YMTraits — compile-time descriptor for each FM chip variant
 // ============================================================================
 
+namespace chip::inline sound {
 struct YMTraits {
     const char* vendor;
     const char* chip_id;
@@ -83,6 +84,7 @@ struct YMTraits {
     constexpr bool is_opm()           const { return fm_channels == 8 && !has_ssg && !has_rhythm_mode; }
     constexpr bool has_embedded_psg() const { return has_ssg && ssg != nullptr; }
 };
+} // namespace chip::sound
 
 // Concrete trait instances live in their respective variant headers:
 //   ym2151.hpp, ym2203.hpp, ym2413.hpp, ym2608.hpp, ym2610.hpp,

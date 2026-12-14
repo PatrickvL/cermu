@@ -9,6 +9,7 @@
 // Human-readable names for debug output
 // ============================================================================
 
+namespace chip::inline input {
 static const char* keyboard_model_names[] = {
     "Unknown",
     "C64",
@@ -410,3 +411,4 @@ void commodore_keyboard_t::print_state() {
     log_info("  CAPS LOCK: %s\n", caps_lock_active ? "ACTIVE" : "INACTIVE");
     log_info("  Lookup: %zu keys\n", key_lookup_.size());
 }
+} // namespace chip::input

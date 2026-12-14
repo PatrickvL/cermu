@@ -11,6 +11,7 @@
 #include <array>
 #include <cstdint>
 
+namespace chip::inline cpu {
 namespace m680x0 {
 
 // ── Cycle count tables ──────────────────────────────────────────
@@ -51,3 +52,4 @@ inline constexpr uint8_t ea_timing_index(uint8_t mode, uint8_t reg) {
 } // namespace timing
 
 } // namespace m680x0
+} // namespace chip::cpu

@@ -9,6 +9,7 @@
 
 #include "chip/sound/pokey/pokey.hpp"
 
+namespace chip::inline sound {
 namespace pokey {
 
 inline constexpr POKEYTraits C012294_Traits = {
@@ -24,3 +25,4 @@ using C012294 = pokey_t<C012294_Traits>;
 } // namespace pokey
 
 using AtariPOKEY = pokey::C012294;
+} // namespace chip::sound

@@ -17,7 +17,7 @@ class Datasette1530Device;
 
 // C264 series (C16/C116/Plus4) default bus state — derived from CPU.
 // CSG7501 provides: RW, RDY, IRQ, AEC.  (No NMI — NO_NMI_LINE flag.)
-#define C264_BUS_DEFAULT_STATE  CSG7501::default_bus_state()
+#define C264_BUS_DEFAULT_STATE  chip::CSG7501::default_bus_state()
 
 #include "core/formats/format_handler.hpp"
 #include <string>
@@ -103,13 +103,13 @@ namespace c264_sub {
 
 inline constexpr auto kC264Manifest = make_manifest(
     // Chips — bank_size = size_bytes for all buffer chips (ROM banking via TED latch)
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00010000, .label = "RAM", .bank_size = 0x00010000},
-    Slot<ROMChip>{.base_addr = 0x8000, .size_bytes = 0x4000, .label = "BASIC ROM", .bank_size = 0x4000, .overlay_group = 1, .rom = {"basic.318006-01.bin|basic.rom|318006-01.bin"}},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "KERNAL ROM", .bank_size = 0x4000, .overlay_group = 1, .rom = {"kernal.318004-05.bin|kernal.rom|318004-05.bin"}},
-    Slot<CSG7501>{.label = "CSG 7501"},
-    Slot<ted7360_t>{.base_addr = 0xFF00, .addr_mask = 0xFFC0, .label = "TED 7360"},
-    Slot<mos6529_t>{.label = "MOS 6529B PIO1"},
-    Slot<mos6529_t>{.label = "MOS 6529B PIO2"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00010000, .label = "RAM", .bank_size = 0x00010000},
+    Slot<chip::ROMChip>{.base_addr = 0x8000, .size_bytes = 0x4000, .label = "BASIC ROM", .bank_size = 0x4000, .overlay_group = 1, .rom = {"basic.318006-01.bin|basic.rom|318006-01.bin"}},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "KERNAL ROM", .bank_size = 0x4000, .overlay_group = 1, .rom = {"kernal.318004-05.bin|kernal.rom|318004-05.bin"}},
+    Slot<chip::CSG7501>{.label = "CSG 7501"},
+    Slot<chip::ted7360_t>{.base_addr = 0xFF00, .addr_mask = 0xFFC0, .label = "TED 7360"},
+    Slot<chip::mos6529_t>{.label = "MOS 6529B PIO1"},
+    Slot<chip::mos6529_t>{.label = "MOS 6529B PIO2"},
     Slot<c264_io_decoder_t>{.base_addr = 0xFD00, .addr_mask = 0xFF00, .label = "C264 I/O Decoder"},
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port 1", .port_number = 1, .default_device = "joystick"},
@@ -136,13 +136,13 @@ struct C264Board : Board<C264BusTraits::Spec> {
     ComponentTuple components_;
 
     // Chip aliases
-    RAMChip&           ram        = std::get<0>(components_);
-    ROMChip&           basic_rom  = std::get<1>(components_);
-    ROMChip&           kernal_rom = std::get<2>(components_);
-    CSG7501&           csg7501    = std::get<3>(components_);
-    ted7360_t&         ted        = std::get<4>(components_);
-    mos6529_t&         pio1       = std::get<5>(components_);
-    mos6529_t&         pio2       = std::get<6>(components_);
+    chip::RAMChip&           ram        = std::get<0>(components_);
+    chip::ROMChip&           basic_rom  = std::get<1>(components_);
+    chip::ROMChip&           kernal_rom = std::get<2>(components_);
+    chip::CSG7501&           csg7501    = std::get<3>(components_);
+    chip::ted7360_t&         ted        = std::get<4>(components_);
+    chip::mos6529_t&         pio1       = std::get<5>(components_);
+    chip::mos6529_t&         pio2       = std::get<6>(components_);
     c264_io_decoder_t& io_dec     = std::get<7>(components_);
 
     // Port aliases
@@ -224,12 +224,12 @@ public:
     static HardwareTraits create_hardware_traits();
 
     // --- Test / debug accessors ---
-    CSG7501&           cpu()       { return board_.csg7501; }
-    ted7360_t&         ted()       { return board_.ted; }
-    RAMChip&           ram()       { return board_.ram; }
-    const CSG7501&     cpu() const { return board_.csg7501; }
-    const ted7360_t&   ted() const { return board_.ted; }
-    const RAMChip&     ram() const { return board_.ram; }
+    chip::CSG7501&           cpu()       { return board_.csg7501; }
+    chip::ted7360_t&         ted()       { return board_.ted; }
+    chip::RAMChip&           ram()       { return board_.ram; }
+    const chip::CSG7501&     cpu() const { return board_.csg7501; }
+    const chip::ted7360_t&   ted() const { return board_.ted; }
+    const chip::RAMChip&     ram() const { return board_.ram; }
 
     // File probe — returns confidence + optimal configuration for this TED variant
     static SystemProbeResult probe_file_static(

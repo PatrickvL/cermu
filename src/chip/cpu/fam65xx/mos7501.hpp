@@ -12,6 +12,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // CSG 7501/8501 — C16/Plus4 CPU
@@ -92,3 +93,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::CSG7501Traits>() {
   return create_csg7501_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

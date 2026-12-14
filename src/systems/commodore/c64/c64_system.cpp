@@ -49,7 +49,7 @@
 #include "systems/commodore/c64/c64_constants.hpp"
 
 // Forward declarations
-KeyboardMapper* create_c64_keyboard_mapper(commodore_keyboard_t* keyboard);
+KeyboardMapper* create_c64_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
 
 // Bitmasks for cartridge control lines stored in system_lines_
 static constexpr uint8_t SYS_MASK_EXROM = 0x01;
@@ -328,7 +328,7 @@ static SystemDescriptor c64_descriptor = {
     c64_formats,
     create_c64_hardware_traits(),
     c64_probe_file,
-    "Commodore", 1982, fam65xx::MOS6510Traits.display_name, SystemType::Home
+    "Commodore", 1982, chip::fam65xx::MOS6510Traits.display_name, SystemType::Home
 };
 
 C64System::C64System()
@@ -357,7 +357,7 @@ const SystemDescriptor& C64System::get_descriptor() const {
 // CIA2 Port A change callback — updates VIC-II bank select
 static void cia2_port_a_bank_callback(void* context, uint8_t port_a_value) {
     C64System* c64 = static_cast<C64System*>(context);
-    vicii_base_t::memory_bank_change(&c64->board_.vicii, port_a_value & 0x03);
+    chip::vicii_base_t::memory_bank_change(&c64->board_.vicii, port_a_value & 0x03);
 }
 
 // CPU I/O port banking callback — updates PLA memory mode
@@ -404,7 +404,7 @@ bool C64System::initialize() {
 
     // Bus pull-up defaults and cartridge lines (no cartridge)
     // Equivalent of old C64_BUS_DEFAULT_STATE macro — sets all pull-up lines
-    default_state_ = MOS6510::default_bus_state()
+    default_state_ = chip::MOS6510::default_bus_state()
                    | BUS_BIT(BUS_BA_BIT) | BUS_BIT(BUS_CNT_BIT)
                    | BUS_BIT(BUS_FLAG_BIT) | BUS_DATA_MASK;
     bus_state_     = default_state_;
@@ -425,8 +425,8 @@ bool C64System::initialize() {
 
     // VIC-II
     board_.vicii.init_base(
-        get_vicii_standard() == VIC_PAL ? MOS6569_traits : MOS6567R8_traits,
-        vicii_base_t::memory_bank_change);
+        get_vicii_standard() == VIC_PAL ? chip::MOS6569_traits : chip::MOS6567R8_traits,
+        chip::vicii_base_t::memory_bank_change);
     board_.vicii.colorram = &board_.colorram;
 
     // SID — clock, timing, revision
@@ -451,7 +451,7 @@ bool C64System::initialize() {
     board_.cia2.reset();
 
     // Create keyboard matrix
-    this->keyboard = new commodore_keyboard_t();
+    this->keyboard = new chip::commodore_keyboard_t();
     if (!this->keyboard->init(&c64_keyboard_config)) {
         log_info("ERROR: Failed to create keyboard\n");
         delete this->keyboard;
@@ -528,7 +528,7 @@ bool C64System::initialize() {
     // Apply SID revision from configuration
     board_.sid.set_revision(pending_sid_revision_);
     {
-        const char* rev_name = (pending_sid_revision_ == SID_REVISION_8580_R5) ? "MOS 8580" : "MOS 6581";
+        const char* rev_name = (pending_sid_revision_ == chip::SID_REVISION_8580_R5) ? "MOS 8580" : "MOS 6581";
         log_info("C64: SID revision initialized as %s\n", rev_name);
     }
 
@@ -542,7 +542,7 @@ bool C64System::initialize() {
     // Register chips for the Hardware menu and debug windows
     register_bus_chips(board_);
     {
-        auto pla = std::make_unique<PLA906114>();
+        auto pla = std::make_unique<chip::PLA906114>();
         pla->set_display_name("PLA / Address Decoder");
         pla->set_short_name("PLA");
 #ifdef CERMU_HAS_GUI
@@ -557,7 +557,7 @@ bool C64System::initialize() {
 
     // Compute back porch for signal→framebuffer reconstruction.
     // Back porch = distance in samples from HSync falling edge to first visible pixel.
-    const auto& vt = (get_vicii_standard() == VIC_PAL) ? MOS6569_traits : MOS6567R8_traits;
+    const auto& vt = (get_vicii_standard() == VIC_PAL) ? chip::MOS6569_traits : chip::MOS6567R8_traits;
     const uint16_t ppl = vt.cycles_per_line * 8;
     const int back_porch = (int(vt.first_visible_x_coord) - int(vt.hsync_end) + ppl) % ppl;
     video_port_->bind_display(nullptr, nullptr,
@@ -767,7 +767,7 @@ void C64System::system_tick() {
         BUS_CLR_BIT(s, BUS_RDY_BIT);
 
     // PHASE 2: CPU PHI2 — instruction execution (direct C++ call, inlineable)
-    s = board_.cpu.tick<MOS6510::Phase::PHI2>(s);
+    s = board_.cpu.tick<chip::MOS6510::Phase::PHI2>(s);
 
     // PHASE 3: Address decode + buffer service + MMIO self-dispatch.
     // AEC determines CPU vs VIC-II bus ownership for read viewer selection.
@@ -806,7 +806,7 @@ void C64System::system_tick() {
     s = board_.cia1.tick_phi1(s);
 
     // PHASE 4: CPU PHI1 — prepare next fetch (direct C++ call, inlineable)
-    s = board_.cpu.tick<MOS6510::Phase::PHI1>(s);
+    s = board_.cpu.tick<chip::MOS6510::Phase::PHI1>(s);
 
     // =========================================================================
     // PHASE 4.5: Cycle-accurate IEC drive integration
@@ -898,18 +898,18 @@ void C64System::run_frame() {
 // ============================================================================
 
 static uint8_t c64_mem_read(void* ctx, uint16_t addr) {
-    auto* ram = static_cast<RAMChip*>(ctx);
+    auto* ram = static_cast<chip::RAMChip*>(ctx);
     return ram->data()[addr];
 }
 
 static void c64_mem_write_byte(void* ctx, uint16_t addr, uint8_t val) {
-    auto* ram = static_cast<RAMChip*>(ctx);
+    auto* ram = static_cast<chip::RAMChip*>(ctx);
     ram->data()[addr] = val;
 }
 
 static void c64_mem_write_block(void* ctx, uint16_t addr,
                                 const uint8_t* data, size_t len) {
-    auto* ram = static_cast<RAMChip*>(ctx);
+    auto* ram = static_cast<chip::RAMChip*>(ctx);
     memcpy(&ram->data()[addr], data, len);
 }
 
@@ -1016,8 +1016,8 @@ bool C64System::pre_apply_pending_load() {
 
     if (sid->version >= 2 && sid->sid_model != SID_MODEL_UNKNOWN) {
         pending_sid_revision_ = (sid->sid_model == SID_MODEL_8580)
-                                ? SID_REVISION_8580_R5
-                                : SID_REVISION_6581_R4AR;
+                                ? chip::SID_REVISION_8580_R5
+                                : chip::SID_REVISION_6581_R4AR;
     }
 
     return true;  // Handled — skip DISK_FAST/TAPE/STANDARD paths
@@ -1057,11 +1057,11 @@ void C64System::ensure_compatible_for_sid(const sid_header_t* sid) {
     // SID_VIDEO_UNKNOWN / SID_VIDEO_BOTH → keep current
 
     // ---- Determine needed SID revision ----
-    sid_revision_t needed_revision = pending_sid_revision_;  // default: keep
+    chip::sid_revision_t needed_revision = pending_sid_revision_;  // default: keep
     if (sid->version >= 2 && sid->sid_model == SID_MODEL_6581) {
-        needed_revision = SID_REVISION_6581_R4AR;
+        needed_revision = chip::SID_REVISION_6581_R4AR;
     } else if (sid->version >= 2 && sid->sid_model == SID_MODEL_8580) {
-        needed_revision = SID_REVISION_8580_R5;
+        needed_revision = chip::SID_REVISION_8580_R5;
     }
     // SID_MODEL_UNKNOWN / SID_MODEL_BOTH → keep current
 
@@ -1118,7 +1118,7 @@ void C64System::ensure_compatible_for_sid(const sid_header_t* sid) {
             if (initialized_) {
                 board_.sid.set_revision(needed_revision);
                 log_info("C64: SID revision set to %s (from SID file flags)\n",
-                       needed_revision == SID_REVISION_8580_R5 ? "MOS 8580" : "MOS 6581");
+                       needed_revision == chip::SID_REVISION_8580_R5 ? "MOS 8580" : "MOS 6581");
             }
         }
         reset();
@@ -1324,9 +1324,9 @@ bool C64System::apply_configuration() {
     // Apply SID revision from custom settings
     auto sid_it = config_.custom_settings.find("sid_revision");
     if (sid_it != config_.custom_settings.end()) {
-        sid_revision_t rev = SID_REVISION_6581_R4AR;
+        chip::sid_revision_t rev = chip::SID_REVISION_6581_R4AR;
         if (sid_it->second == "MOS 8580") {
-            rev = SID_REVISION_8580_R5;
+            rev = chip::SID_REVISION_8580_R5;
         }
         if (initialized_) {
             board_.sid.set_revision(rev);
@@ -1582,11 +1582,11 @@ bool C64System::pla_maps_generate() {
 
 void C64System::init_io_dispatch() {
     // Register MMIO handlers (kept for debug tools and non-CS fallback paths)
-    (void)bus_.register_handler({&board_.vicii,    vicii_base_t::registers_read, vicii_base_t::registers_write});
-    (void)bus_.register_handler({&board_.sid,      mos6581_t::registers_read,  mos6581_t::registers_write});
-    (void)bus_.register_handler({&board_.colorram, MOS2114::bus_read,          MOS2114::bus_write});
-    (void)bus_.register_handler({&board_.cia1,     mos6526_t::registers_read,  mos6526_t::registers_write});
-    (void)bus_.register_handler({&board_.cia2,     mos6526_t::registers_read,  mos6526_t::registers_write});
+    (void)bus_.register_handler({&board_.vicii,    chip::vicii_base_t::registers_read, chip::vicii_base_t::registers_write});
+    (void)bus_.register_handler({&board_.sid,      chip::mos6581_t::registers_read,  chip::mos6581_t::registers_write});
+    (void)bus_.register_handler({&board_.colorram, chip::MOS2114::bus_read,          chip::MOS2114::bus_write});
+    (void)bus_.register_handler({&board_.cia1,     chip::mos6526_t::registers_read,  chip::mos6526_t::registers_write});
+    (void)bus_.register_handler({&board_.cia2,     chip::mos6526_t::registers_read,  chip::mos6526_t::registers_write});
 
     // Create the IndexedSubTable for the I/O page ($D000-$DFFF)
     // 4 bits → 16 × 256 B entries, bit_shift=8 (extract bits 11-8)
@@ -1843,7 +1843,7 @@ void C64System::memory_init() {
 // Keyboard mapper factory
 // ============================================================================
 
-KeyboardMapper* create_c64_keyboard_mapper(commodore_keyboard_t* keyboard) {
+KeyboardMapper* create_c64_keyboard_mapper(chip::commodore_keyboard_t* keyboard) {
     KeyboardMapper* mapper = new KeyboardMapper();
     mapper->set_guest_keyboard(keyboard);
     mapper->build_character_map_from_matrix(&c64_keyboard_config);

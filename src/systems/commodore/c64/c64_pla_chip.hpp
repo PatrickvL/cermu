@@ -14,6 +14,6 @@ class C64System;
 // C64System::initialize().
 
 #ifdef CERMU_HAS_GUI
-void c64_pla_render_debug(void* ctx, PLA906114& pla);
-void c64_pla_render_settings(void* ctx, PLA906114& pla);
+void c64_pla_render_debug(void* ctx, chip::PLA906114& pla);
+void c64_pla_render_settings(void* ctx, chip::PLA906114& pla);
 #endif

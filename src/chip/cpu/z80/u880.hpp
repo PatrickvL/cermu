@@ -14,6 +14,7 @@
 
 #include "chip/cpu/z80/z80.hpp"
 
+namespace chip::inline cpu {
 namespace z80 {
 
 inline constexpr Z80Traits U880Traits = {
@@ -31,3 +32,4 @@ using U880 = z80_t<U880Traits>;
 } // namespace z80
 
 using U880 = z80::U880;
+} // namespace chip::cpu

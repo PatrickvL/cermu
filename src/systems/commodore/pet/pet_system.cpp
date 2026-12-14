@@ -35,7 +35,7 @@
 #include "chip/video/fam6845/mc6845.hpp"
 #include "core/chip.hpp"
 
-using namespace fam6845::reg;
+using namespace chip::fam6845::reg;
 
 // Include ROM loader
 #include "core/storage/rom_loader.hpp"
@@ -182,7 +182,7 @@ static SystemDescriptor pet_descriptor = {
     pet_formats,
     create_pet_hardware_traits(),
     pet_probe_file,
-    "Commodore", 1977, fam65xx::MOS6502Traits.display_name, SystemType::Home
+    "Commodore", 1977, chip::fam65xx::MOS6502Traits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -324,7 +324,7 @@ bool PETSystem::initialize() {
     board_.via.interrupt_bit = BUS_IRQ_BIT;
 
     // ---- Keyboard ----
-    keyboard_ = new commodore_keyboard_t();
+    keyboard_ = new chip::commodore_keyboard_t();
     if (!keyboard_->init(&pet_keyboard_config)) {
         delete keyboard_;
         keyboard_ = nullptr;
@@ -471,7 +471,7 @@ void PETSystem::tick() {
     }
 
     // ---- CPU PHI2 ----
-    pins_ = board_.m6502.tick<MOS6502::Phase::PHI2>(pins_);
+    pins_ = board_.m6502.tick<chip::MOS6502::Phase::PHI2>(pins_);
 
     // ---- Address decode + flat-mem service + MMIO self-dispatch ----
     pins_ = bus_.resolve(pins_);
@@ -485,7 +485,7 @@ void PETSystem::tick() {
     board_.m6502.sample_nmi_pin(pins_);
 
     // ---- CPU PHI1 ----
-    pins_ = board_.m6502.tick<MOS6502::Phase::PHI1>(pins_);
+    pins_ = board_.m6502.tick<chip::MOS6502::Phase::PHI1>(pins_);
 
     // Restore R/W to read mode
     BUS_SET_BIT(pins_, BUS_RW_BIT);

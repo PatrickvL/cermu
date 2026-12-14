@@ -27,6 +27,7 @@
 // VicTraits — compile-time descriptor for each VIC-I chip variant
 // ============================================================================
 
+namespace chip::inline video {
 struct VicTraits {
     // Identity
     const char* chip_name;          // Human-readable (e.g. "MOS6560 NTSC")
@@ -44,6 +45,7 @@ struct VicTraits {
     // Helpers
     constexpr bool is_ntsc() const { return !is_pal; }
 };
+} // namespace chip::video
 
 // Concrete trait instances live in their respective variant headers:
 //   mos6560.hpp (NTSC), mos6561.hpp (PAL)

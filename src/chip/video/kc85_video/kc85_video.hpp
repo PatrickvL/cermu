@@ -27,6 +27,7 @@
 
 #include <cstdint>
 
+namespace chip::inline video {
 namespace kc85_video_constants {
     inline constexpr int WIDTH           = 320;
     inline constexpr int HEIGHT          = 256;
@@ -66,3 +67,4 @@ private:
     int                  active_plane_ = 0;
     uint8_t              pixel_buf_[kc85_video_constants::WIDTH * kc85_video_constants::HEIGHT] = {};
 };
+} // namespace chip::video

@@ -13,6 +13,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // Ricoh 2A03 — NES CPU (NMOS without BCD, built-in APU)
@@ -77,3 +78,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::RICOH_2A03Traits>() 
   return create_ricoh_2a03_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

@@ -38,7 +38,7 @@ static HardwareTraits create_atari8_hardware_traits() {
     traits.display.visible_width   = atari8_constants::DISPLAY_WIDTH;
     traits.display.visible_height  = atari8_constants::DISPLAY_HEIGHT;
     traits.display.format          = FramebufferFormat::RGBA8888;
-    traits.display.palette_size    = gtia_palette::PALETTE_SIZE;
+    traits.display.palette_size    = chip::gtia_palette::PALETTE_SIZE;
 
     traits.audio.format            = AudioFormat::CUSTOM;
     traits.audio.sample_rate_hz    = atari8_constants::DEFAULT_SAMPLE_RATE;
@@ -212,9 +212,9 @@ void Atari8System<V>::tick() {
 
     // CPU tick (may be halted by ANTIC WSYNC)
     if (!board_.antic.wsync_pending_) {
-        pins_ = board_.cpu.template tick<MOS6502::Phase::PHI2>(pins_);
+        pins_ = board_.cpu.template tick<chip::MOS6502::Phase::PHI2>(pins_);
         pins_ = bus_.tick(pins_);
-        pins_ = board_.cpu.template tick<MOS6502::Phase::PHI1>(pins_);
+        pins_ = board_.cpu.template tick<chip::MOS6502::Phase::PHI1>(pins_);
     }
 
     frame_cycle_counter_++;

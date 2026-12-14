@@ -1,7 +1,9 @@
 #include "chip/io/mos6526.hpp" // cia
+namespace chip::inline io {
 using namespace MOS6526;
 using namespace MOS6526::reg;
 using namespace MOS6526::cia_detail;
+} // namespace chip::io
 #include "core/chip_manifest.hpp"
 #include "core/chip_registry.hpp"
 #include "core/system_lines.hpp"
@@ -56,6 +58,7 @@ using namespace MOS6526::cia_detail;
 
 #define ALL_SDR_CNT     (CIA_SDR_CNT0|CIA_SDR_CNT1|CIA_SDR_CNT2|CIA_SDR_CNT3)
 
+namespace chip::inline io {
 void mos6526_t::reset() {
     // "Hardware RESET resets all I/O lines to inputs, and
     // thanks to the CIA's internal pull-up resistors,
@@ -1232,3 +1235,4 @@ bus_state_t mos6526_t::tick(bus_state_t bus_state) {
 }
 
 REGISTER_CHIP_TYPE("MOS6526", mos6526_t)
+} // namespace chip::io

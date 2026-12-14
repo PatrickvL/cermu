@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <type_traits>
 
+namespace chip::inline video {
 namespace tms9918 {
 
 // ============================================================================
@@ -221,3 +222,4 @@ using vdp_sega_base_t = std::conditional_t<
     vdp_empty_sega_mixin_t>;
 
 } // namespace tms9918
+} // namespace chip::video

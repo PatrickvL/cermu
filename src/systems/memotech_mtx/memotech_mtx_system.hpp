@@ -57,16 +57,16 @@ template<> struct MTXVariantTraits<MTXVariant::MTX512> {
 // MTX default bus state
 // ============================================================================
 
-#define MTX_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define MTX_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 inline constexpr auto kMTX500Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "OS+BASIC ROM", .rom = {"mtx500.rom|mtx.rom|MTX.ROM"}},
-    Slot<TMS9918A>{.base_addr = 0x0001, .label = "TMS9918A"},
-    Slot<AY_3_8910>{.base_addr = 0x0003, .label = "AY-3-8910"},
-    Slot<z80_ctc_t>{.base_addr = 0x0008, .label = "Z80 CTC"},
-    Slot<RAMChip>{.base_addr = 0x4000, .size_bytes = 0x8000, .label = "RAM"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "OS+BASIC ROM", .rom = {"mtx500.rom|mtx.rom|MTX.ROM"}},
+    Slot<chip::TMS9918A>{.base_addr = 0x0001, .label = "TMS9918A"},
+    Slot<chip::AY_3_8910>{.base_addr = 0x0003, .label = "AY-3-8910"},
+    Slot<chip::z80_ctc_t>{.base_addr = 0x0008, .label = "Z80 CTC"},
+    Slot<chip::RAMChip>{.base_addr = 0x4000, .size_bytes = 0x8000, .label = "RAM"},
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port", .port_number = 1, .default_device = "joystick"},
     Slot<PortCassette>{.name = "Cassette Port"},
@@ -76,12 +76,12 @@ inline constexpr auto kMTX500Manifest = make_manifest(
 
 inline constexpr auto kMTX512Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "OS+BASIC ROM", .rom = {"mtx512.rom|mtx.rom|MTX.ROM"}},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x10000, .label = "RAM"},
-    Slot<TMS9918A>{.base_addr = 0x0001, .label = "TMS9918A"},
-    Slot<AY_3_8910>{.base_addr = 0x0003, .label = "AY-3-8910"},
-    Slot<z80_ctc_t>{.base_addr = 0x0008, .label = "Z80 CTC"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "OS+BASIC ROM", .rom = {"mtx512.rom|mtx.rom|MTX.ROM"}},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x10000, .label = "RAM"},
+    Slot<chip::TMS9918A>{.base_addr = 0x0001, .label = "TMS9918A"},
+    Slot<chip::AY_3_8910>{.base_addr = 0x0003, .label = "AY-3-8910"},
+    Slot<chip::z80_ctc_t>{.base_addr = 0x0008, .label = "Z80 CTC"},
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port", .port_number = 1, .default_device = "joystick"},
     Slot<PortCassette>{.name = "Cassette Port"},
@@ -109,12 +109,12 @@ struct MTXBoard : Board<BSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    ZilogZ80A& z80 = std::get<0>(components_);
-    ROMChip&   rom = std::get<1>(components_);
-    TMS9918A&  vdp = std::get<2>(components_);
-    AY_3_8910& psg = std::get<3>(components_);
-    z80_ctc_t& ctc = std::get<4>(components_);
-    RAMChip&   ram = std::get<5>(components_);
+    chip::ZilogZ80A& z80 = std::get<0>(components_);
+    chip::ROMChip&   rom = std::get<1>(components_);
+    chip::TMS9918A&  vdp = std::get<2>(components_);
+    chip::AY_3_8910& psg = std::get<3>(components_);
+    chip::z80_ctc_t& ctc = std::get<4>(components_);
+    chip::RAMChip&   ram = std::get<5>(components_);
 
     // Port aliases
     PortControlDB9& joy1_port     = std::get<6>(components_);

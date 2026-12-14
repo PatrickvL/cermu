@@ -75,6 +75,7 @@
       FLD(OUTPUTS, _Q2,  6:6, "_Q2 complement (pin 11)", Flag, 0, 0)           \
       FLD(OUTPUTS, _Q3,  7:7, "_Q3 complement (pin 14)", Flag, 0, 0)
 
+namespace chip::inline logic {
 namespace ls175 { namespace reg {
 LS175_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
 } } // namespace ls175::reg
@@ -157,3 +158,4 @@ private:
     }
 #endif
 };
+} // namespace chip::logic

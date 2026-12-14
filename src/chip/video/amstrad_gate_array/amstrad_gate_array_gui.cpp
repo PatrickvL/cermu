@@ -11,6 +11,7 @@
 #include "chip/video/amstrad_gate_array/amstrad_gate_array.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* amstrad_gate_array_t::create_chip_layout() const {
@@ -49,3 +50,4 @@ std::vector<PinSignalState> amstrad_gate_array_t::get_layout_pin_states(ChipLayo
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

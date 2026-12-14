@@ -81,7 +81,7 @@ template<> struct CPCModelTraits<CPCModel::CPC6128> {
 // CPC default bus state
 // ============================================================================
 
-#define CPC_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define CPC_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 // =============================================================================
 // Amstrad CPC chip manifests — declarative memory layout
@@ -104,14 +104,14 @@ template<> struct CPCModelTraits<CPCModel::CPC6128> {
 
 inline constexpr auto kCPC464Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.label = "Z80A"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00010000, .label = "RAM"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "Lower ROM", .overlay_group = 1, .rom = {"cpc464.rom@0|cpc464_os.rom"}},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "Upper ROM", .overlay_group = 2, .rom = {"cpc464.rom@16384|cpc464_basic.rom"}},
-    Slot<mc6845_t>{.base_addr = 0xBC00, .label = "MC6845 CRTC"},
-    Slot<i8255_t>{.base_addr = 0xF400, .label = "8255 PPI"},
-    Slot<AY_3_8912>{.label = "AY-3-8912 PSG"},
-    Slot<amstrad_gate_array_t>{.base_addr = 0x7F00, .label = "Gate Array"},
+    Slot<chip::ZilogZ80A>{.label = "Z80A"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00010000, .label = "RAM"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "Lower ROM", .overlay_group = 1, .rom = {"cpc464.rom@0|cpc464_os.rom"}},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "Upper ROM", .overlay_group = 2, .rom = {"cpc464.rom@16384|cpc464_basic.rom"}},
+    Slot<chip::mc6845_t>{.base_addr = 0xBC00, .label = "MC6845 CRTC"},
+    Slot<chip::i8255_t>{.base_addr = 0xF400, .label = "8255 PPI"},
+    Slot<chip::AY_3_8912>{.label = "AY-3-8912 PSG"},
+    Slot<chip::amstrad_gate_array_t>{.base_addr = 0x7F00, .label = "Gate Array"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Expansion Port"},
@@ -121,14 +121,14 @@ inline constexpr auto kCPC464Manifest = make_manifest(
 
 inline constexpr auto kCPC6128Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.label = "Z80A"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00020000, .label = "RAM", .bank_size = 16384},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "Lower ROM", .overlay_group = 1, .rom = {"cpc6128.rom@0|cpc6128_os.rom"}},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "Upper ROM", .overlay_group = 2, .rom = {"cpc6128.rom@16384|cpc6128_basic.rom"}},
-    Slot<mc6845_t>{.base_addr = 0xBC00, .label = "MC6845 CRTC"},
-    Slot<i8255_t>{.base_addr = 0xF400, .label = "8255 PPI"},
-    Slot<AY_3_8912>{.label = "AY-3-8912 PSG"},
-    Slot<amstrad_gate_array_t>{.base_addr = 0x7F00, .label = "Gate Array"},
+    Slot<chip::ZilogZ80A>{.label = "Z80A"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00020000, .label = "RAM", .bank_size = 16384},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "Lower ROM", .overlay_group = 1, .rom = {"cpc6128.rom@0|cpc6128_os.rom"}},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000, .label = "Upper ROM", .overlay_group = 2, .rom = {"cpc6128.rom@16384|cpc6128_basic.rom"}},
+    Slot<chip::mc6845_t>{.base_addr = 0xBC00, .label = "MC6845 CRTC"},
+    Slot<chip::i8255_t>{.base_addr = 0xF400, .label = "8255 PPI"},
+    Slot<chip::AY_3_8912>{.label = "AY-3-8912 PSG"},
+    Slot<chip::amstrad_gate_array_t>{.base_addr = 0x7F00, .label = "Gate Array"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Expansion Port"},
@@ -163,14 +163,14 @@ struct CPCBoard : Board<BSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    ZilogZ80A&            z80        = std::get<0>(components_);
-    RAMChip&              ram        = std::get<1>(components_);
-    ROMChip&              lower_rom  = std::get<2>(components_);
-    ROMChip&              upper_rom  = std::get<3>(components_);
-    mc6845_t&             crtc       = std::get<4>(components_);
-    i8255_t&              ppi        = std::get<5>(components_);
-    AY_3_8912&            psg        = std::get<6>(components_);
-    amstrad_gate_array_t& gate_array = std::get<7>(components_);
+    chip::ZilogZ80A&            z80        = std::get<0>(components_);
+    chip::RAMChip&              ram        = std::get<1>(components_);
+    chip::ROMChip&              lower_rom  = std::get<2>(components_);
+    chip::ROMChip&              upper_rom  = std::get<3>(components_);
+    chip::mc6845_t&             crtc       = std::get<4>(components_);
+    chip::i8255_t&              ppi        = std::get<5>(components_);
+    chip::AY_3_8912&            psg        = std::get<6>(components_);
+    chip::amstrad_gate_array_t& gate_array = std::get<7>(components_);
 
     // Port aliases
     PortCassette&  cassette_port  = std::get<8>(components_);
@@ -251,7 +251,7 @@ private:
 
     // ── Audio thread — AY synthesis runs off the emu thread ─────────────
     AudioThread audio_thread_;
-    std::unique_ptr<WriteOnlySynthAdapter<AY_3_8912, true>> ay_adapter_;
+    std::unique_ptr<WriteOnlySynthAdapter<chip::AY_3_8912, true>> ay_adapter_;
     std::unique_ptr<AudioPort> audio_port_;  // Audio signal output
     uint8_t ay_latch_ = 0;              // Cached latched register (emu thread)
 

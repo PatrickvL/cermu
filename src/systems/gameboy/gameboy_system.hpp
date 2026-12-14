@@ -70,7 +70,7 @@ namespace gb_constants {
     inline constexpr uint8_t IO_IE                 = 0xFF;   // $FFFF Interrupt enable
 }
 
-#define GB_BUS_DEFAULT_STATE (SharpSM83::default_bus_state())
+#define GB_BUS_DEFAULT_STATE (chip::SharpSM83::default_bus_state())
 
 // ============================================================================
 // Game Boy Manifest
@@ -78,10 +78,10 @@ namespace gb_constants {
 
 template<GameBoyVariant V>
 inline constexpr auto kGameBoyManifest = make_manifest(
-    Slot<SharpSM83>{.base_addr = 0x0000, .label = "SM83 (LR35902)"},
+    Slot<chip::SharpSM83>{.base_addr = 0x0000, .label = "SM83 (LR35902)"},
 
     // Boot ROM ($0000–$00FF on DMG, $0000–$08FF on GBC) — optional system ROM
-    Slot<ROMChip>{.base_addr = 0x0000,
+    Slot<chip::ROMChip>{.base_addr = 0x0000,
                   .size_bytes = (V == GameBoyVariant::GBC) ? size_t(0x0900) : size_t(0x0100),
                   .label = "Boot ROM",
                   .rom = {.filenames = (V == GameBoyVariant::DMG)
@@ -89,21 +89,21 @@ inline constexpr auto kGameBoyManifest = make_manifest(
                       : "cgb_boot.bin|cgb0_boot.bin",
                       .optional = true}},
 
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000,
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000,
                   .label = "Cartridge ROM"},
-    Slot<RAMChip>{.base_addr = 0x8000,
-                  .size_bytes = (V == GameBoyVariant::GBC) ? size_t(gb_ppu::VRAM_TOTAL) : size_t(gb_constants::VRAM_SIZE),
+    Slot<chip::RAMChip>{.base_addr = 0x8000,
+                  .size_bytes = (V == GameBoyVariant::GBC) ? size_t(chip::gb_ppu::VRAM_TOTAL) : size_t(gb_constants::VRAM_SIZE),
                   .label = "VRAM"},
-    Slot<RAMChip>{.base_addr = 0xA000, .size_bytes = 0x2000,
+    Slot<chip::RAMChip>{.base_addr = 0xA000, .size_bytes = 0x2000,
                   .label = "External RAM"},
-    Slot<RAMChip>{.base_addr = 0xC000,
+    Slot<chip::RAMChip>{.base_addr = 0xC000,
                   .size_bytes = (V == GameBoyVariant::GBC) ? size_t(gb_constants::WRAM_GBC_SIZE) : size_t(gb_constants::WRAM_SIZE),
                   .label = "WRAM"},
 
     // APU before PPU so PPU overrides APU's sub-page for $FF40–$FF4F
-    Slot<gb_apu_t>{.base_addr = 0xFF10, .addr_mask = 0x003F,
+    Slot<chip::gb_apu_t>{.base_addr = 0xFF10, .addr_mask = 0x003F,
                    .label = "APU"},
-    Slot<gb_ppu_t>{.base_addr = 0xFF40, .addr_mask = 0x000F,
+    Slot<chip::gb_ppu_t>{.base_addr = 0xFF40, .addr_mask = 0x000F,
                    .label = "PPU"},
 
     // Ports
@@ -120,14 +120,14 @@ struct GameBoyBoard : Board<GameBoyBusSpec<V>> {
     using ComponentTuple = typename decltype(kGameBoyManifest<V>)::component_tuple;
     ComponentTuple components_;
 
-    SharpSM83& cpu     = std::get<0>(components_);
-    ROMChip&   bootrom = std::get<1>(components_);
-    ROMChip&   rom     = std::get<2>(components_);
-    RAMChip&   vram    = std::get<3>(components_);
-    RAMChip&   extram  = std::get<4>(components_);
-    RAMChip&   wram    = std::get<5>(components_);
-    gb_apu_t&  apu     = std::get<6>(components_);
-    gb_ppu_t&  ppu     = std::get<7>(components_);
+    chip::SharpSM83& cpu     = std::get<0>(components_);
+    chip::ROMChip&   bootrom = std::get<1>(components_);
+    chip::ROMChip&   rom     = std::get<2>(components_);
+    chip::RAMChip&   vram    = std::get<3>(components_);
+    chip::RAMChip&   extram  = std::get<4>(components_);
+    chip::RAMChip&   wram    = std::get<5>(components_);
+    chip::gb_apu_t&  apu     = std::get<6>(components_);
+    chip::gb_ppu_t&  ppu     = std::get<7>(components_);
 
     PortExpansion&      cart_port  = std::get<8>(components_);
     PortCompositeVideo& video_port = std::get<9>(components_);
@@ -180,7 +180,7 @@ private:
     std::unique_ptr<AudioPort> audio_port_;
 
     // MBC (Memory Bank Controller) — handles ROM/RAM banking
-    std::unique_ptr<GbMbcBase> mbc_;
+    std::unique_ptr<chip::GbMbcBase> mbc_;
     std::vector<uint8_t> cart_rom_;     // Full cartridge ROM (up to 8MB)
     std::vector<uint8_t> cart_ram_;     // External cartridge RAM (up to 128KB)
 

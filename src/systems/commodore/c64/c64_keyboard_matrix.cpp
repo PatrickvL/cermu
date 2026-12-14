@@ -157,9 +157,9 @@ static const KeyCharOverride c64_char_overrides[] = {
     { '}',  0, 4, KEYMOD_SHIFT },   // no Commodore } → fall back to ) (PB0/PA4)
 };
 
-const keyboard_matrix_config_t c64_keyboard_config = {
-    .model = KEYBOARD_MODEL_C64,
-    .scan_chip = KEYBOARD_SCAN_CIA,
+const chip::keyboard_matrix_config_t c64_keyboard_config = {
+    .model = chip::KEYBOARD_MODEL_C64,
+    .scan_chip = chip::KEYBOARD_SCAN_CIA,
     .rows = C64_KEYBOARD_ROWS,
     .cols = C64_KEYBOARD_COLS,
     .description = "C64 8x8 keyboard matrix",

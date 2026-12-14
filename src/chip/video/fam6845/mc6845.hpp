@@ -13,6 +13,7 @@
 
 #include "chip/video/fam6845/crtc_common.hpp"
 
+namespace chip::inline video {
 inline constexpr CRTCTraits MC6845_traits = {
     .chip_name          = "MC6845",
     .chip_id            = "MC6845",
@@ -35,3 +36,4 @@ inline constexpr CRTCTraits MC6845_traits = {
 };
 
 using mc6845_t = crtc_t<MC6845_traits>;
+} // namespace chip::video

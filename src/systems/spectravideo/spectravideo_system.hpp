@@ -58,16 +58,16 @@ template<> struct SVIVariantTraits<SVIVariant::SVI328> {
 // SVI default bus state
 // ============================================================================
 
-#define SVI_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define SVI_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 inline constexpr auto kSVI318Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "BASIC ROM", .rom = {"svi318.rom|SVI318.ROM|svi.rom"}},
-    Slot<TMS9918A>{.base_addr = 0x0080, .label = "TMS9918A"},
-    Slot<AY_3_8910>{.base_addr = 0x0088, .label = "AY-3-8910"},
-    Slot<i8255_t>{.base_addr = 0x0096, .label = "i8255 PPI"},
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 0x4000, .label = "RAM"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "BASIC ROM", .rom = {"svi318.rom|SVI318.ROM|svi.rom"}},
+    Slot<chip::TMS9918A>{.base_addr = 0x0080, .label = "TMS9918A"},
+    Slot<chip::AY_3_8910>{.base_addr = 0x0088, .label = "AY-3-8910"},
+    Slot<chip::i8255_t>{.base_addr = 0x0096, .label = "i8255 PPI"},
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 0x4000, .label = "RAM"},
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port 1", .port_number = 1, .default_device = "joystick"},
     Slot<PortControlDB9>{.name = "Joystick Port 2", .port_number = 2, .default_device = "joystick"},
@@ -79,12 +79,12 @@ inline constexpr auto kSVI318Manifest = make_manifest(
 
 inline constexpr auto kSVI328Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "BASIC ROM", .rom = {"svi328.rom|SVI328.ROM|svi.rom"}},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x10000, .label = "RAM"},
-    Slot<TMS9918A>{.base_addr = 0x0080, .label = "TMS9918A"},
-    Slot<AY_3_8910>{.base_addr = 0x0088, .label = "AY-3-8910"},
-    Slot<i8255_t>{.base_addr = 0x0096, .label = "i8255 PPI"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "BASIC ROM", .rom = {"svi328.rom|SVI328.ROM|svi.rom"}},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x10000, .label = "RAM"},
+    Slot<chip::TMS9918A>{.base_addr = 0x0080, .label = "TMS9918A"},
+    Slot<chip::AY_3_8910>{.base_addr = 0x0088, .label = "AY-3-8910"},
+    Slot<chip::i8255_t>{.base_addr = 0x0096, .label = "i8255 PPI"},
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port 1", .port_number = 1, .default_device = "joystick"},
     Slot<PortControlDB9>{.name = "Joystick Port 2", .port_number = 2, .default_device = "joystick"},
@@ -114,12 +114,12 @@ struct SVIBoard : Board<BSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    ZilogZ80A& z80  = std::get<0>(components_);
-    ROMChip&   bios = std::get<1>(components_);
-    TMS9918A&  vdp  = std::get<2>(components_);
-    AY_3_8910& psg  = std::get<3>(components_);
-    i8255_t&   ppi  = std::get<4>(components_);
-    RAMChip&   ram  = std::get<5>(components_);
+    chip::ZilogZ80A& z80  = std::get<0>(components_);
+    chip::ROMChip&   bios = std::get<1>(components_);
+    chip::TMS9918A&  vdp  = std::get<2>(components_);
+    chip::AY_3_8910& psg  = std::get<3>(components_);
+    chip::i8255_t&   ppi  = std::get<4>(components_);
+    chip::RAMChip&   ram  = std::get<5>(components_);
 
     // Port aliases
     PortControlDB9&     joy1_port      = std::get<6>(components_);

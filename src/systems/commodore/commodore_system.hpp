@@ -58,7 +58,7 @@ protected:
     // Commodore keyboard matrix — owned by the derived system's chip
     // infrastructure.  May be nullptr for C64System (which accesses
     // the keyboard through c64_t indirection).
-    commodore_keyboard_t* keyboard_ = nullptr;
+    chip::commodore_keyboard_t* keyboard_ = nullptr;
 
     // Layered keyboard mapping engine (host-layout → Commodore matrix)
     std::unique_ptr<KeyboardMapper> keyboard_mapper_;

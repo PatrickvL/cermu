@@ -20,6 +20,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 inline constexpr CPUTraits MOS6509Traits = {
@@ -87,3 +88,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::MOS6509Traits>() {
   return create_mos6509_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

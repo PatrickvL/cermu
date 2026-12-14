@@ -72,7 +72,7 @@ static SystemDescriptor svi318_descriptor = {
     nullptr,
     create_svi_hardware_traits<SVIVariant::SVI318>(),
     nullptr,
-    "Spectravideo", 1983, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Spectravideo", 1983, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 static SystemDescriptor svi328_descriptor = {
@@ -82,7 +82,7 @@ static SystemDescriptor svi328_descriptor = {
     nullptr,
     create_svi_hardware_traits<SVIVariant::SVI328>(),
     nullptr,
-    "Spectravideo", 1983, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Spectravideo", 1983, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -293,17 +293,17 @@ bus_state_t SpectravideoSystem<V>::io_tick(bus_state_t pins) {
         BUS_SET_DATA(vdp_bus, BUS_GET_DATA(pins));
         if (port == svi_constants::VDP_DATA_PORT) {
             if (is_read) {
-                vdp_bus = TMS9918A::port_read(&board_.vdp, vdp_bus);
+                vdp_bus = chip::TMS9918A::port_read(&board_.vdp, vdp_bus);
                 BUS_SET_DATA(pins, BUS_GET_DATA(vdp_bus));
             } else {
-                TMS9918A::port_write(&board_.vdp, vdp_bus);
+                chip::TMS9918A::port_write(&board_.vdp, vdp_bus);
             }
         } else {
             if (is_read) {
-                vdp_bus = TMS9918A::port_read(&board_.vdp, vdp_bus);
+                vdp_bus = chip::TMS9918A::port_read(&board_.vdp, vdp_bus);
                 BUS_SET_DATA(pins, BUS_GET_DATA(vdp_bus));
             } else {
-                TMS9918A::port_write(&board_.vdp, vdp_bus);
+                chip::TMS9918A::port_write(&board_.vdp, vdp_bus);
             }
         }
         return pins;

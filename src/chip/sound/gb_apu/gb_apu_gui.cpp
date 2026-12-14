@@ -8,6 +8,7 @@
 #include "chip/sound/gb_apu/gb_apu.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline sound {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* gb_apu_t::create_chip_layout() const {
@@ -34,3 +35,4 @@ std::vector<PinSignalState> gb_apu_t::get_layout_pin_states(ChipLayout& layout) 
 }
 
 #endif
+} // namespace chip::sound

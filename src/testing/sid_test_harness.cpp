@@ -86,7 +86,7 @@ static std::string to_lower(const std::string& s) {
 
 harness_t* create(bool verbose) {
     harness_t* h = new harness_t{};
-    h->sid = new mos6581_t();
+    h->sid = new chip::mos6581_t();
     h->sid->init();
     h->sid_owned = true;
     h->verbose = verbose;
@@ -101,7 +101,7 @@ harness_t* create(bool verbose) {
     return h;
 }
 
-harness_t* create_with_sid(mos6581_t* sid, bool verbose) {
+harness_t* create_with_sid(chip::mos6581_t* sid, bool verbose) {
     harness_t* h = new harness_t{};
     h->sid = sid;
     h->sid_owned = false;
@@ -140,7 +140,7 @@ void write_reg(harness_t* h, uint8_t reg, uint8_t value) {
     bus_state_t bs = 0;
     BUS_SET_ADDR(bs, 0xD400 + reg);
     BUS_SET_DATA(bs, value);
-    mos6581_t::registers_write(h->sid, bs);
+    chip::mos6581_t::registers_write(h->sid, bs);
 }
 
 uint8_t read_osc3(harness_t* h) {
@@ -148,7 +148,7 @@ uint8_t read_osc3(harness_t* h) {
     // Read through the actual register path — tests what the CPU would see
     bus_state_t bs = 0;
     BUS_SET_ADDR(bs, 0xD400 + REG_OSC3);
-    bs = mos6581_t::registers_read(h->sid, bs);
+    bs = chip::mos6581_t::registers_read(h->sid, bs);
     return BUS_GET_DATA(bs);
 }
 
@@ -157,7 +157,7 @@ uint8_t read_env3(harness_t* h) {
     // Read through the actual register path — tests what the CPU would see
     bus_state_t bs = 0;
     BUS_SET_ADDR(bs, 0xD400 + REG_ENV3);
-    bs = mos6581_t::registers_read(h->sid, bs);
+    bs = chip::mos6581_t::registers_read(h->sid, bs);
     return BUS_GET_DATA(bs);
 }
 
@@ -374,9 +374,9 @@ void execute_command(harness_t* h, const command_t* cmd) {
 
         case cmd_type_t::REVISION:
             if (cmd->is_8580)
-                h->sid->set_revision(SID_REVISION_8580_R5);
+                h->sid->set_revision(chip::SID_REVISION_8580_R5);
             else
-                h->sid->set_revision(SID_REVISION_6581_R4AR);
+                h->sid->set_revision(chip::SID_REVISION_6581_R4AR);
             break;
 
         case cmd_type_t::WRITE:

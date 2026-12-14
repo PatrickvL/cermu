@@ -31,6 +31,7 @@
 #include <cstdint>
 #include <cstring>
 
+namespace chip::inline video {
 namespace namco_video_constants {
     // Native raster dimensions — 288×224 (36×28 tiles).
     // The physical arcade monitor is rotated 90° CW, presenting a portrait
@@ -73,3 +74,4 @@ private:
     int                   char_count_   = 0;
     uint8_t               pixel_buf_[namco_video_constants::WIDTH * namco_video_constants::HEIGHT] = {};
 };
+} // namespace chip::video

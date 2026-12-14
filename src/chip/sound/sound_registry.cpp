@@ -32,6 +32,7 @@
 #include "chip/sound/ym_fm/ym3526.hpp"
 #include "chip/sound/ym_fm/ym3812.hpp"
 
+namespace chip::inline sound {
 REGISTER_CHIP_TYPE("SN76489", sn76489_t)
 REGISTER_CHIP_TYPE("AY-3-8910", AY_3_8910)
 REGISTER_CHIP_TYPE("AY-3-8912", AY_3_8912)
@@ -54,3 +55,4 @@ REGISTER_CHIP_TYPE("YM2612",    YM2612)
 REGISTER_CHIP_TYPE("YM3438",    YM3438)
 REGISTER_CHIP_TYPE("YM3526",    YM3526)
 REGISTER_CHIP_TYPE("YM3812",    YM3812)
+} // namespace chip::sound

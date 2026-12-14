@@ -23,6 +23,7 @@
 #include <cstdint>
 #include <cstring>
 
+namespace chip::inline video {
 class amstrad_gate_array_t : public VideoChipBase {
 public:
     amstrad_gate_array_t() : VideoChipBase(ChipInfo{"Amstrad Gate Array", "Amstrad", {}}) {
@@ -175,3 +176,4 @@ private:
     // 640×400 = 256,000 bytes.
     uint8_t frame_indices_[amstrad_cpc_constants::FB_WIDTH * amstrad_cpc_constants::FB_HEIGHT] = {};
 };
+} // namespace chip::video

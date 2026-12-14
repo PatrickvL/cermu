@@ -21,7 +21,7 @@
 #include <cstring>
 #include <cstdio>
 
-using namespace fam6845::reg;
+using namespace chip::fam6845::reg;
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -92,7 +92,7 @@ static SystemDescriptor bbc_bplus_descriptor = {
     nullptr,
     create_bbc_master_hardware_traits<BBCMasterVariant::MODEL_B_PLUS>(),
     nullptr,
-    "Acorn", 1985, fam65xx::WDC_65C02_EARLYTraits.display_name, SystemType::Home
+    "Acorn", 1985, chip::fam65xx::WDC_65C02_EARLYTraits.display_name, SystemType::Home
 };
 
 static SystemDescriptor bbc_master_descriptor = {
@@ -102,7 +102,7 @@ static SystemDescriptor bbc_master_descriptor = {
     nullptr,
     create_bbc_master_hardware_traits<BBCMasterVariant::MASTER_128>(),
     nullptr,
-    "Acorn", 1986, fam65xx::WDC_65C02_EARLYTraits.display_name, SystemType::Home
+    "Acorn", 1986, chip::fam65xx::WDC_65C02_EARLYTraits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -262,7 +262,7 @@ void BBCMasterSystem<V>::tick() {
     }
 
     // ---- CPU PHI2 — address/R#W valid on bus ----
-    s = board_.w65c02.template tick<WDC_65C02::Phase::PHI2>(s);
+    s = board_.w65c02.template tick<chip::WDC_65C02::Phase::PHI2>(s);
 
     // ---- Address decode + flat-mem service + MMIO self-dispatch ----
     s = bus_.resolve(s);
@@ -295,7 +295,7 @@ void BBCMasterSystem<V>::tick() {
     board_.w65c02.sample_nmi_pin(s);
 
     // ---- CPU PHI1 ----
-    s = board_.w65c02.template tick<WDC_65C02::Phase::PHI1>(s);
+    s = board_.w65c02.template tick<chip::WDC_65C02::Phase::PHI1>(s);
 
     BUS_SET_BIT(s, BUS_RW_BIT);
     pins_ = s;
@@ -423,7 +423,7 @@ void BBCMasterSystem<V>::configure_bus_memory_map() {
 
 template<BBCMasterVariant V>
 void BBCMasterSystem<V>::update_paged_rom() {
-    board_.select_bank_at(bus_, 0, BTraits::kManifest.template find<ROMChip>(),
+    board_.select_bank_at(bus_, 0, BTraits::kManifest.template find<chip::ROMChip>(),
                            rom_select_ & 0x0F, 0x80);
 }
 

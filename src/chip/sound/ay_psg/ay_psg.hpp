@@ -66,6 +66,7 @@
     REG(0x0E, IO_PORT_A,     "I/O port A data")                                  \
     REG(0x0F, IO_PORT_B,     "I/O port B data")
 
+namespace chip::inline sound {
 namespace ay {
 namespace reg {
     AY_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -582,3 +583,4 @@ private:
     void register_debug_fields();
 #endif
 };
+} // namespace chip::sound

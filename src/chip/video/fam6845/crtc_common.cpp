@@ -13,6 +13,7 @@
 
 #include <cstring>
 
+namespace chip::inline video {
 using namespace fam6845::reg;
 
 // ============================================================================
@@ -757,3 +758,4 @@ void crtc_base_t::register_debug_fields() {
     }
 }
 #endif
+} // namespace chip::video

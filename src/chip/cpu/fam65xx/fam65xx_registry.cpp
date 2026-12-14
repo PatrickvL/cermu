@@ -35,6 +35,7 @@
 #include "chip/cpu/fam65xx/rockwell65c02.hpp"
 #include "chip/cpu/fam65xx/synertek65c02.hpp"
 
+namespace chip::inline cpu {
 REGISTER_CHIP_TYPE("MOS6502",        MOS6502)
 REGISTER_CHIP_TYPE("MOS6510",        MOS6510)
 REGISTER_CHIP_TYPE("MOS6507",        MOS6507)
@@ -52,3 +53,4 @@ REGISTER_CHIP_TYPE("RICOH_5A22",     RICOH_5A22)
 REGISTER_CHIP_TYPE("CSG8502",         CSG8502)
 
 REGISTER_CHIP_TYPE("HuC6280",         HUDSON_HUC6280)
+} // namespace chip::cpu

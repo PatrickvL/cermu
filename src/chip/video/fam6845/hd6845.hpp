@@ -6,6 +6,7 @@
 
 #include "chip/video/fam6845/crtc_common.hpp"
 
+namespace chip::inline video {
 // HD6845S — the more common variant (BBC Micro, CPC type 0)
 inline constexpr CRTCTraits HD6845S_traits = {
     .chip_name          = "HD6845S",
@@ -50,3 +51,4 @@ inline constexpr CRTCTraits HD6845_traits = {
 
 using hd6845s_t = crtc_t<HD6845S_traits>;
 using hd6845_t  = crtc_t<HD6845_traits>;
+} // namespace chip::video

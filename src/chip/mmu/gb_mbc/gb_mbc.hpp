@@ -28,6 +28,7 @@
 #include <cstring>
 #include <memory>
 
+namespace chip::inline mmu {
 // ── MBC variant type ────────────────────────────────────────────────
 enum class GbMbcType : uint8_t { None, MBC1, MBC2, MBC3, MBC5 };
 
@@ -410,3 +411,4 @@ inline uint32_t ram_size_from_header(uint8_t code) {
     static constexpr uint32_t sizes[] = { 0, 0, 8192, 32768, 131072, 65536 };
     return (code < 6) ? sizes[code] : 0;
 }
+} // namespace chip::mmu

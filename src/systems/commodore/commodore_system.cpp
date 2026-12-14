@@ -557,7 +557,7 @@ void CommodoreSystem::build_petscii_map() {
     // For each PETSCII code, convert to the host character that produces
     // it, then look up the matrix position in the host map.
     for (int p = 0; p < 256; p++) {
-        char h = petscii_to_host_char(p);
+        char h = chip::petscii_to_host_char(p);
         if (h == 0) continue;
         unsigned char uc = (unsigned char)h;
         if (uc >= 128 || !host_map[uc].valid) continue;

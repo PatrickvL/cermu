@@ -2,6 +2,7 @@
 
 #include "chip/video/vic_ii/vicii_common.hpp"
 
+namespace chip::inline video {
 // VIC-IIe variant (C128) — same timing as MOS6569, additional features
 inline constexpr VicIITraits MOS8566_traits = {
     .total_lines = 312, .visible_lines = 284, .cycles_per_line = 63,
@@ -16,3 +17,4 @@ inline constexpr VicIITraits MOS8566_traits = {
 
 // MOS8566 PAL VIC-IIe (C128) — NTTP instantiation with PAL VIC-IIe traits
 using mos8566_t = vicii_t<MOS8566_traits>;
+} // namespace chip::video

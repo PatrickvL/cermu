@@ -21,6 +21,7 @@
 #include <cstdio>
 #include <memory>
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -111,3 +112,4 @@ void ted7360_t::render_settings_content() {
     ImGui::Text("CPU cycles/line: %d", ted->timing.cpu_cycles_per_line);
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

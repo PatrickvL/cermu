@@ -38,8 +38,8 @@
 
 namespace a2600_test {
 
-using namespace tia_w::reg;
-using namespace tia_r::reg;
+using namespace chip::tia_w::reg;
+using namespace chip::tia_r::reg;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Constants
@@ -126,8 +126,8 @@ struct test_script_t {
 // ─────────────────────────────────────────────────────────────────────────────
 
 struct harness_t {
-    tia_t      tia;                  // TIA instance (standalone, no system)
-    pia6532_t  riot;                 // RIOT instance (standalone)
+    chip::tia_t      tia;                  // TIA instance (standalone, no system)
+    chip::pia6532_t  riot;                 // RIOT instance (standalone)
     uint32_t   total_color_clocks;   // Total color clocks elapsed
     uint32_t   total_cpu_cycles;     // Total CPU cycles elapsed
     std::vector<result_entry_t> results;

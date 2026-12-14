@@ -53,7 +53,7 @@ enum class TestMode {
 
 class KlausTestHarness {
 private:
-    MOS6502* cpu_;                    // Direct C++ template type
+    chip::MOS6502* cpu_;                    // Direct C++ template type
     std::vector<uint8_t> memory_;
     std::vector<uint8_t> test_binary_;
     uint64_t max_cycles_;
@@ -76,7 +76,7 @@ private:
 public:
     KlausTestHarness() : memory_(65536, 0x00), max_cycles_(KLAUS_MAX_CYCLES), trace_enabled_(false), pins_(0) {
         // Create CPU instance
-        cpu_ = new MOS6502();
+        cpu_ = new chip::MOS6502();
         
         // Initialize CPU (descriptor-free — memory I/O is handled via bus_state_t pins)
         pins_ = cpu_->init();
@@ -190,7 +190,7 @@ public:
             }
             
             // Execute one CPU cycle
-            pins_ = cpu_->tick<MOS6502::Phase::PHI2>(pins_);
+            pins_ = cpu_->tick<chip::MOS6502::Phase::PHI2>(pins_);
             cycles++;
             
             // Optional trace output

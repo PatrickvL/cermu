@@ -48,6 +48,7 @@
 // Debug field registration
 // ============================================================================
 
+namespace chip::inline sound {
 #ifdef CERMU_HAS_CHIP_DEBUG
 template <const YMTraits& Traits>
 void ym_fm_t<Traits>::register_debug_fields() {
@@ -364,3 +365,4 @@ template ChipLayout* ym_fm_t<nes_system::VRC7_Traits>::create_chip_layout() cons
 template std::vector<PinSignalState> ym_fm_t<nes_system::VRC7_Traits>::get_layout_pin_states(ChipLayout&);
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::sound

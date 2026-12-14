@@ -28,6 +28,7 @@
 // 191 / 256 ≈ 0.74609 — within 0.01% of measured PPU attenuation.
 // ============================================================================
 
+namespace chip::inline video {
 inline constexpr uint16_t NES_ATTENUATE_I = 191;
 
 // ============================================================================
@@ -131,5 +132,6 @@ inline void build_palette_cache(bool is_pal, uint32_t cache[16][64],
         }
     }
 }
+} // namespace chip::video
 
 

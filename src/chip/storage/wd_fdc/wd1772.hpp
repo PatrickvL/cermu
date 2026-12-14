@@ -36,6 +36,7 @@
     REG(0x02, SECTOR, "Sector Register")                                          \
     REG(0x03, DATA,   "Data Register")
 
+namespace chip::inline storage {
 namespace wd1772 {
     namespace reg {
         WD1772_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -194,3 +195,4 @@ private:
     }
 #endif
 };
+} // namespace chip::storage

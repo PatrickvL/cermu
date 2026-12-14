@@ -22,6 +22,7 @@
 #include <imgui.h>
 #endif
 
+namespace chip::inline cpu {
 using namespace z80;
 
 // ============================================================================
@@ -190,3 +191,4 @@ template void                       z80_t<SharpSM83Traits>::render_debug_content
 } // namespace z80
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

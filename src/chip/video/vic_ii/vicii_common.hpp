@@ -148,6 +148,7 @@
 // VIC-II REGISTER TRAITS
 // ============================================================================
 
+namespace chip::inline video {
 inline constexpr ChipRegTraits vicii_reg_traits = {
     .num_registers  = 66,
     .register_width = 1,
@@ -259,6 +260,7 @@ constexpr uint16_t VICII_BORDER_LEFT_CSEL1 = 24; // 0x18
 constexpr uint16_t VICII_BORDER_LEFT_CSEL0 = 31; // 0x1F (7 pixels later)
 constexpr uint16_t VICII_BORDER_RIGHT_CSEL0 = 335; // 0x14F (9 pixels earlier)
 constexpr uint16_t VICII_BORDER_RIGHT_CSEL1 = 344; // 0x158
+} // namespace chip::video
 
 // VIC-II access types (Documentation section 3.6.2)
 // PHI1 = PHI2 low
@@ -290,6 +292,7 @@ constexpr uint16_t VICII_BORDER_RIGHT_CSEL1 = 344; // 0x158
 // Trait instances live in per-variant headers:
 //   mos6569.hpp, mos6567.hpp, mos8566.hpp, mos8564.hpp
 
+namespace chip::inline video {
 // ========================================================================================
 // CYCLE TABLE ENTRY TYPE (needed for timing unit)
 // ========================================================================================
@@ -662,3 +665,4 @@ struct vicii_t : public vicii_base_t {
         init_base(Traits, bank_change);
     }
 };
+} // namespace chip::video

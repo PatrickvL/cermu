@@ -8,6 +8,7 @@
 #include "chip/video/tms9918/genesis_315_5313.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* genesis_vdp_t::create_chip_layout() const {
@@ -61,3 +62,4 @@ std::vector<PinSignalState> genesis_vdp_t::get_layout_pin_states(ChipLayout& lay
 }
 
 #endif
+} // namespace chip::video

@@ -26,6 +26,7 @@
 #include "chip/mmu/mos8722.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline mmu {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* mos8722_t::create_chip_layout() const {
@@ -68,3 +69,4 @@ std::vector<PinSignalState> mos8722_t::get_layout_pin_states(ChipLayout& /*layou
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::mmu

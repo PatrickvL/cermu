@@ -15,6 +15,7 @@
 #include "chip/sound/sid_waveform_tables.hpp"
 #include <cmath>
 
+namespace chip::inline sound {
 namespace sid_tables {
 
 // ---------- Pulldown model parameters ----------
@@ -506,3 +507,4 @@ void init_waveform_tables() {
 }
 
 } // namespace sid_tables
+} // namespace chip::sound

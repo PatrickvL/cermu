@@ -36,6 +36,7 @@
 // Namco WSG Variant
 // ============================================================================
 
+namespace chip::inline sound {
 enum class WSGVariant : uint8_t {
     WSG3,   // 3-channel (Pac-Man, Pengo)
     WSG8,   // 8-channel (Galaga, etc.)
@@ -321,3 +322,4 @@ private:
     }
 #endif
 };
+} // namespace chip::sound

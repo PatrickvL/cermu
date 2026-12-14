@@ -52,7 +52,7 @@ public:
 
     // ── Wiring — called once during system initialization ───────────────
 
-    void wire(mos6529_t* pio1, mos6529_t* pio2) {
+    void wire(chip::mos6529_t* pio1, chip::mos6529_t* pio2) {
         pio1_ = pio1;
         pio2_ = pio2;
     }
@@ -103,8 +103,8 @@ public:
 
     // ── Direct access to the logic chips (for debug/GUI) ────────────────
 
-    const LS139& decoder()   const { return decoder_; }
-    const LS175& rom_latch() const { return rom_latch_; }
+    const chip::LS139& decoder()   const { return decoder_; }
+    const chip::LS175& rom_latch() const { return rom_latch_; }
 
 private:
     // ── Pre-decoded I/O sub-device table ────────────────────────────────
@@ -180,10 +180,10 @@ private:
         return bus;
     }
 
-    LS139       decoder_;           // 74LS139 (U20) — I/O sub-page decode
-    LS175       rom_latch_;         // 74LS175 (U21) — ROM bank select latch
-    mos6529_t*  pio1_ = nullptr;    // MOS 6529B PIO1 (non-owning)
-    mos6529_t*  pio2_ = nullptr;    // MOS 6529B PIO2 (non-owning)
+    chip::LS139       decoder_;           // 74LS139 (U20) — I/O sub-page decode
+    chip::LS175       rom_latch_;         // 74LS175 (U21) — ROM bank select latch
+    chip::mos6529_t*  pio1_ = nullptr;    // MOS 6529B PIO1 (non-owning)
+    chip::mos6529_t*  pio2_ = nullptr;    // MOS 6529B PIO2 (non-owning)
 
     // ROM bank state (mirrored from LS175 Q outputs for fast access)
     uint8_t low_bank_  = 0;        // Q1:Q0 → 0=BASIC, 1=Function LO, 2=Cart LO

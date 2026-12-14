@@ -41,7 +41,7 @@ public:
 
     // ── Wiring — called once during system initialization ───────────────
 
-    void wire(vic_base_t* vic, mos6522_t* via1, mos6522_t* via2) {
+    void wire(chip::vic_base_t* vic, chip::mos6522_t* via1, chip::mos6522_t* via2) {
         vic_  = vic;
         via1_ = via1;
         via2_ = via2;
@@ -76,7 +76,7 @@ public:
 
     // ── Direct access to the 74LS138 (for debug/GUI) ────────────────────
 
-    const LS138& decoder() const { return decoder_; }
+    const chip::LS138& decoder() const { return decoder_; }
 
 private:
     // ── Address decode: A5:A4 selects chip, A3:A0 selects register ──────
@@ -131,8 +131,8 @@ private:
         return bus;
     }
 
-    LS138       decoder_;         // 74LS138 — address decoder
-    vic_base_t* vic_  = nullptr;  // MOS 6560/6561 (non-owning)
-    mos6522_t*  via1_ = nullptr;  // VIA 1 (non-owning)
-    mos6522_t*  via2_ = nullptr;  // VIA 2 (non-owning)
+    chip::LS138       decoder_;         // 74LS138 — address decoder
+    chip::vic_base_t* vic_  = nullptr;  // MOS 6560/6561 (non-owning)
+    chip::mos6522_t*  via1_ = nullptr;  // VIA 1 (non-owning)
+    chip::mos6522_t*  via2_ = nullptr;  // VIA 2 (non-owning)
 };

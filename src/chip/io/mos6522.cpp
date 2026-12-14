@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <cstdio>
 
+namespace chip::inline io {
 #ifdef CERMU_HAS_GUI
 bool mos6522_t::has_settings_content() const { return true; }
 #endif
@@ -381,3 +382,4 @@ bus_state_t mos6522_t::tick(bus_state_t bus_state) {
 }
 
 REGISTER_CHIP_TYPE("MOS6522", mos6522_t)
+} // namespace chip::io

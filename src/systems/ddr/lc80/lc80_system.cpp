@@ -17,7 +17,7 @@ static SystemDescriptor lc80_descriptor = {
     "VEB Mikroelektronik LC 80 — U880 @ 900kHz, 1KB RAM, 7-segment LED display (1984)",
     "lc80", {"LC80", "LC-80"},
     nullptr, {}, nullptr,
-    "Robotron", 1984, z80::U880Traits.display_name, SystemType::Other
+    "Robotron", 1984, chip::z80::U880Traits.display_name, SystemType::Other
 };
 
 // ============================================================================

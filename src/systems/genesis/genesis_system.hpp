@@ -73,26 +73,26 @@ namespace genesis_constants {
 // Note: Genesis uses 24-bit address bus, but we map it into 16-bit segments
 // for the manifest system. The 68K address decoding is done in the system tick.
 
-#define GENESIS_BUS_DEFAULT_STATE (MC68000::default_bus_state())
+#define GENESIS_BUS_DEFAULT_STATE (chip::MC68000::default_bus_state())
 
 // Genesis doesn't fit neatly into the 16-bit manifest pattern because of
 // its 24-bit address space. We use a minimal manifest for chip registration
 // and do address decoding manually in the tick loop.
 
 inline constexpr auto kGenesisManifest = make_manifest(
-    Slot<MC68000>{.base_addr = 0x0000, .label = "MC68000"},
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80 (Sound CPU)"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = genesis_constants::MAIN_RAM_SIZE,
+    Slot<chip::MC68000>{.base_addr = 0x0000, .label = "MC68000"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80 (Sound CPU)"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = genesis_constants::MAIN_RAM_SIZE,
                   .label = "Main RAM (64KB)"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = genesis_constants::Z80_RAM_SIZE,
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = genesis_constants::Z80_RAM_SIZE,
                   .label = "Z80 RAM (8KB)"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = genesis_constants::MAX_ROM_SIZE,
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = genesis_constants::MAX_ROM_SIZE,
                   .label = "Cartridge ROM"},
-    Slot<genesis_vdp_t>{.base_addr = 0xC000, .addr_mask = 0x001F,
+    Slot<chip::genesis_vdp_t>{.base_addr = 0xC000, .addr_mask = 0x001F,
                         .label = "VDP (315-5313)"},
-    Slot<YM2612>{.base_addr = 0xA040, .addr_mask = 0x0003,
+    Slot<chip::YM2612>{.base_addr = 0xA040, .addr_mask = 0x0003,
                    .label = "YM2612"},
-    Slot<sn76489_t>{.base_addr = 0x0000, .label = "SN76489 PSG"},
+    Slot<chip::sn76489_t>{.base_addr = 0x0000, .label = "SN76489 PSG"},
 
     // Ports
     Slot<PortControlDB9>{.name = "Controller Port 1", .port_number = 1, .default_device = "genesis_pad"},
@@ -108,14 +108,14 @@ struct GenesisBoard : Board<GenesisBusSpec> {
     using ComponentTuple = decltype(kGenesisManifest)::component_tuple;
     ComponentTuple components_;
 
-    MC68000&        m68k     = std::get<0>(components_);
-    ZilogZ80A&      z80      = std::get<1>(components_);
-    RAMChip&        main_ram = std::get<2>(components_);
-    RAMChip&        z80_ram  = std::get<3>(components_);
-    ROMChip&        rom      = std::get<4>(components_);
-    genesis_vdp_t&  vdp      = std::get<5>(components_);
-    YM2612&         fm       = std::get<6>(components_);
-    sn76489_t&      psg      = std::get<7>(components_);
+    chip::MC68000&        m68k     = std::get<0>(components_);
+    chip::ZilogZ80A&      z80      = std::get<1>(components_);
+    chip::RAMChip&        main_ram = std::get<2>(components_);
+    chip::RAMChip&        z80_ram  = std::get<3>(components_);
+    chip::ROMChip&        rom      = std::get<4>(components_);
+    chip::genesis_vdp_t&  vdp      = std::get<5>(components_);
+    chip::YM2612&         fm       = std::get<6>(components_);
+    chip::sn76489_t&      psg      = std::get<7>(components_);
 
     PortControlDB9&  ctrl1_port = std::get<8>(components_);
     PortControlDB9&  ctrl2_port = std::get<9>(components_);

@@ -45,11 +45,11 @@ bool CommodoreSystem::serial_trap_attention(CPU& cpu, uint8_t* ram, uint16_t res
         if (!drive) ram[IEC::ZP_STATUS] |= 0x80;  // Device not present
     }
 
-    uint8_t p = cpu.get(reg::P);
+    uint8_t p = cpu.get(chip::reg::P);
     p &= ~0x01;  // Clear carry
     p &= ~0x04;  // Clear interrupt disable
-    cpu.set(reg::P, p);
-    cpu.set(reg::PC, resume_pc);
+    cpu.set(chip::reg::P, p);
+    cpu.set(chip::reg::PC, resume_pc);
     cpu.transition_to_fetch();
     return true;
 }
@@ -69,11 +69,11 @@ bool CommodoreSystem::serial_trap_send(CPU& cpu, uint8_t* ram, uint16_t resume_p
 
     drive->trap_send(iecdata);
 
-    uint8_t p = cpu.get(reg::P);
+    uint8_t p = cpu.get(chip::reg::P);
     p &= ~0x01;
     p &= ~0x04;
-    cpu.set(reg::P, p);
-    cpu.set(reg::PC, resume_pc);
+    cpu.set(chip::reg::P, p);
+    cpu.set(chip::reg::PC, resume_pc);
     cpu.transition_to_fetch();
     return true;
 }
@@ -93,18 +93,18 @@ bool CommodoreSystem::serial_trap_receive(CPU& cpu, uint8_t* ram, uint16_t resum
     int status = drive->trap_receive(data);
 
     ram[IEC::ZP_TMP_IN] = data;
-    cpu.set(reg::A, data);
+    cpu.set(chip::reg::A, data);
 
     if (status)
         ram[IEC::ZP_STATUS] |= static_cast<uint8_t>(status);
 
-    uint8_t p = cpu.get(reg::P);
+    uint8_t p = cpu.get(chip::reg::P);
     p &= ~0x01;  // Clear carry
     p &= ~0x04;  // Clear interrupt disable
     if (data & 0x80) p |= 0x80; else p &= ~0x80;  // N flag
     if (data == 0)   p |= 0x02; else p &= ~0x02;  // Z flag
-    cpu.set(reg::P, p);
-    cpu.set(reg::PC, resume_pc);
+    cpu.set(chip::reg::P, p);
+    cpu.set(chip::reg::PC, resume_pc);
     cpu.transition_to_fetch();
     return true;
 }
@@ -115,14 +115,14 @@ bool CommodoreSystem::serial_trap_ready(CPU& cpu, uint16_t resume_pc) {
     auto* drive = find_iec_drive(serial_trap_.active_device);
     if (!drive) return false;
 
-    cpu.set(reg::A, static_cast<uint8_t>(1));
+    cpu.set(chip::reg::A, static_cast<uint8_t>(1));
 
-    uint8_t p = cpu.get(reg::P);
+    uint8_t p = cpu.get(chip::reg::P);
     p &= ~0x80;  // Clear sign
     p &= ~0x02;  // Clear zero
     p &= ~0x04;  // Clear interrupt disable
-    cpu.set(reg::P, p);
-    cpu.set(reg::PC, resume_pc);
+    cpu.set(chip::reg::P, p);
+    cpu.set(chip::reg::PC, resume_pc);
     cpu.transition_to_fetch();
     return true;
 }

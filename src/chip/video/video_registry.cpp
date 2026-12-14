@@ -20,6 +20,7 @@
 #include "chip/video/vic_ii/mos8564.hpp"
 #include "chip/video/vic_ii/mos8566.hpp"
 
+namespace chip::inline video {
 REGISTER_CHIP_TYPE("MC6847", mc6847_t)
 REGISTER_CHIP_TYPE("MC6845", mc6845_t)
 REGISTER_CHIP_TYPE("MOS8563", mos8563_t)
@@ -30,3 +31,4 @@ REGISTER_CHIP_TYPE("6C001E-7",  ferranti_ula_t)
 REGISTER_CHIP_TYPE("Amstrad Gate Array", amstrad_gate_array_t)
 REGISTER_CHIP_TYPE("MOS8564", mos8564_t)
 REGISTER_CHIP_TYPE("MOS8566", mos8566_t)
+} // namespace chip::video

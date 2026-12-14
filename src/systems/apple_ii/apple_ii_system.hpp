@@ -119,7 +119,7 @@ template<> struct AppleIIVariantTraits<AppleIIVariant::APPLE_IIC> {
 // Soft switches at $C000-$C0FF are implemented in the system tick, not the bus.
 //
 
-#define APPLE_II_BUS_DEFAULT_STATE (MOS6502::default_bus_state())
+#define APPLE_II_BUS_DEFAULT_STATE (chip::MOS6502::default_bus_state())
 
 // Apple II (original, 48K)
 // RAM split into 32KB + 16KB (sizes must be power-of-2).
@@ -127,10 +127,10 @@ template<> struct AppleIIVariantTraits<AppleIIVariant::APPLE_IIC> {
 // Character ROM not bus-mapped — loaded manually in initialize().
 inline constexpr auto kAppleIIManifest = make_manifest(
     // Chips
-    Slot<MOS6502>{.base_addr = 0, .label = "MOS 6502"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "Main RAM"},
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 16384, .label = "Upper RAM"},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 16384, .label = "ROM", .rom = {"apple2.rom|APPLE2.ROM|apple2o.rom"}},
+    Slot<chip::MOS6502>{.base_addr = 0, .label = "MOS 6502"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "Main RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 16384, .label = "Upper RAM"},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 16384, .label = "ROM", .rom = {"apple2.rom|APPLE2.ROM|apple2o.rom"}},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Expansion Slots"},
@@ -141,9 +141,9 @@ inline constexpr auto kAppleIIManifest = make_manifest(
 // Character ROM not bus-mapped — loaded manually in initialize().
 inline constexpr auto kAppleIIeManifest = make_manifest(
     // Chips
-    Slot<WDC_65C02>{.base_addr = 0, .label = "WDC 65C02"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 131072, .label = "RAM", .bank_size = 65536},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 16384, .label = "ROM", .rom = {"apple2e.rom|APPLE2E.ROM|apple2e_enhanced.rom"}},
+    Slot<chip::WDC_65C02>{.base_addr = 0, .label = "WDC 65C02"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 131072, .label = "RAM", .bank_size = 65536},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 16384, .label = "ROM", .rom = {"apple2e.rom|APPLE2E.ROM|apple2e_enhanced.rom"}},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Expansion Slots"},
@@ -154,9 +154,9 @@ inline constexpr auto kAppleIIeManifest = make_manifest(
 // Character ROM not bus-mapped — loaded manually in initialize().
 inline constexpr auto kAppleIIcManifest = make_manifest(
     // Chips
-    Slot<WDC_65C02>{.base_addr = 0, .label = "WDC 65C02"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 131072, .label = "RAM", .bank_size = 65536},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 32768, .label = "ROM", .bank_size = 16384, .rom = {"apple2c.rom|APPLE2C.ROM|apple2c_v4.rom"}},
+    Slot<chip::WDC_65C02>{.base_addr = 0, .label = "WDC 65C02"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 131072, .label = "RAM", .bank_size = 65536},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 32768, .label = "ROM", .bank_size = 16384, .rom = {"apple2c.rom|APPLE2C.ROM|apple2c_v4.rom"}},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Expansion Slots"},
@@ -196,14 +196,14 @@ template<>
 struct AppleIIBoard<AppleIIVariant::APPLE_II>
     : Board<AppleIIBusTraits<AppleIIVariant::APPLE_II>::Spec> {
     using BT  = AppleIIBusTraits<AppleIIVariant::APPLE_II>;
-    using CPU = MOS6502;
+    using CPU = chip::MOS6502;
     using ComponentTuple = decltype(kAppleIIManifest)::component_tuple;
     ComponentTuple components_;
 
-    MOS6502& cpu       = std::get<0>(components_);
-    RAMChip& ram       = std::get<1>(components_);
-    RAMChip& upper_ram = std::get<2>(components_);
-    ROMChip& rom       = std::get<3>(components_);
+    chip::MOS6502& cpu       = std::get<0>(components_);
+    chip::RAMChip& ram       = std::get<1>(components_);
+    chip::RAMChip& upper_ram = std::get<2>(components_);
+    chip::ROMChip& rom       = std::get<3>(components_);
 
     PortCassette&       cassette_port  = std::get<4>(components_);
     PortExpansion&      expansion_port = std::get<5>(components_);
@@ -217,13 +217,13 @@ template<>
 struct AppleIIBoard<AppleIIVariant::APPLE_IIE>
     : Board<AppleIIBusTraits<AppleIIVariant::APPLE_IIE>::Spec> {
     using BT  = AppleIIBusTraits<AppleIIVariant::APPLE_IIE>;
-    using CPU = WDC_65C02;
+    using CPU = chip::WDC_65C02;
     using ComponentTuple = decltype(kAppleIIeManifest)::component_tuple;
     ComponentTuple components_;
 
-    WDC_65C02& cpu = std::get<0>(components_);
-    RAMChip&   ram = std::get<1>(components_);
-    ROMChip&   rom = std::get<2>(components_);
+    chip::WDC_65C02& cpu = std::get<0>(components_);
+    chip::RAMChip&   ram = std::get<1>(components_);
+    chip::ROMChip&   rom = std::get<2>(components_);
 
     PortCassette&       cassette_port  = std::get<3>(components_);
     PortExpansion&      expansion_port = std::get<4>(components_);
@@ -237,13 +237,13 @@ template<>
 struct AppleIIBoard<AppleIIVariant::APPLE_IIC>
     : Board<AppleIIBusTraits<AppleIIVariant::APPLE_IIC>::Spec> {
     using BT  = AppleIIBusTraits<AppleIIVariant::APPLE_IIC>;
-    using CPU = WDC_65C02;
+    using CPU = chip::WDC_65C02;
     using ComponentTuple = decltype(kAppleIIcManifest)::component_tuple;
     ComponentTuple components_;
 
-    WDC_65C02& cpu = std::get<0>(components_);
-    RAMChip&   ram = std::get<1>(components_);
-    ROMChip&   rom = std::get<2>(components_);
+    chip::WDC_65C02& cpu = std::get<0>(components_);
+    chip::RAMChip&   ram = std::get<1>(components_);
+    chip::ROMChip&   rom = std::get<2>(components_);
 
     PortCassette&       cassette_port  = std::get<3>(components_);
     PortExpansion&      expansion_port = std::get<4>(components_);

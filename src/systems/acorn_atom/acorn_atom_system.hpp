@@ -38,19 +38,19 @@
 #include <cstdint>
 
 // Default bus state for the Atom — inherited from MOS 6502 defaults.
-#define ATOM_BUS_DEFAULT_STATE (MOS6502::default_bus_state())
+#define ATOM_BUS_DEFAULT_STATE (chip::MOS6502::default_bus_state())
 
 inline constexpr auto kAtomManifest = make_manifest(
     // Chips
-    Slot<MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "RAM"},
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 0x2000, .label = "Video RAM"},
-    Slot<i8255_t>{.base_addr = 0xB000, .addr_mask = 0xFFFC, .label = "i8255 PPI"},
-    Slot<mos6522_t>{.base_addr = 0xB800, .addr_mask = 0xFFF0, .label = "VIA 6522"},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x1000, .label = "BASIC", .rom = {"atom_basic.rom|abasic.rom|ABASIC.ROM|BASIC.ROM|basic.rom"}},
-    Slot<ROMChip>{.base_addr = 0xD000, .size_bytes = 0x0800, .label = "FP ROM", .rom = {"atom_fp.rom|afloat.rom|FP.ROM|fp.rom", true}},
-    Slot<ROMChip>{.base_addr = 0xF000, .size_bytes = 0x1000, .label = "OS ROM", .rom = {"atom_os.rom|akernel.rom|os.rom"}},
-    Slot<mc6847_t>{.base_addr = 0x0000, .label = "MC6847 VDG"},
+    Slot<chip::MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 0x2000, .label = "Video RAM"},
+    Slot<chip::i8255_t>{.base_addr = 0xB000, .addr_mask = 0xFFFC, .label = "i8255 PPI"},
+    Slot<chip::mos6522_t>{.base_addr = 0xB800, .addr_mask = 0xFFF0, .label = "VIA 6522"},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x1000, .label = "BASIC", .rom = {"atom_basic.rom|abasic.rom|ABASIC.ROM|BASIC.ROM|basic.rom"}},
+    Slot<chip::ROMChip>{.base_addr = 0xD000, .size_bytes = 0x0800, .label = "FP ROM", .rom = {"atom_fp.rom|afloat.rom|FP.ROM|fp.rom", true}},
+    Slot<chip::ROMChip>{.base_addr = 0xF000, .size_bytes = 0x1000, .label = "OS ROM", .rom = {"atom_os.rom|akernel.rom|os.rom"}},
+    Slot<chip::mc6847_t>{.base_addr = 0x0000, .label = "MC6847 VDG"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortExpansion>{.name = "Expansion Port"},
@@ -66,15 +66,15 @@ struct AtomBoard : Board<AcornAtomBusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    MOS6502&   cpu    = std::get<0>(components_);
-    RAMChip&   ram    = std::get<1>(components_);
-    RAMChip&   vram   = std::get<2>(components_);
-    i8255_t&   ppi    = std::get<3>(components_);
-    mos6522_t& via    = std::get<4>(components_);
-    ROMChip&   basic  = std::get<5>(components_);
-    ROMChip&   fp_rom = std::get<6>(components_);
-    ROMChip&   os_rom = std::get<7>(components_);
-    mc6847_t&  vdg    = std::get<8>(components_);
+    chip::MOS6502&   cpu    = std::get<0>(components_);
+    chip::RAMChip&   ram    = std::get<1>(components_);
+    chip::RAMChip&   vram   = std::get<2>(components_);
+    chip::i8255_t&   ppi    = std::get<3>(components_);
+    chip::mos6522_t& via    = std::get<4>(components_);
+    chip::ROMChip&   basic  = std::get<5>(components_);
+    chip::ROMChip&   fp_rom = std::get<6>(components_);
+    chip::ROMChip&   os_rom = std::get<7>(components_);
+    chip::mc6847_t&  vdg    = std::get<8>(components_);
 
     // Port aliases
     PortCassette&       cassette_port  = std::get<9>(components_);

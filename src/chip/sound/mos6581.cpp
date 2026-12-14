@@ -8,6 +8,7 @@
 #include <cmath>
 #include <cstdio>  // For snprintf
 
+namespace chip::inline sound {
 REGISTER_CHIP_TYPE("MOS6581", mos6581_t)
 
 // Fast tanh approximation: x / (1 + |x|).
@@ -1391,3 +1392,4 @@ bus_state_t mos6581_t::tick_audio(bus_state_t bus_state) {
 #endif
     return bus_state;
 }
+} // namespace chip::sound

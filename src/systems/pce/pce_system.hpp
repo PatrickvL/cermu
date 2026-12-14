@@ -36,7 +36,7 @@ enum class PCEVariant { PCE, TG16, SGX };
 // PC Engine default bus state
 // ============================================================================
 
-#define PCE_BUS_DEFAULT_STATE (HUDSON_HUC6280::default_bus_state())
+#define PCE_BUS_DEFAULT_STATE (chip::HUDSON_HUC6280::default_bus_state())
 
 // ============================================================================
 // PC Engine Manifest
@@ -44,14 +44,14 @@ enum class PCEVariant { PCE, TG16, SGX };
 
 inline constexpr auto kPCEManifest = make_manifest(
     // Chips
-    Slot<HUDSON_HUC6280>{.base_addr = 0x0000, .label = "HuC6280"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = pce_constants::MAX_ROM_SIZE,
+    Slot<chip::HUDSON_HUC6280>{.base_addr = 0x0000, .label = "HuC6280"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = pce_constants::MAX_ROM_SIZE,
                   .label = "HuCard ROM"},
-    Slot<RAMChip>{.base_addr = 0x2000, .size_bytes = pce_constants::RAM_SIZE,
+    Slot<chip::RAMChip>{.base_addr = 0x2000, .size_bytes = pce_constants::RAM_SIZE,
                   .label = "Work RAM"},
-    Slot<huc6270_t>{.base_addr = pce_constants::IO_VDC, .addr_mask = 0x0003,
+    Slot<chip::huc6270_t>{.base_addr = pce_constants::IO_VDC, .addr_mask = 0x0003,
                     .label = "HuC6270 VDC"},
-    Slot<huc6260_t>{.base_addr = pce_constants::IO_VCE, .addr_mask = 0x0007,
+    Slot<chip::huc6260_t>{.base_addr = pce_constants::IO_VCE, .addr_mask = 0x0007,
                     .label = "HuC6260 VCE"},
     // Ports
     Slot<PortControlDB9>{.name = "Controller Port", .port_number = 1,
@@ -68,11 +68,11 @@ struct PCEBoard : Board<PCEBusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    HUDSON_HUC6280&   cpu  = std::get<0>(components_);
-    ROMChip&     rom  = std::get<1>(components_);
-    RAMChip&     ram  = std::get<2>(components_);
-    huc6270_t&   vdc  = std::get<3>(components_);
-    huc6260_t&   vce  = std::get<4>(components_);
+    chip::HUDSON_HUC6280&   cpu  = std::get<0>(components_);
+    chip::ROMChip&     rom  = std::get<1>(components_);
+    chip::RAMChip&     ram  = std::get<2>(components_);
+    chip::huc6270_t&   vdc  = std::get<3>(components_);
+    chip::huc6260_t&   vce  = std::get<4>(components_);
 
     // Port aliases
     PortControlDB9&     ctrl_port    = std::get<5>(components_);

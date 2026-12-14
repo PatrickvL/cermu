@@ -59,15 +59,15 @@ template<> struct SG1000VariantTraits<SG1000Variant::SC3000> {
 // SG-1000 default bus state
 // ============================================================================
 
-#define SG1000_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define SG1000_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 inline constexpr auto kSG1000Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "Cart ROM"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x10000, .label = "RAM"},
-    Slot<sn76489_t>{.base_addr = 0x007E, .label = "SN76489"},
-    Slot<TMS9918A>{.base_addr = 0x00BE, .label = "TMS9918A"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "Cart ROM"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x10000, .label = "RAM"},
+    Slot<chip::sn76489_t>{.base_addr = 0x007E, .label = "SN76489"},
+    Slot<chip::TMS9918A>{.base_addr = 0x00BE, .label = "TMS9918A"},
     // Ports
     Slot<PortControlDB9>{.name = "Controller Port 1", .port_number = 1, .default_device = "joystick"},
     Slot<PortControlDB9>{.name = "Controller Port 2", .port_number = 2, .default_device = "joystick"},
@@ -84,11 +84,11 @@ struct SG1000Board : Board<SG1000BusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    ZilogZ80A& z80  = std::get<0>(components_);
-    ROMChip&   cart = std::get<1>(components_);
-    RAMChip&   ram  = std::get<2>(components_);
-    sn76489_t& psg  = std::get<3>(components_);
-    TMS9918A&  vdp  = std::get<4>(components_);
+    chip::ZilogZ80A& z80  = std::get<0>(components_);
+    chip::ROMChip&   cart = std::get<1>(components_);
+    chip::RAMChip&   ram  = std::get<2>(components_);
+    chip::sn76489_t& psg  = std::get<3>(components_);
+    chip::TMS9918A&  vdp  = std::get<4>(components_);
 
     // Port aliases
     PortControlDB9&     ctrl1_port     = std::get<5>(components_);

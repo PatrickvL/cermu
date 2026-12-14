@@ -12,6 +12,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // WDC W65C02S — Modern CMOS with Rockwell + WAI/STP extensions
@@ -71,3 +72,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::WDC_W65C02STraits>()
   return create_wdc_w65c02s_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

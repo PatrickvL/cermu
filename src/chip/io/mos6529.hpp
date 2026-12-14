@@ -40,6 +40,7 @@
     FLD(PORT, P6, 6:6, "Port bit 6", Flag, 0, 0)                              \
     FLD(PORT, P7, 7:7, "Port bit 7", Flag, 0, 0)
 
+namespace chip::inline io {
 namespace mos6529 { namespace reg {
 MOS6529_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
 } } // namespace mos6529::reg
@@ -117,3 +118,4 @@ private:
     }
 #endif
 };
+} // namespace chip::io

@@ -58,7 +58,7 @@
 enum class C128Variant { C128, C128DCR };
 
 // Default bus state — CSG 8502 (same pinout as MOS 6510)
-#define C128_BUS_DEFAULT_STATE (CSG8502::default_bus_state())
+#define C128_BUS_DEFAULT_STATE (chip::CSG8502::default_bus_state())
 
 // =============================================================================
 // C128 chip manifest — declarative memory layout
@@ -85,25 +85,25 @@ enum class C128Variant { C128, C128DCR };
 
 inline constexpr auto kC128Manifest = make_manifest(
     // Chips
-    Slot<CSG8502>{.label = "CSG 8502"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00020000, .label = "Main RAM", .bank_size = 65536},
-    Slot<ROMChip>{.base_addr = 0x4000, .size_bytes = 0x4000, .label = "BASIC lo", .bank_size = 0x4000, .overlay_group = 1, .rom = {"basic-4000.318018-04.bin|c128_basic_lo.rom|basic_lo.rom|basiclo.rom|basic.318023-02.bin@0"}},
-    Slot<ROMChip>{.base_addr = 0x8000, .size_bytes = 0x4000, .label = "BASIC hi", .bank_size = 0x4000, .overlay_group = 1, .rom = {"basic-8000.318019-04.bin|c128_basic_hi.rom|basic_hi.rom|basichi.rom|basic.318023-02.bin@16384"}},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x1000, .label = "Editor ROM", .bank_size = 0x1000, .overlay_group = 1, .rom = {"c128_editor.rom|editor.rom|kernal.318020-05.bin@0"}},
-    Slot<ROMChip>{.base_addr = 0xD000, .size_bytes = 0x2000, .label = "Character ROM", .bank_size = 0x2000, .overlay_group = 1, .rom = {"characters.390059-01.bin|c128_chargen.rom|chargen.rom|characters.rom"}},
-    Slot<ROMChip>{.base_addr = 0xE000, .size_bytes = 0x2000, .label = "Kernal ROM", .bank_size = 0x2000, .overlay_group = 1, .rom = {"c128_kernal.rom|kernal.rom|kernal.318020-05.bin@8192"}},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x1000, .label = "Z80 BIOS", .bank_size = 0x1000, .overlay_group = 1, .rom = {"z80bios-128.rom|z80bios.rom|kernal.318020-05.bin@4096"}},
-    Slot<ROMChip>{.base_addr = 0xA000, .size_bytes = 0x2000, .label = "C64 BASIC", .bank_size = 0x2000, .overlay_group = 1, .rom = {"basic64-901226-01.bin|basic.901226-01.bin|c64_basic.rom"}},
-    Slot<ROMChip>{.base_addr = 0xE000, .size_bytes = 0x2000, .label = "C64 Kernal", .bank_size = 0x2000, .overlay_group = 1, .rom = {"kernal64-901227-03.bin|kernal.901227-03.bin|c64_kernal.rom"}},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "VDC VRAM", .bank_size = 0x4000, .overlay_group = 1},
-    Slot<ZilogZ80A>{.label = "Zilog Z80A"},
-    Slot<mos8566_t>{.base_addr = 0xD000, .label = "MOS 8566 VIC-IIe", .bank_size = 0x400},
-    Slot<mos6581_t>{.base_addr = 0xD400, .label = "MOS 6581 SID", .bank_size = 0x400},
-    Slot<MOS2114>{.base_addr = 0xD800, .label = "Color RAM"},
-    Slot<mos8563_t>{.base_addr = 0xD600, .label = "MOS 8563 VDC"},
-    Slot<mos8722_t>{.base_addr = 0xD500, .label = "MOS 8722 MMU"},
-    Slot<mos6526_t>{.base_addr = 0xDC00, .label = "CIA 1"},
-    Slot<mos6526_t>{.base_addr = 0xDD00, .label = "CIA 2"},
+    Slot<chip::CSG8502>{.label = "CSG 8502"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x00020000, .label = "Main RAM", .bank_size = 65536},
+    Slot<chip::ROMChip>{.base_addr = 0x4000, .size_bytes = 0x4000, .label = "BASIC lo", .bank_size = 0x4000, .overlay_group = 1, .rom = {"basic-4000.318018-04.bin|c128_basic_lo.rom|basic_lo.rom|basiclo.rom|basic.318023-02.bin@0"}},
+    Slot<chip::ROMChip>{.base_addr = 0x8000, .size_bytes = 0x4000, .label = "BASIC hi", .bank_size = 0x4000, .overlay_group = 1, .rom = {"basic-8000.318019-04.bin|c128_basic_hi.rom|basic_hi.rom|basichi.rom|basic.318023-02.bin@16384"}},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x1000, .label = "Editor ROM", .bank_size = 0x1000, .overlay_group = 1, .rom = {"c128_editor.rom|editor.rom|kernal.318020-05.bin@0"}},
+    Slot<chip::ROMChip>{.base_addr = 0xD000, .size_bytes = 0x2000, .label = "Character ROM", .bank_size = 0x2000, .overlay_group = 1, .rom = {"characters.390059-01.bin|c128_chargen.rom|chargen.rom|characters.rom"}},
+    Slot<chip::ROMChip>{.base_addr = 0xE000, .size_bytes = 0x2000, .label = "Kernal ROM", .bank_size = 0x2000, .overlay_group = 1, .rom = {"c128_kernal.rom|kernal.rom|kernal.318020-05.bin@8192"}},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x1000, .label = "Z80 BIOS", .bank_size = 0x1000, .overlay_group = 1, .rom = {"z80bios-128.rom|z80bios.rom|kernal.318020-05.bin@4096"}},
+    Slot<chip::ROMChip>{.base_addr = 0xA000, .size_bytes = 0x2000, .label = "C64 BASIC", .bank_size = 0x2000, .overlay_group = 1, .rom = {"basic64-901226-01.bin|basic.901226-01.bin|c64_basic.rom"}},
+    Slot<chip::ROMChip>{.base_addr = 0xE000, .size_bytes = 0x2000, .label = "C64 Kernal", .bank_size = 0x2000, .overlay_group = 1, .rom = {"kernal64-901227-03.bin|kernal.901227-03.bin|c64_kernal.rom"}},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "VDC VRAM", .bank_size = 0x4000, .overlay_group = 1},
+    Slot<chip::ZilogZ80A>{.label = "Zilog Z80A"},
+    Slot<chip::mos8566_t>{.base_addr = 0xD000, .label = "MOS 8566 VIC-IIe", .bank_size = 0x400},
+    Slot<chip::mos6581_t>{.base_addr = 0xD400, .label = "MOS 6581 SID", .bank_size = 0x400},
+    Slot<chip::MOS2114>{.base_addr = 0xD800, .label = "Color RAM"},
+    Slot<chip::mos8563_t>{.base_addr = 0xD600, .label = "MOS 8563 VDC"},
+    Slot<chip::mos8722_t>{.base_addr = 0xD500, .label = "MOS 8722 MMU"},
+    Slot<chip::mos6526_t>{.base_addr = 0xDC00, .label = "CIA 1"},
+    Slot<chip::mos6526_t>{.base_addr = 0xDD00, .label = "CIA 2"},
     // Ports
     Slot<PortControlDB9>{.name = "Control Port 1", .port_number = 1, .default_device = "mouse_1351"},
     Slot<PortControlDB9>{.name = "Control Port 2", .port_number = 2, .default_device = "joystick"},
@@ -143,25 +143,25 @@ struct C128Board : Board<C128BusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    CSG8502&   csg8502    = std::get<0>(components_);
-    RAMChip&   main_ram   = std::get<1>(components_);
-    ROMChip&   basic_lo   = std::get<2>(components_);
-    ROMChip&   basic_hi   = std::get<3>(components_);
-    ROMChip&   editor_rom = std::get<4>(components_);
-    ROMChip&   char_rom   = std::get<5>(components_);
-    ROMChip&   kernal_rom = std::get<6>(components_);
-    ROMChip&   z80_bios   = std::get<7>(components_);
-    ROMChip&   c64_basic  = std::get<8>(components_);
-    ROMChip&   c64_kernal = std::get<9>(components_);
-    RAMChip&   vdc_vram   = std::get<10>(components_);
-    ZilogZ80A& z80        = std::get<11>(components_);
-    mos8566_t& vic_iie    = std::get<12>(components_);
-    mos6581_t& sid        = std::get<13>(components_);
-    MOS2114&   colorram   = std::get<14>(components_);
-    mos8563_t& vdc        = std::get<15>(components_);
-    mos8722_t& mmu        = std::get<16>(components_);
-    mos6526_t& cia1       = std::get<17>(components_);
-    mos6526_t& cia2       = std::get<18>(components_);
+    chip::CSG8502&   csg8502    = std::get<0>(components_);
+    chip::RAMChip&   main_ram   = std::get<1>(components_);
+    chip::ROMChip&   basic_lo   = std::get<2>(components_);
+    chip::ROMChip&   basic_hi   = std::get<3>(components_);
+    chip::ROMChip&   editor_rom = std::get<4>(components_);
+    chip::ROMChip&   char_rom   = std::get<5>(components_);
+    chip::ROMChip&   kernal_rom = std::get<6>(components_);
+    chip::ROMChip&   z80_bios   = std::get<7>(components_);
+    chip::ROMChip&   c64_basic  = std::get<8>(components_);
+    chip::ROMChip&   c64_kernal = std::get<9>(components_);
+    chip::RAMChip&   vdc_vram   = std::get<10>(components_);
+    chip::ZilogZ80A& z80        = std::get<11>(components_);
+    chip::mos8566_t& vic_iie    = std::get<12>(components_);
+    chip::mos6581_t& sid        = std::get<13>(components_);
+    chip::MOS2114&   colorram   = std::get<14>(components_);
+    chip::mos8563_t& vdc        = std::get<15>(components_);
+    chip::mos8722_t& mmu        = std::get<16>(components_);
+    chip::mos6526_t& cia1       = std::get<17>(components_);
+    chip::mos6526_t& cia2       = std::get<18>(components_);
 
     // Port aliases
     PortControlDB9&     control1_port   = std::get<19>(components_);
@@ -239,7 +239,7 @@ protected:
     // ── Subclass access for C128DCR variant ─────────────────────────
     using Manifest = decltype(kC128Manifest);
     explicit C128System(const Manifest& manifest);
-    crtc_base_t& vdc_chip() { return board_.vdc; }
+    chip::crtc_base_t& vdc_chip() { return board_.vdc; }
 
 private:
     // ── Board + bus ──────────────────────────────────────────────────────
@@ -260,7 +260,7 @@ private:
     // ── CPU mode ─────────────────────────────────────────────────────────
     enum class CPUMode : uint8_t { MODE_8502, MODE_Z80 };
     CPUMode       cpu_mode_ = CPUMode::MODE_Z80;  // Z80 starts first after reset
-    CpuChipBase*  active_cpu_ = nullptr;           // Points to whichever CPU is active
+    chip::CpuChipBase*  active_cpu_ = nullptr;           // Points to whichever CPU is active
     bool          c64_mode_ = false;               // C64 compatibility mode
 
     // ── GUI-requested actions (set on GUI thread, consumed on emu thread) ─

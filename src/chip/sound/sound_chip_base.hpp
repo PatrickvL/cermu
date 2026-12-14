@@ -10,8 +10,10 @@
 // SN76489, Namco WSG, ...).
 // Sets category_ = "Sound" so subtypes don't need to.
 
+namespace chip::inline sound {
 class SoundChipBase : public ChipBase {
 public:
     SoundChipBase() { category_ = "Sound"; }
     explicit SoundChipBase(ChipInfo info) : ChipBase(std::move(info)) { category_ = "Sound"; }
 };
+} // namespace chip::sound

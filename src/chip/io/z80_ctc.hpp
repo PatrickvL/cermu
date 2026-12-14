@@ -46,6 +46,7 @@
     REG(0x07, CH3_TC,   "Channel 3 time constant")  \
     REG(0x08, INT_VEC,  "Interrupt base vector")
 
+namespace chip::inline io {
 namespace z80_ctc::reg {
     Z80_CTC_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
     constexpr uint8_t REG_COUNT = 9;
@@ -274,3 +275,4 @@ private:
     void register_debug_fields();
 #endif
 };
+} // namespace chip::io

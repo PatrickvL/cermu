@@ -61,6 +61,7 @@
       FLD(OUTPUTS_B, _Y2_B, 2:2, "2Y2 (pin 10)", Flag, 0, 0)                   \
       FLD(OUTPUTS_B, _Y3_B, 3:3, "2Y3 (pin 9)",  Flag, 0, 0)
 
+namespace chip::inline logic {
 namespace ls139 { namespace reg {
 LS139_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
 } } // namespace ls139::reg
@@ -172,3 +173,4 @@ private:
     }
 #endif
 };
+} // namespace chip::logic

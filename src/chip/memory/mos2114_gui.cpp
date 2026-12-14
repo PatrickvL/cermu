@@ -11,6 +11,7 @@
 #include <memory>
 #include <cstring>  // For memset
 
+namespace chip::inline memory {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -106,3 +107,4 @@ void MOS2114::render_settings_content() {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::memory

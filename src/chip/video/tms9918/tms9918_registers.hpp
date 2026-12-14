@@ -12,6 +12,7 @@
 #include "core/chip_debug_registry.hpp"
 #include <cstdint>
 
+namespace chip::inline video {
 namespace tms9918 {
 
 // ============================================================================
@@ -141,3 +142,4 @@ namespace ScreenMode {
 }
 
 } // namespace tms9918
+} // namespace chip::video

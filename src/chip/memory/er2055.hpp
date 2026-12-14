@@ -52,6 +52,7 @@
       FLD(CONTROL, C1,      2:2, "Control 1",                Flag, 0, 0)  \
       FLD(CONTROL, C2,      3:3, "Control 2",                Flag, 0, 0)
 
+namespace chip::inline memory {
 // --- Address constants ---
 namespace er2055 { namespace reg {
 ER2055_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -210,3 +211,4 @@ private:
     }
 #endif
 };
+} // namespace chip::memory

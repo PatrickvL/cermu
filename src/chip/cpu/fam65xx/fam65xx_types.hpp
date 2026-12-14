@@ -54,6 +54,7 @@
 // CPU Flags
 // ============================================================================
 
+namespace chip::inline cpu {
 // CPU Flags - Modern C++ class enum
 enum class cpu_flags : uint16_t {
   CARRY = 0x01,             // Carry
@@ -356,6 +357,7 @@ enum class Operation : uint8_t {
 
   COUNT
 };
+} // namespace chip::cpu
 
 // ============================================================================
 // REGISTER FILE CONSTANTS — typed indices into RegisterFile<24, uint16_t>
@@ -367,6 +369,7 @@ enum class Operation : uint8_t {
 
 #include "core/register_file.hpp"
 
+namespace chip::inline cpu {
 namespace reg {
 
 // --- 16-bit register pairs (byte offsets into the register file) ---
@@ -510,3 +513,5 @@ struct opcode_info_t {
   // Default constructor for aggregate initialization
   constexpr opcode_info_t() : op_index(0), am_index(0), flags(0) {}
 };
+} // namespace chip::cpu
+using namespace chip::reg;

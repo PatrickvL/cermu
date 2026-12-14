@@ -119,7 +119,7 @@ struct test_script_t {
 // ─────────────────────────────────────────────────────────────────────────────
 
 struct harness_t {
-    nes6502_apu::APU* apu;
+    chip::nes6502_apu::APU* apu;
     bool              apu_owned;
     uint32_t          total_cycles;
     std::vector<result_entry_t> results;

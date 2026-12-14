@@ -9,6 +9,7 @@
 #include "core/chip_registry.hpp"
 #include <cstring>
 
+namespace chip::inline io {
 void pia6532_t::init() {
     reset();
 }
@@ -148,3 +149,4 @@ void pia6532_t::write_io(uint16_t addr, uint8_t data) {
 }
 
 REGISTER_CHIP_TYPE("PIA6532", pia6532_t)
+} // namespace chip::io

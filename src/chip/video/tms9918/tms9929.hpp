@@ -9,6 +9,7 @@
 #include "chip/video/tms9918/tms9918.hpp"
 #include "core/signal/sync_types.hpp"
 
+namespace chip::inline video {
 namespace tms9918 {
 
 inline constexpr VDPTraits TMS9929Traits = {
@@ -37,3 +38,4 @@ using TMS9929 = tms9918_t<TMS9929Traits>;
 } // namespace tms9918
 
 using TMS9929 = tms9918::TMS9929;
+} // namespace chip::video

@@ -20,6 +20,7 @@
 
 #include <cstdint>
 
+namespace chip::inline storage {
 namespace wd_fdc {
 
 // ============================================================================
@@ -119,3 +120,4 @@ inline constexpr uint8_t ST_WRITE_PROT = 0x40;
 inline constexpr uint8_t ST_MOTOR_ON   = 0x80;
 
 } // namespace wd_fdc
+} // namespace chip::storage

@@ -8,6 +8,7 @@
 #include "chip/video/st_shifter/st_shifter.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* st_shifter_t::create_chip_layout() const {
@@ -47,3 +48,4 @@ std::vector<PinSignalState> st_shifter_t::get_layout_pin_states(ChipLayout& layo
 }
 
 #endif
+} // namespace chip::video

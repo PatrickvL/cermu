@@ -149,7 +149,7 @@ private:
     const ControllerKeyMapPreset* get_keymap_presets_table() const override;
     int get_keymap_presets_table_size() const override;
 
-    CD4021 cd4021_;                         // Internal shift register
+    chip::CD4021 cd4021_;                         // Internal shift register
     uint8_t button_state_ = 0;             // Current button bitmask (active-high), may be modified by auto-fire
     uint8_t held_state_   = 0;             // Raw user-held buttons (unmodified by auto-fire)
     bool latch_was_high_ = false;          // Edge detection for LATCH signal

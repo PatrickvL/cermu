@@ -152,7 +152,7 @@ const SystemDescriptor& GameBoySystem<V>::get_descriptor() const {
 
 template<GameBoyVariant V>
 uint16_t GameBoySystem<V>::get_cpu_pc() const {
-    return static_cast<uint16_t>(board_.cpu.get(z80::PC));
+    return static_cast<uint16_t>(board_.cpu.get(chip::z80::PC));
 }
 
 template<GameBoyVariant V>
@@ -206,17 +206,17 @@ bool GameBoySystem<V>::initialize() {
         boot_rom_active_ = false;
         if constexpr (V == GameBoyVariant::GBC) {
             // GBC post-boot: A=$11 signals CGB mode to the game
-            board_.cpu.set(z80::reg::AF, static_cast<uint16_t>(0x11B0));
-            board_.cpu.set(z80::reg::BC, static_cast<uint16_t>(0x0000));
-            board_.cpu.set(z80::reg::DE, static_cast<uint16_t>(0xFF56));
-            board_.cpu.set(z80::reg::HL, static_cast<uint16_t>(0x000D));
+            board_.cpu.set(chip::z80::reg::AF, static_cast<uint16_t>(0x11B0));
+            board_.cpu.set(chip::z80::reg::BC, static_cast<uint16_t>(0x0000));
+            board_.cpu.set(chip::z80::reg::DE, static_cast<uint16_t>(0xFF56));
+            board_.cpu.set(chip::z80::reg::HL, static_cast<uint16_t>(0x000D));
         } else {
-            board_.cpu.set(z80::reg::AF, static_cast<uint16_t>(0x01B0));
-            board_.cpu.set(z80::reg::BC, static_cast<uint16_t>(0x0013));
-            board_.cpu.set(z80::reg::DE, static_cast<uint16_t>(0x00D8));
-            board_.cpu.set(z80::reg::HL, static_cast<uint16_t>(0x014D));
+            board_.cpu.set(chip::z80::reg::AF, static_cast<uint16_t>(0x01B0));
+            board_.cpu.set(chip::z80::reg::BC, static_cast<uint16_t>(0x0013));
+            board_.cpu.set(chip::z80::reg::DE, static_cast<uint16_t>(0x00D8));
+            board_.cpu.set(chip::z80::reg::HL, static_cast<uint16_t>(0x014D));
         }
-        board_.cpu.set(z80::reg::SP, static_cast<uint16_t>(0xFFFE));
+        board_.cpu.set(chip::z80::reg::SP, static_cast<uint16_t>(0xFFFE));
         board_.cpu.set_pc(0x0100);
     }
     board_.ppu.reset();
@@ -230,7 +230,7 @@ bool GameBoySystem<V>::initialize() {
     // Override LCDC after reset if boot ROM is present (boot ROM expects
     // LCD off, will enable it itself at $0040).
     if (boot_rom_active_) {
-        board_.ppu.regs_.data[gb_ppu::LCDC] = 0x00;
+        board_.ppu.regs_.data[chip::gb_ppu::LCDC] = 0x00;
     } else {
         // No boot ROM — set APU post-boot state (power on, default volumes)
         board_.apu.set_post_boot_state();
@@ -244,7 +244,7 @@ bool GameBoySystem<V>::initialize() {
     // back_porch = 79: HSync falls at dot 1 (1-dot pulse at dot 0),
     // first visible pixel at dot 80 → gap of 79 samples.
     video_port_->bind_display(nullptr, board_.ppu.system_palette(),
-                              gb_ppu::SCREEN_WIDTH, gb_ppu::OAM_SEARCH_DOTS - 1);
+                              chip::gb_ppu::SCREEN_WIDTH, chip::gb_ppu::OAM_SEARCH_DOTS - 1);
     video_port_->bind_frame_output(&last_frame_data_);
 
     // Wire PPU video output to the composite video port
@@ -255,7 +255,7 @@ bool GameBoySystem<V>::initialize() {
                            gb_constants::DEFAULT_SAMPLE_RATE);
 
     // Default MBC (ROM only) — replaced when a cartridge is loaded
-    mbc_ = std::make_unique<GbMbcNone>();
+    mbc_ = std::make_unique<chip::GbMbcNone>();
 
     system_ready_ = true;
     log_info("Game Boy: Initialized\n");
@@ -296,23 +296,23 @@ void GameBoySystem<V>::reset() {
         board_.bootrom.data()[0] != 0x00) {
         boot_rom_active_ = true;
         board_.cpu.set_pc(0x0000);
-        board_.ppu.regs_.data[gb_ppu::LCDC] = 0x00;
+        board_.ppu.regs_.data[chip::gb_ppu::LCDC] = 0x00;
     } else {
         boot_rom_active_ = false;
         // No boot ROM — set APU post-boot state (power on, default volumes)
         board_.apu.set_post_boot_state();
         if constexpr (V == GameBoyVariant::GBC) {
-            board_.cpu.set(z80::reg::AF, static_cast<uint16_t>(0x11B0));
-            board_.cpu.set(z80::reg::BC, static_cast<uint16_t>(0x0000));
-            board_.cpu.set(z80::reg::DE, static_cast<uint16_t>(0xFF56));
-            board_.cpu.set(z80::reg::HL, static_cast<uint16_t>(0x000D));
+            board_.cpu.set(chip::z80::reg::AF, static_cast<uint16_t>(0x11B0));
+            board_.cpu.set(chip::z80::reg::BC, static_cast<uint16_t>(0x0000));
+            board_.cpu.set(chip::z80::reg::DE, static_cast<uint16_t>(0xFF56));
+            board_.cpu.set(chip::z80::reg::HL, static_cast<uint16_t>(0x000D));
         } else {
-            board_.cpu.set(z80::reg::AF, static_cast<uint16_t>(0x01B0));
-            board_.cpu.set(z80::reg::BC, static_cast<uint16_t>(0x0013));
-            board_.cpu.set(z80::reg::DE, static_cast<uint16_t>(0x00D8));
-            board_.cpu.set(z80::reg::HL, static_cast<uint16_t>(0x014D));
+            board_.cpu.set(chip::z80::reg::AF, static_cast<uint16_t>(0x01B0));
+            board_.cpu.set(chip::z80::reg::BC, static_cast<uint16_t>(0x0013));
+            board_.cpu.set(chip::z80::reg::DE, static_cast<uint16_t>(0x00D8));
+            board_.cpu.set(chip::z80::reg::HL, static_cast<uint16_t>(0x014D));
         }
-        board_.cpu.set(z80::reg::SP, static_cast<uint16_t>(0xFFFE));
+        board_.cpu.set(chip::z80::reg::SP, static_cast<uint16_t>(0xFFFE));
         board_.cpu.set_pc(0x0100);
     }
 }
@@ -380,8 +380,8 @@ void GameBoySystem<V>::tick() {
             // reads return 0xFF, writes are dropped.  This is critical for
             // games like Altered Space that use tight STAT-timed VRAM
             // transfers and rely on writes being blocked outside safe modes.
-            bool lcd_on = (board_.ppu.regs_.data[gb_ppu::LCDC] & 0x80) != 0;
-            if (lcd_on && board_.ppu.mode_ == gb_ppu::MODE_XFER) {
+            bool lcd_on = (board_.ppu.regs_.data[chip::gb_ppu::LCDC] & 0x80) != 0;
+            if (lcd_on && board_.ppu.mode_ == chip::gb_ppu::MODE_XFER) {
                 if (BUS_GET_BIT(pins_, BUS_RW_BIT))
                     BUS_SET_DATA(pins_, 0xFF);
                 // else: write silently dropped
@@ -389,7 +389,7 @@ void GameBoySystem<V>::tick() {
                 uint16_t vram_addr = addr - 0x8000;
                 uint16_t bank_off = 0;
                 if constexpr (V == GameBoyVariant::GBC)
-                    bank_off = board_.ppu.vram_bank_ * gb_ppu::VRAM_BANK_SIZE;
+                    bank_off = board_.ppu.vram_bank_ * chip::gb_ppu::VRAM_BANK_SIZE;
                 if (BUS_GET_BIT(pins_, BUS_RW_BIT)) {
                     BUS_SET_DATA(pins_, board_.ppu.vram_[bank_off + vram_addr]);
                 } else {
@@ -433,9 +433,9 @@ void GameBoySystem<V>::tick() {
             // OAM ($FE00–$FE9F)
             // CPU cannot access OAM during Mode 2 (OAM search) or Mode 3
             // (pixel transfer) — reads return 0xFF, writes are dropped.
-            bool lcd_on = (board_.ppu.regs_.data[gb_ppu::LCDC] & 0x80) != 0;
+            bool lcd_on = (board_.ppu.regs_.data[chip::gb_ppu::LCDC] & 0x80) != 0;
             uint8_t ppu_mode = board_.ppu.mode_;
-            if (lcd_on && (ppu_mode == gb_ppu::MODE_OAM || ppu_mode == gb_ppu::MODE_XFER)) {
+            if (lcd_on && (ppu_mode == chip::gb_ppu::MODE_OAM || ppu_mode == chip::gb_ppu::MODE_XFER)) {
                 if (BUS_GET_BIT(pins_, BUS_RW_BIT))
                     BUS_SET_DATA(pins_, 0xFF);
                 // else: write silently dropped
@@ -518,7 +518,7 @@ void GameBoySystem<V>::tick() {
             } else if (addr < 0xA000) {
                 uint16_t voff = addr - 0x8000;
                 if constexpr (V == GameBoyVariant::GBC)
-                    voff += board_.ppu.vram_bank_ * gb_ppu::VRAM_BANK_SIZE;
+                    voff += board_.ppu.vram_bank_ * chip::gb_ppu::VRAM_BANK_SIZE;
                 val = board_.ppu.vram_[voff];
             } else if (addr < 0xC000) {
                 val = mbc_->ram_read(addr);
@@ -536,7 +536,7 @@ void GameBoySystem<V>::tick() {
     // GBC H-Blank DMA: transfer 16 bytes per H-Blank transition
     if constexpr (V == GameBoyVariant::GBC) {
         if (hdma_hblank_ && hdma_len_ != 0xFF &&
-            board_.ppu.mode_ == gb_ppu::MODE_HBLANK &&
+            board_.ppu.mode_ == chip::gb_ppu::MODE_HBLANK &&
             board_.ppu.dot_counter_ == 0) {
             // Transfer 16 bytes
             uint16_t src = hdma_src_;
@@ -553,7 +553,7 @@ void GameBoySystem<V>::tick() {
                     byte = board_.wram.data()[wo];
                 }
                 uint16_t da = (dst + i) & 0x9FFF;
-                uint16_t voff = (da - 0x8000) + board_.ppu.vram_bank_ * gb_ppu::VRAM_BANK_SIZE;
+                uint16_t voff = (da - 0x8000) + board_.ppu.vram_bank_ * chip::gb_ppu::VRAM_BANK_SIZE;
                 board_.ppu.vram_[voff] = byte;
             }
             hdma_src_ += 16;
@@ -575,7 +575,7 @@ template<GameBoyVariant V>
 void GameBoySystem<V>::run_frame() {
     if (unlikely(headless_)) {
         // Headless: count exactly one frame's worth of dots
-        constexpr int DOTS_PER_FRAME = gb_ppu::DOTS_PER_LINE * gb_ppu::TOTAL_LINES;
+        constexpr int DOTS_PER_FRAME = chip::gb_ppu::DOTS_PER_LINE * chip::gb_ppu::TOTAL_LINES;
         for (int i = 0; i < DOTS_PER_FRAME; i++)
             tick();
         return;
@@ -705,7 +705,7 @@ bus_state_t GameBoySystem<V>::io_tick(bus_state_t pins) {
                                 byte = board_.wram.data()[wo];
                             }
                             uint16_t da = (dst + i) & 0x9FFF;
-                            uint16_t vram_off = (da - 0x8000) + board_.ppu.vram_bank_ * gb_ppu::VRAM_BANK_SIZE;
+                            uint16_t vram_off = (da - 0x8000) + board_.ppu.vram_bank_ * chip::gb_ppu::VRAM_BANK_SIZE;
                             board_.ppu.vram_[vram_off] = byte;
                         }
                         hdma_src_ += length;
@@ -805,8 +805,8 @@ bool GameBoySystem<V>::load_file(const char* filepath) {
     uint8_t rom_code  = raw[0x0148];
     uint8_t ram_code  = raw[0x0149];
 
-    uint32_t expected_rom_size = rom_size_from_header(rom_code);
-    uint32_t expected_ram_size = ram_size_from_header(ram_code);
+    uint32_t expected_rom_size = chip::rom_size_from_header(rom_code);
+    uint32_t expected_ram_size = chip::ram_size_from_header(ram_code);
 
     // Use actual file size if larger than expected (some ROMs have padding)
     uint32_t actual_rom_size = static_cast<uint32_t>(std::max(file_size,
@@ -829,7 +829,7 @@ bool GameBoySystem<V>::load_file(const char* filepath) {
     cart_ram_.resize(expected_ram_size, 0);
 
     // Create MBC from cartridge type
-    mbc_ = create_mbc(cart_type);
+    mbc_ = chip::create_mbc(cart_type);
     mbc_->bind_cartridge(cart_rom_.data(), rom_alloc,
                          cart_ram_.empty() ? nullptr : cart_ram_.data(),
                          static_cast<uint32_t>(cart_ram_.size()));

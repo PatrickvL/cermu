@@ -19,9 +19,11 @@
 #include <cstdint>
 #include <cstddef>
 
+namespace chip::inline video::nes_ppu { class PPU; }
+
 namespace nes_system {
 
-class PPU;   // Forward declaration
+using PPU = chip::nes_ppu::PPU;   // Forward declaration
 
 /// All NES text-screen operations, collected as static methods.
 /// No state — each method takes a PPU* as its first argument.

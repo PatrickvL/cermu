@@ -21,6 +21,7 @@
 // Debug field registration
 // ============================================================================
 
+namespace chip::inline io {
 #ifdef CERMU_HAS_CHIP_DEBUG
 void z80_pio_t::register_debug_fields() {
     using S = const z80_pio_t;
@@ -154,3 +155,4 @@ std::vector<PinSignalState> z80_pio_t::get_layout_pin_states(ChipLayout& layout)
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::io

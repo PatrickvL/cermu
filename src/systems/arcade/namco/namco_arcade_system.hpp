@@ -23,7 +23,7 @@
 #include <memory>
 #include <vector>
 
-#define NAMCO_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define NAMCO_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 // ── Game variants ────────────────────────────────────────────────────────
 enum class NamcoGame { PacMan, Pengo };
@@ -62,12 +62,12 @@ template<> struct NamcoGameTraits<NamcoGame::Pengo> {
 
 inline constexpr auto kPacManManifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "Program ROM"},
-    Slot<RAMChip>{.base_addr = 0x4000, .size_bytes = 0x0400, .label = "Video RAM"},
-    Slot<RAMChip>{.base_addr = 0x4400, .size_bytes = 0x0400, .label = "Color RAM"},
-    Slot<RAMChip>{.base_addr = 0x4C00, .size_bytes = 0x0400, .label = "Work RAM"},
-    Slot<namco_wsg_t>{.base_addr = 0x5040, .addr_mask = 0xFFE0, .label = "WSG3"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "Program ROM"},
+    Slot<chip::RAMChip>{.base_addr = 0x4000, .size_bytes = 0x0400, .label = "Video RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x4400, .size_bytes = 0x0400, .label = "Color RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x4C00, .size_bytes = 0x0400, .label = "Work RAM"},
+    Slot<chip::namco_wsg_t>{.base_addr = 0x5040, .addr_mask = 0xFFE0, .label = "WSG3"},
     // Ports
     Slot<PortRgb>{.name = "Video Out", .default_device = "crt_arcade"},
     Slot<PortAudioMono>{.name = "Audio Out"}
@@ -75,12 +75,12 @@ inline constexpr auto kPacManManifest = make_manifest(
 
 inline constexpr auto kPengoManifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "Program ROM"},
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 0x0400, .label = "Video RAM"},
-    Slot<RAMChip>{.base_addr = 0x8400, .size_bytes = 0x0400, .label = "Color RAM"},
-    Slot<RAMChip>{.base_addr = 0x8C00, .size_bytes = 0x0400, .label = "Work RAM"},
-    Slot<namco_wsg_t>{.base_addr = 0x9040, .addr_mask = 0xFFE0, .label = "WSG3"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "Program ROM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 0x0400, .label = "Video RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8400, .size_bytes = 0x0400, .label = "Color RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8C00, .size_bytes = 0x0400, .label = "Work RAM"},
+    Slot<chip::namco_wsg_t>{.base_addr = 0x9040, .addr_mask = 0xFFE0, .label = "WSG3"},
     // Ports
     Slot<PortRgb>{.name = "Video Out", .default_device = "crt_arcade"},
     Slot<PortAudioMono>{.name = "Audio Out"}
@@ -107,12 +107,12 @@ struct NamcoBoard : Board<BSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    ZilogZ80A&   z80  = std::get<0>(components_);
-    ROMChip&     rom  = std::get<1>(components_);
-    RAMChip&     vram = std::get<2>(components_);
-    RAMChip&     cram = std::get<3>(components_);
-    RAMChip&     wram = std::get<4>(components_);
-    namco_wsg_t& wsg  = std::get<5>(components_);
+    chip::ZilogZ80A&   z80  = std::get<0>(components_);
+    chip::ROMChip&     rom  = std::get<1>(components_);
+    chip::RAMChip&     vram = std::get<2>(components_);
+    chip::RAMChip&     cram = std::get<3>(components_);
+    chip::RAMChip&     wram = std::get<4>(components_);
+    chip::namco_wsg_t& wsg  = std::get<5>(components_);
 
     // Port aliases
     PortRgb&            video_port = std::get<6>(components_);
@@ -154,7 +154,7 @@ private:
 
     // Audio thread — WSG synthesis runs off the emulation thread
     AudioThread audio_thread_;
-    std::unique_ptr<WriteOnlySynthAdapter<namco_wsg_t, true>> wsg_adapter_;
+    std::unique_ptr<WriteOnlySynthAdapter<chip::namco_wsg_t, true>> wsg_adapter_;
     std::unique_ptr<AudioPort> audio_port_;  // Audio signal output
 
     // ── Graphics ROM — NOT bus-mapped (display rendering only) ───────────
@@ -174,7 +174,7 @@ private:
 
     // ── Display ──────────────────────────────────────────────────────────
     std::unique_ptr<CompositeVideoPort> video_port_;  // Video output
-    NamcoVideo video_gen_;                            // TTL tile renderer with 90° rotation
+    chip::NamcoVideo video_gen_;                            // TTL tile renderer with 90° rotation
 
     // ── I/O state ────────────────────────────────────────────────────────
     uint8_t in0_        = 0xFF;          // Input port 0 (P1 + coins)

@@ -10,7 +10,7 @@
 #include <cstring>
 #include <cstdio>
 
-using namespace z80::reg;  // PC, IX, etc.
+using namespace chip::z80::reg;  // PC, IX, etc.
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -25,7 +25,7 @@ static SystemDescriptor kc85_2_descriptor = {
     "VEB Mühlhausen KC 85/2 (HC 900) — U880 @ 1.77MHz, 16KB RAM, CAOS 2.2 (1984)",
     "kc85", {"KC85-2", "KC85/2", "HC900", "HC-900"},
     nullptr, {}, nullptr,
-    "Robotron", 1984, z80::U880Traits.display_name, SystemType::Home
+    "Robotron", 1984, chip::z80::U880Traits.display_name, SystemType::Home
 };
 
 static SystemDescriptor kc85_3_descriptor = {
@@ -33,7 +33,7 @@ static SystemDescriptor kc85_3_descriptor = {
     "VEB Mühlhausen KC 85/3 — U880 @ 1.77MHz, 16KB RAM, BASIC, CAOS 3.1 (1986)",
     "kc85", {"KC85-3", "KC85/3"},
     nullptr, {}, nullptr,
-    "Robotron", 1986, z80::U880Traits.display_name, SystemType::Home
+    "Robotron", 1986, chip::z80::U880Traits.display_name, SystemType::Home
 };
 
 static SystemDescriptor kc85_4_descriptor = {
@@ -41,7 +41,7 @@ static SystemDescriptor kc85_4_descriptor = {
     "VEB Mühlhausen KC 85/4 — U880 @ 1.77MHz, 64KB RAM, dual-plane video, CAOS 4.2 (1989)",
     "kc85", {"KC85-4", "KC85/4"},
     nullptr, {}, nullptr,
-    "Robotron", 1989, z80::U880Traits.display_name, SystemType::Home
+    "Robotron", 1989, chip::z80::U880Traits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -172,9 +172,9 @@ bool KC85System<V>::initialize() {
     // Video generator — models KC85 TTL / U82720 video circuitry
     video_gen_.set_video_out(&video_port_->output());
     if constexpr (Traits::has_extended_video) {
-        video_gen_.set_mode(KC85VideoMode::Extended);
+        video_gen_.set_mode(chip::KC85VideoMode::Extended);
     } else {
-        video_gen_.set_mode(KC85VideoMode::Standard);
+        video_gen_.set_mode(chip::KC85VideoMode::Standard);
     }
 
     // Audio stream output
@@ -426,7 +426,7 @@ template<KC85Variant V>
 void KC85System<V>::handle_keyboard() {
     if (!system_ready_ || !board_.z80.iff1()) return;
 
-    RAMChip* ram = &board_.ram;
+    chip::RAMChip* ram = &board_.ram;
     if (!ram) return;
     uint8_t* mem = ram->data();
     const uint32_t ram_size = Traits::ram_size;
@@ -506,7 +506,7 @@ void KC85System<V>::build_reverse_ktab() {
     if (!system_ready_ || !board_.z80.iff1()) return;
 
     // Read KTAB pointer from CAOS OS variables (IX+$0E, IX+$0F)
-    RAMChip* ram = &board_.ram;
+    chip::RAMChip* ram = &board_.ram;
     if (!ram) return;
     uint8_t* mem = ram->data();
     const uint32_t ram_size = Traits::ram_size;
@@ -522,7 +522,7 @@ void KC85System<V>::build_reverse_ktab() {
 
     // Read KTAB from ROM/RAM — need to use direct chip reads since KTAB
     // is typically in CAOS ROM space
-    ROMChip* caos = caos_rom_chip_;
+    chip::ROMChip* caos = caos_rom_chip_;
     if (!caos) return;
 
     // KTAB is typically at an address in the E000-FFFF ROM range

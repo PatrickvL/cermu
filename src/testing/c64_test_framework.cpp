@@ -446,7 +446,7 @@ static TickLoopResult tick_loop_protected(C64System* c64, uint32_t max_cycles, i
                             // Get border color
                             if (c64) {
                                 auto& vicii = c64->board_.vicii;
-                                r.border_color = vicii.regs_[vicii_regs::EC] & 0x0F;
+                                r.border_color = vicii.regs_[chip::vicii_regs::EC] & 0x0F;
                             }
                             return r;
                         }
@@ -901,7 +901,7 @@ TestProtocol TestFramework::detect_test_protocol(const TestDescriptor& test, C64
 }
 
 // Detect BASIC two-stage loader (loads at $0801, calculates entry point)
-bool TestFramework::detect_basic_two_stage_loader(RAMChip* ram, uint16_t load_addr) {
+bool TestFramework::detect_basic_two_stage_loader(chip::RAMChip* ram, uint16_t load_addr) {
     // BASIC programs start with link address at $0801/$0802
     if (load_addr != 0x0801) return false;
     
@@ -923,7 +923,7 @@ bool TestFramework::detect_basic_two_stage_loader(RAMChip* ram, uint16_t load_ad
 }
 
 // Calculate entry point from BASIC SYS command
-uint16_t TestFramework::calculate_basic_entry_point(RAMChip* ram, uint16_t sys_addr) {
+uint16_t TestFramework::calculate_basic_entry_point(chip::RAMChip* ram, uint16_t sys_addr) {
     // Parse ASCII digits after SYS token
     uint16_t addr = 0;
     for (int i = sys_addr + 1; i < sys_addr + 20; i++) {
@@ -974,7 +974,7 @@ uint8_t TestFramework::get_border_color(C64System* c64) {
     
     auto& vicii = c64->board_.vicii;
     // Border color is at register $D020 (vicii_regs::EC = register 32)
-    return vicii.regs_[vicii_regs::EC] & 0x0F;  // Only lower 4 bits are color
+    return vicii.regs_[chip::vicii_regs::EC] & 0x0F;  // Only lower 4 bits are color
 }
 
 // Enhanced exitcode test with multi-protocol support
@@ -1193,10 +1193,10 @@ TestResult TestFramework::run_exitcode_test_enhanced(const TestDescriptor& test,
                     }
                     if (is_jmp_self || pc_stable_count >= 8) {
                         uint8_t border_color = get_border_color(c64);
-                        if (border_color == VICII_COLOR_GREEN) {
+                        if (border_color == chip::VICII_COLOR_GREEN) {
                             result.status = TestStatus::PASSED;
                             result.message = "Test passed (border=GREEN)";
-                        } else if (border_color == VICII_COLOR_RED) {
+                        } else if (border_color == chip::VICII_COLOR_RED) {
                             result.status = TestStatus::FAILED;
                             result.message = "Test failed (border=RED)";
                         } else {

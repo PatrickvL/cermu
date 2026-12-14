@@ -24,10 +24,13 @@
 #include "core/chip_registry.hpp"
 #include <cstring>
 
+namespace chip::inline video {
 using namespace tia_w::reg;
 using namespace tia_r::reg;
+} // namespace chip::video
 #include <algorithm>
 
+namespace chip::inline video {
 REGISTER_CHIP_TYPE("TIA", tia_t)
 
 // ============================================================================
@@ -870,3 +873,4 @@ void tia_t::register_debug_fields() {
      .flag("INPT3 (Paddle 3)", +[](const ChipBase* c) -> uint32_t { return (static_cast<T*>(c)->read_regs_[INPT3] & 0x80) != 0; });
 }
 #endif // CERMU_HAS_CHIP_DEBUG
+} // namespace chip::video

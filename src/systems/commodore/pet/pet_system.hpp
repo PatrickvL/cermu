@@ -14,7 +14,7 @@
 #include <string>
 
 #define PET_BUS_DEFAULT_STATE \
-    (MOS6502::default_bus_state() | BUS_DATA_MASK)
+    (chip::MOS6502::default_bus_state() | BUS_DATA_MASK)
 
 /**
  * Commodore PET System Implementation
@@ -48,18 +48,18 @@
 
 inline constexpr auto kPETManifest = make_manifest(
     // Chips
-    Slot<MOS6502>{.label = "MOS 6502"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "Main RAM"},
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 0x0800, .addr_mask = 0x03FF, .label = "Screen RAM"},
-    Slot<ROMChip>{.base_addr = 0xB000, .size_bytes = 0x1000, .label = "BASIC ROM $B000", .rom = {"basic-4.901465-23-20-21.bin@0|901465-23.bin|basic-b.rom"}},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x1000, .label = "BASIC ROM $C000", .rom = {"basic-4.901465-23-20-21.bin@4096|901465-20.bin|basic-c.rom"}},
-    Slot<ROMChip>{.base_addr = 0xD000, .size_bytes = 0x1000, .label = "BASIC ROM $D000", .rom = {"basic-4.901465-23-20-21.bin@8192|901465-21.bin|basic-d.rom"}},
-    Slot<ROMChip>{.base_addr = 0xE000, .size_bytes = 0x0800, .label = "Editor ROM", .rom = {"edit-4-40-n-50Hz.901498-01.bin|edit-4-40-n-60Hz.901499-01.bin|editor.rom|901498-01.bin|901499-01.bin"}},
-    Slot<ROMChip>{.base_addr = 0xF000, .size_bytes = 0x1000, .label = "Kernal ROM", .rom = {"kernal-4.901465-22.bin|kernal4.rom|kernal.rom|901465-22.bin"}},
-    Slot<mc6845_t>{.base_addr = 0xE880, .addr_mask = 0xFFF0, .label = "MC6845 CRTC"},
-    Slot<mos6520_t>{.base_addr = 0xE810, .addr_mask = 0xFFF0, .label = "PIA 1 (Keyboard)"},
-    Slot<mos6520_t>{.base_addr = 0xE820, .addr_mask = 0xFFF0, .label = "PIA 2 (IEEE-488)"},
-    Slot<mos6522_t>{.base_addr = 0xE840, .addr_mask = 0xFFF0, .label = "MOS 6522 VIA"},
+    Slot<chip::MOS6502>{.label = "MOS 6502"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x8000, .label = "Main RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 0x0800, .addr_mask = 0x03FF, .label = "Screen RAM"},
+    Slot<chip::ROMChip>{.base_addr = 0xB000, .size_bytes = 0x1000, .label = "BASIC ROM $B000", .rom = {"basic-4.901465-23-20-21.bin@0|901465-23.bin|basic-b.rom"}},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x1000, .label = "BASIC ROM $C000", .rom = {"basic-4.901465-23-20-21.bin@4096|901465-20.bin|basic-c.rom"}},
+    Slot<chip::ROMChip>{.base_addr = 0xD000, .size_bytes = 0x1000, .label = "BASIC ROM $D000", .rom = {"basic-4.901465-23-20-21.bin@8192|901465-21.bin|basic-d.rom"}},
+    Slot<chip::ROMChip>{.base_addr = 0xE000, .size_bytes = 0x0800, .label = "Editor ROM", .rom = {"edit-4-40-n-50Hz.901498-01.bin|edit-4-40-n-60Hz.901499-01.bin|editor.rom|901498-01.bin|901499-01.bin"}},
+    Slot<chip::ROMChip>{.base_addr = 0xF000, .size_bytes = 0x1000, .label = "Kernal ROM", .rom = {"kernal-4.901465-22.bin|kernal4.rom|kernal.rom|901465-22.bin"}},
+    Slot<chip::mc6845_t>{.base_addr = 0xE880, .addr_mask = 0xFFF0, .label = "MC6845 CRTC"},
+    Slot<chip::mos6520_t>{.base_addr = 0xE810, .addr_mask = 0xFFF0, .label = "PIA 1 (Keyboard)"},
+    Slot<chip::mos6520_t>{.base_addr = 0xE820, .addr_mask = 0xFFF0, .label = "PIA 2 (IEEE-488)"},
+    Slot<chip::mos6522_t>{.base_addr = 0xE840, .addr_mask = 0xFFF0, .label = "MOS 6522 VIA"},
     // Ports
     Slot<PortIecSerial>{.name = "IEC Serial Bus", .is_bus = true},
     Slot<PortCassette>{.name = "Cassette Port", .default_device = "datasette"},
@@ -99,18 +99,18 @@ struct PETBoard : Board<PETBusTraits::Spec> {
     ComponentTuple components_;
 
     // Chip aliases
-    MOS6502&   m6502       = std::get<0>(components_);
-    RAMChip&   main_ram    = std::get<1>(components_);
-    RAMChip&   screen_ram  = std::get<2>(components_);
-    ROMChip&   basic_rom_b = std::get<3>(components_);
-    ROMChip&   basic_rom_c = std::get<4>(components_);
-    ROMChip&   basic_rom_d = std::get<5>(components_);
-    ROMChip&   editor_rom  = std::get<6>(components_);
-    ROMChip&   kernal_rom  = std::get<7>(components_);
-    mc6845_t&  crtc        = std::get<8>(components_);
-    mos6520_t& pia1        = std::get<9>(components_);
-    mos6520_t& pia2        = std::get<10>(components_);
-    mos6522_t& via         = std::get<11>(components_);
+    chip::MOS6502&   m6502       = std::get<0>(components_);
+    chip::RAMChip&   main_ram    = std::get<1>(components_);
+    chip::RAMChip&   screen_ram  = std::get<2>(components_);
+    chip::ROMChip&   basic_rom_b = std::get<3>(components_);
+    chip::ROMChip&   basic_rom_c = std::get<4>(components_);
+    chip::ROMChip&   basic_rom_d = std::get<5>(components_);
+    chip::ROMChip&   editor_rom  = std::get<6>(components_);
+    chip::ROMChip&   kernal_rom  = std::get<7>(components_);
+    chip::mc6845_t&  crtc        = std::get<8>(components_);
+    chip::mos6520_t& pia1        = std::get<9>(components_);
+    chip::mos6520_t& pia2        = std::get<10>(components_);
+    chip::mos6522_t& via         = std::get<11>(components_);
 
     // Port aliases
     PortIecSerial&      iec_serial_port = std::get<12>(components_);

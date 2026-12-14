@@ -12,7 +12,7 @@
 #include <algorithm>
 
 // Forward declarations
-static KeyboardMapper* create_vic20_keyboard_mapper(commodore_keyboard_t* keyboard);
+static KeyboardMapper* create_vic20_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -67,7 +67,7 @@ static HardwareTraits create_vic20_hardware_traits() {
     // VIC-20 PAL palette (16 colors) - Hardware accurate colors
     // Get from VIC chip (ABGR format) and convert to RGB for hardware traits
     // This ensures palette consistency between VIC chip rendering and system traits
-    uint32_t* vic_palette_abgr = vic_base_t::get_default_palette();
+    uint32_t* vic_palette_abgr = chip::vic_base_t::get_default_palette();
     
     for (int i = 0; i < 16; i++) {
         uint32_t abgr = vic_palette_abgr[i];
@@ -467,7 +467,7 @@ static SystemDescriptor vic20_descriptor = {
     vic20_formats,
     create_vic20_hardware_traits(),
     vic20_probe_file,
-    "Commodore", 1980, fam65xx::MOS6502Traits.display_name, SystemType::Home
+    "Commodore", 1980, chip::fam65xx::MOS6502Traits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -578,7 +578,7 @@ bool VIC20System::initialize() {
     const bool is_ntsc = (config_.region_option_index > 0);
     if (is_ntsc) {
         board_.unbind_slot(kVIC20_VicSlot);
-        board_.override_factory(kVIC20_VicSlot, resolve_slot_factory<mos6560_t>());
+        board_.override_factory(kVIC20_VicSlot, resolve_slot_factory<chip::mos6560_t>());
         board_.override_label(kVIC20_VicSlot, "MOS 6560 (NTSC)");
     }
 
@@ -588,10 +588,10 @@ bool VIC20System::initialize() {
     // which calls apply() with condition-aware expansion block filtering.
 
     // ── Retrieve polymorphic VIC pointer ─────────────────────────────────
-    vic_ = board_.chip_as<vic_base_t>(kVIC20_VicSlot);
+    vic_ = board_.chip_as<chip::vic_base_t>(kVIC20_VicSlot);
     
     // Initialize Color RAM to cyan (color 3) for proper text visibility
-    memset(board_.colorram.memory, VIC_COLOR_CYAN, 1024);
+    memset(board_.colorram.memory, chip::VIC_COLOR_CYAN, 1024);
 
     // Initialize load callback pointers (ram0 through blk3 are contiguous
     // in Board flat memory, so ram0.data() serves as base for $0000-$7FFF).
@@ -616,7 +616,7 @@ bool VIC20System::initialize() {
         return false;
     }
     if (is_ntsc) {
-        static_cast<mos6560_t*>(vic_)->init();
+        static_cast<chip::mos6560_t*>(vic_)->init();
     } else {
         board_.vic.init();
     }
@@ -644,7 +644,7 @@ bool VIC20System::initialize() {
     
     // Create keyboard matrix and connect to VIA2
     // VIC-20 keyboard: VIA2 Port B selects columns, VIA2 Port A reads rows
-    keyboard_ = new commodore_keyboard_t();
+    keyboard_ = new chip::commodore_keyboard_t();
     if (!keyboard_->init(&vic20_keyboard_config)) {
         delete keyboard_;
         keyboard_ = nullptr;
@@ -710,7 +710,7 @@ void VIC20System::reset() {
     // ram0 through blk3 are contiguous in Board flat memory.
     memset(board_.ram0.data(), 0, 0x8000);            // $0000-$7FFF: all RAM
     // Reinitialize Color RAM to default cyan
-    memset(board_.colorram.memory, VIC_COLOR_CYAN, 1024);
+    memset(board_.colorram.memory, chip::VIC_COLOR_CYAN, 1024);
     
     // Clear the framebuffer to black
     if (rgba_framebuffer_ && rgba_width_ > 0 && rgba_height_ > 0) {
@@ -797,7 +797,7 @@ void VIC20System::tick() {
     // CPU executes instruction and puts address/control on bus
     // =========================================================================
     auto& cpu = board_.cpu;
-    s = cpu.tick<MOS6502::Phase::PHI2>(s);
+    s = cpu.tick<chip::MOS6502::Phase::PHI2>(s);
 
     // =========================================================================
     // PHASE 4: Address decode + flat-mem service + MMIO self-dispatch
@@ -815,7 +815,7 @@ void VIC20System::tick() {
     // PHASE 5: CPU TICKING (PHI1 phase - completes cycle)
     // CPU prepares next instruction fetch
     // =========================================================================
-    s = cpu.tick<MOS6502::Phase::PHI1>(s);
+    s = cpu.tick<chip::MOS6502::Phase::PHI1>(s);
 
     // =========================================================================
     // PHASE 5.5: Cycle-accurate IEC drive integration
@@ -1343,7 +1343,7 @@ bool VIC20System::load_roms() {
 // Keyboard mapper factory
 // ============================================================================
 
-static KeyboardMapper* create_vic20_keyboard_mapper(commodore_keyboard_t* keyboard) {
+static KeyboardMapper* create_vic20_keyboard_mapper(chip::commodore_keyboard_t* keyboard) {
     KeyboardMapper* mapper = new KeyboardMapper();
     mapper->set_guest_keyboard(keyboard);
     mapper->build_character_map_from_matrix(&vic20_keyboard_config);

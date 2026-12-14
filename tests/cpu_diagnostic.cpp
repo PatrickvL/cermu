@@ -54,7 +54,7 @@ public:
 
 class CPUDiagnostic {
 private:
-    using CPU = fam65xx::fam65xx<config_6502>;
+    using CPU = chip::fam65xx::fam65xx<config_6502>;
     CPU* cpu;
     TestMemory* memory;
     

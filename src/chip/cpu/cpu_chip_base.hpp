@@ -9,6 +9,7 @@
 // Shared foundation for CPU chips (6502 family, Z80 family, 6809, ...).
 // Sets category_ = "CPU" so subtypes don't need to.
 
+namespace chip::inline cpu {
 class CpuChipBase : public ChipBase {
 public:
     CpuChipBase() { category_ = "CPU"; }
@@ -33,3 +34,4 @@ public:
     /// Uses uint32_t so 32-bit CPUs (m680x0) work without a separate overload.
     virtual void set_pc(uint32_t /*addr*/) {}
 };
+} // namespace chip::cpu

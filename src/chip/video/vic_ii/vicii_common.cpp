@@ -7,6 +7,7 @@
 #include <cstring>
 #include <cstdio>
 
+namespace chip::inline video {
 using namespace vicii;
 
 // ========================================================================================
@@ -2600,3 +2601,4 @@ void vicii_base_t::register_debug_fields() {
      }, screen_mode_names, 8);
 }
 #endif // CERMU_HAS_CHIP_DEBUG
+} // namespace chip::video

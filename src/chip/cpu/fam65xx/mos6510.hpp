@@ -12,6 +12,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // MOS 6510 — NMOS with built-in I/O port (C64 CPU)
@@ -81,3 +82,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::MOS6510Traits>() {
   return create_mos6510_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

@@ -57,7 +57,7 @@ template<> struct MSXVariantTraits<MSXVariant::MSX1> {
     static std::vector<const char*> get_aliases() {
         return {"MSX", "MSX1"};
     }
-    using VDP = TMS9918A;
+    using VDP = chip::TMS9918A;
 };
 
 template<> struct MSXVariantTraits<MSXVariant::MSX2> {
@@ -72,7 +72,7 @@ template<> struct MSXVariantTraits<MSXVariant::MSX2> {
     static std::vector<const char*> get_aliases() {
         return {"MSX2"};
     }
-    using VDP = V9938;
+    using VDP = chip::V9938;
 };
 
 template<> struct MSXVariantTraits<MSXVariant::MSX2P> {
@@ -87,14 +87,14 @@ template<> struct MSXVariantTraits<MSXVariant::MSX2P> {
     static std::vector<const char*> get_aliases() {
         return {"MSX2+", "MSX2Plus"};
     }
-    using VDP = V9958;
+    using VDP = chip::V9958;
 };
 
 // ============================================================================
 // MSX default bus state
 // ============================================================================
 
-#define MSX_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define MSX_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 // =============================================================================
 // MSX chip manifests — declarative memory layout
@@ -117,14 +117,14 @@ template<> struct MSXVariantTraits<MSXVariant::MSX2P> {
 
 inline constexpr auto kMSX1Manifest = make_manifest(
     // Chips  (tuple indices 0-6)
-    Slot<ZilogZ80A>{.base_addr = 0, .label = "Z80A"},                                              // [0]
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "BIOS+BASIC ROM",              // [1] slot 0
+    Slot<chip::ZilogZ80A>{.base_addr = 0, .label = "Z80A"},                                              // [0]
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "BIOS+BASIC ROM",              // [1] slot 0
                   .rom = {"msx.rom|msx1.rom|MSX.ROM"}},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Cartridge ROM"},               // [2] slot 1
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Main RAM"},                    // [3] slot 3
-    Slot<TMS9918A>{.base_addr = 0x0098, .addr_mask = 0x00FC, .label = "TMS9918A"},                   // [4]
-    Slot<AY_3_8910>{.base_addr = 0x00A0, .addr_mask = 0x00FC, .label = "AY-3-8910"},                 // [5]
-    Slot<i8255_t>{.base_addr = 0x00A8, .addr_mask = 0x00FC, .label = "i8255 PPI"},                   // [6]
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Cartridge ROM"},               // [2] slot 1
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Main RAM"},                    // [3] slot 3
+    Slot<chip::TMS9918A>{.base_addr = 0x0098, .addr_mask = 0x00FC, .label = "TMS9918A"},                   // [4]
+    Slot<chip::AY_3_8910>{.base_addr = 0x00A0, .addr_mask = 0x00FC, .label = "AY-3-8910"},                 // [5]
+    Slot<chip::i8255_t>{.base_addr = 0x00A8, .addr_mask = 0x00FC, .label = "i8255 PPI"},                   // [6]
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port 1", .port_number = 1, .default_device = "joystick"},
     Slot<PortControlDB9>{.name = "Joystick Port 2", .port_number = 2, .default_device = "joystick"},
@@ -136,14 +136,14 @@ inline constexpr auto kMSX1Manifest = make_manifest(
 
 inline constexpr auto kMSX2Manifest = make_manifest(
     // Chips  (tuple indices 0-6)
-    Slot<ZilogZ80A>{.base_addr = 0, .label = "Z80A"},                                              // [0]
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "BIOS+BASIC ROM",              // [1] slot 0
+    Slot<chip::ZilogZ80A>{.base_addr = 0, .label = "Z80A"},                                              // [0]
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "BIOS+BASIC ROM",              // [1] slot 0
                   .rom = {"msx2.rom|MSX2.ROM"}},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Cartridge ROM"},               // [2] slot 1
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 131072, .label = "Main RAM", .bank_size = 16384}, // [3] slot 3
-    Slot<V9938>{.base_addr = 0x0098, .addr_mask = 0x00FC, .label = "V9938"},                         // [4]
-    Slot<AY_3_8910>{.base_addr = 0x00A0, .addr_mask = 0x00FC, .label = "AY-3-8910"},                 // [5]
-    Slot<i8255_t>{.base_addr = 0x00A8, .addr_mask = 0x00FC, .label = "i8255 PPI"},                   // [6]
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Cartridge ROM"},               // [2] slot 1
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 131072, .label = "Main RAM", .bank_size = 16384}, // [3] slot 3
+    Slot<chip::V9938>{.base_addr = 0x0098, .addr_mask = 0x00FC, .label = "V9938"},                         // [4]
+    Slot<chip::AY_3_8910>{.base_addr = 0x00A0, .addr_mask = 0x00FC, .label = "AY-3-8910"},                 // [5]
+    Slot<chip::i8255_t>{.base_addr = 0x00A8, .addr_mask = 0x00FC, .label = "i8255 PPI"},                   // [6]
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port 1", .port_number = 1, .default_device = "joystick"},
     Slot<PortControlDB9>{.name = "Joystick Port 2", .port_number = 2, .default_device = "joystick"},
@@ -155,14 +155,14 @@ inline constexpr auto kMSX2Manifest = make_manifest(
 
 inline constexpr auto kMSX2PManifest = make_manifest(
     // Chips  (tuple indices 0-6)
-    Slot<ZilogZ80A>{.base_addr = 0, .label = "Z80A"},                                              // [0]
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "BIOS+BASIC ROM",              // [1] slot 0
+    Slot<chip::ZilogZ80A>{.base_addr = 0, .label = "Z80A"},                                              // [0]
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "BIOS+BASIC ROM",              // [1] slot 0
                   .rom = {"msx2p.rom|MSX2P.ROM|msx2+.rom"}},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Cartridge ROM"},               // [2] slot 1
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Main RAM"},                    // [3] slot 3
-    Slot<V9958>{.base_addr = 0x0098, .addr_mask = 0x00FC, .label = "V9958"},                         // [4]
-    Slot<AY_3_8910>{.base_addr = 0x00A0, .addr_mask = 0x00FC, .label = "AY-3-8910"},                 // [5]
-    Slot<i8255_t>{.base_addr = 0x00A8, .addr_mask = 0x00FC, .label = "i8255 PPI"},                   // [6]
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Cartridge ROM"},               // [2] slot 1
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "Main RAM"},                    // [3] slot 3
+    Slot<chip::V9958>{.base_addr = 0x0098, .addr_mask = 0x00FC, .label = "V9958"},                         // [4]
+    Slot<chip::AY_3_8910>{.base_addr = 0x00A0, .addr_mask = 0x00FC, .label = "AY-3-8910"},                 // [5]
+    Slot<chip::i8255_t>{.base_addr = 0x00A8, .addr_mask = 0x00FC, .label = "i8255 PPI"},                   // [6]
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port 1", .port_number = 1, .default_device = "joystick"},
     Slot<PortControlDB9>{.name = "Joystick Port 2", .port_number = 2, .default_device = "joystick"},
@@ -203,17 +203,17 @@ template<>
 struct MSXBoard<MSXVariant::MSX1>
     : Board<MSXBusTraits<MSXVariant::MSX1>::Spec> {
     using BT  = MSXBusTraits<MSXVariant::MSX1>;
-    using VDP = TMS9918A;
+    using VDP = chip::TMS9918A;
     using ComponentTuple = decltype(kMSX1Manifest)::component_tuple;
     ComponentTuple components_;
 
-    ZilogZ80A& z80      = std::get<0>(components_);
-    ROMChip&   bios_rom = std::get<1>(components_);
-    ROMChip&   cart_rom = std::get<2>(components_);
-    RAMChip&   main_ram = std::get<3>(components_);
-    TMS9918A&  vdp      = std::get<4>(components_);
-    AY_3_8910& psg      = std::get<5>(components_);
-    i8255_t&   ppi      = std::get<6>(components_);
+    chip::ZilogZ80A& z80      = std::get<0>(components_);
+    chip::ROMChip&   bios_rom = std::get<1>(components_);
+    chip::ROMChip&   cart_rom = std::get<2>(components_);
+    chip::RAMChip&   main_ram = std::get<3>(components_);
+    chip::TMS9918A&  vdp      = std::get<4>(components_);
+    chip::AY_3_8910& psg      = std::get<5>(components_);
+    chip::i8255_t&   ppi      = std::get<6>(components_);
 
     template<size_t N>
     MSXBoard(const ChipManifest<N>& m) : Board<BT::Spec>(m) {}
@@ -223,17 +223,17 @@ template<>
 struct MSXBoard<MSXVariant::MSX2>
     : Board<MSXBusTraits<MSXVariant::MSX2>::Spec> {
     using BT  = MSXBusTraits<MSXVariant::MSX2>;
-    using VDP = V9938;
+    using VDP = chip::V9938;
     using ComponentTuple = decltype(kMSX2Manifest)::component_tuple;
     ComponentTuple components_;
 
-    ZilogZ80A& z80      = std::get<0>(components_);
-    ROMChip&   bios_rom = std::get<1>(components_);
-    ROMChip&   cart_rom = std::get<2>(components_);
-    RAMChip&   main_ram = std::get<3>(components_);
-    V9938&     vdp      = std::get<4>(components_);
-    AY_3_8910& psg      = std::get<5>(components_);
-    i8255_t&   ppi      = std::get<6>(components_);
+    chip::ZilogZ80A& z80      = std::get<0>(components_);
+    chip::ROMChip&   bios_rom = std::get<1>(components_);
+    chip::ROMChip&   cart_rom = std::get<2>(components_);
+    chip::RAMChip&   main_ram = std::get<3>(components_);
+    chip::V9938&     vdp      = std::get<4>(components_);
+    chip::AY_3_8910& psg      = std::get<5>(components_);
+    chip::i8255_t&   ppi      = std::get<6>(components_);
 
     template<size_t N>
     MSXBoard(const ChipManifest<N>& m) : Board<BT::Spec>(m) {}
@@ -243,17 +243,17 @@ template<>
 struct MSXBoard<MSXVariant::MSX2P>
     : Board<MSXBusTraits<MSXVariant::MSX2P>::Spec> {
     using BT  = MSXBusTraits<MSXVariant::MSX2P>;
-    using VDP = V9958;
+    using VDP = chip::V9958;
     using ComponentTuple = decltype(kMSX2PManifest)::component_tuple;
     ComponentTuple components_;
 
-    ZilogZ80A& z80      = std::get<0>(components_);
-    ROMChip&   bios_rom = std::get<1>(components_);
-    ROMChip&   cart_rom = std::get<2>(components_);
-    RAMChip&   main_ram = std::get<3>(components_);
-    V9958&     vdp      = std::get<4>(components_);
-    AY_3_8910& psg      = std::get<5>(components_);
-    i8255_t&   ppi      = std::get<6>(components_);
+    chip::ZilogZ80A& z80      = std::get<0>(components_);
+    chip::ROMChip&   bios_rom = std::get<1>(components_);
+    chip::ROMChip&   cart_rom = std::get<2>(components_);
+    chip::RAMChip&   main_ram = std::get<3>(components_);
+    chip::V9958&     vdp      = std::get<4>(components_);
+    chip::AY_3_8910& psg      = std::get<5>(components_);
+    chip::i8255_t&   ppi      = std::get<6>(components_);
 
     template<size_t N>
     MSXBoard(const ChipManifest<N>& m) : Board<BT::Spec>(m) {}

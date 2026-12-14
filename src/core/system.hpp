@@ -289,7 +289,7 @@ private:
     template<typename B>
     void auto_register_video_palette_(B& board) {
         for (size_t i = 0; i < board.slot_count(); ++i) {
-            if (auto* vc = dynamic_cast<VideoChipBase*>(board.bound_chip(i))) {
+            if (auto* vc = dynamic_cast<chip::VideoChipBase*>(board.bound_chip(i))) {
                 if (auto* p = vc->system_palette()) {
                     palette_.set(p, vc->palette_size());
                     primary_video_chip_ = vc;
@@ -299,7 +299,7 @@ private:
         }
     }
 
-    VideoChipBase* primary_video_chip_ = nullptr;
+    chip::VideoChipBase* primary_video_chip_ = nullptr;
 
 protected:
     /// Apply display palette selection from config_.custom_settings.

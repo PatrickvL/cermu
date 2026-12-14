@@ -9,6 +9,7 @@
 
 // ── MBC chips are internal to the cartridge — no package layout ─────
 
+namespace chip::inline mmu {
 template<const GbMbcTraits& T>
 ChipLayout* gb_mbc_t<T>::create_chip_layout() const { return nullptr; }
 
@@ -32,5 +33,6 @@ template std::vector<PinSignalState> gb_mbc_t<kMbc3Traits>::get_layout_pin_state
 
 template ChipLayout* gb_mbc_t<kMbc5Traits>::create_chip_layout() const;
 template std::vector<PinSignalState> gb_mbc_t<kMbc5Traits>::get_layout_pin_states(ChipLayout&);
+} // namespace chip::mmu
 
 #endif // CERMU_HAS_GUI

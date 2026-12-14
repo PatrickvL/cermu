@@ -26,6 +26,7 @@
 #include "core/system_lines.hpp"
 #include <cstring>
 
+namespace chip::inline video {
 namespace tms9918 {
 
 // ============================================================================
@@ -592,3 +593,4 @@ private:
 #include "chip/video/tms9918/tms9918_sprites.inc.hpp"
 
 } // namespace tms9918
+} // namespace chip::video

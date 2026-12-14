@@ -11,6 +11,7 @@
 
 #include <cstdint>
 
+namespace chip::inline video {
 namespace tms9918 {
 
 // ============================================================================
@@ -137,3 +138,4 @@ struct VDPTraits {
 };
 
 } // namespace tms9918
+} // namespace chip::video

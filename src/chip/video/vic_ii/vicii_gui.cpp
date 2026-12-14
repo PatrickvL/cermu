@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <cstring>
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -120,3 +121,4 @@ void vicii_base_t::render_settings_content() {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

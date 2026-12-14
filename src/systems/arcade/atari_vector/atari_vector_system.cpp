@@ -903,7 +903,7 @@ static HardwareTraits create_vector_hardware_traits() {
 template<AtariVectorVariant V>
 AtariVectorSystem<V>::AtariVectorSystem()
     : System()
-    , pins_(MOS6502::default_bus_state())
+    , pins_(chip::MOS6502::default_bus_state())
     , nmi_counter_(atv::NMI_PERIOD_CYCLES)
 {
     hardware_traits_ = create_vector_hardware_traits<V>();
@@ -940,7 +940,7 @@ static SystemDescriptor create_system_descriptor() {
             }
             return result;
         },
-        "Atari", T::YEAR, fam65xx::MOS6502Traits.display_name, SystemType::Arcade
+        "Atari", T::YEAR, chip::fam65xx::MOS6502Traits.display_name, SystemType::Arcade
     };
 }
 
@@ -1034,7 +1034,7 @@ bool AtariVectorSystem<V>::initialize() {
 
     // Per-game display area (matches MAME set_visarea dimensions).
     // AVG games get exact visible areas; DVG games keep the default 1024×1024.
-    if constexpr (std::is_same_v<VideoChip, avg_t>) {
+    if constexpr (std::is_same_v<VideoChip, chip::avg_t>) {
         if constexpr (V == AtariVectorVariant::BATTLEZONE) {
             vg().set_display_area(580, 400);
         } else if constexpr (V == AtariVectorVariant::RED_BARON) {
@@ -1166,7 +1166,7 @@ void AtariVectorSystem<V>::reset() {
     board_.reset_chips();
     board_.m6502.reset();
 
-    pins_ = MOS6502::default_bus_state();
+    pins_ = chip::MOS6502::default_bus_state();
     total_cycles_ = 0;
 
     vg().reset();
@@ -1303,7 +1303,7 @@ template<AtariVectorVariant V>
 void AtariVectorSystem<V>::tick_cpu() {
     auto& cpu = board_.m6502;
 
-    pins_ = cpu.template tick<MOS6502::Phase::PHI2>(pins_);
+    pins_ = cpu.template tick<chip::MOS6502::Phase::PHI2>(pins_);
 
     uint16_t raw_addr = BUS_GET_ADDR(pins_);
     uint16_t addr;
@@ -1361,7 +1361,7 @@ void AtariVectorSystem<V>::tick_cpu() {
         pins_ = bus_.tick(bus);
     }
 
-    pins_ = cpu.template tick<MOS6502::Phase::PHI1>(pins_);
+    pins_ = cpu.template tick<chip::MOS6502::Phase::PHI1>(pins_);
     cpu.sample_nmi_pin(pins_);
 }
 
@@ -1761,13 +1761,13 @@ bus_state_t AtariVectorSystem<V>::io_write(uint16_t addr, uint8_t data, bus_stat
             if (addr == Traits::EAROM_CTRL_ADDR) {
                 // CS1=bit3, CS2=tied high, C1=bit2, C2=bit1, CK=bit0
                 bus_state_t eb = 0;
-                BUS_SET_ADDR(eb, board_.earom().regs_.data[er2055::reg::ADDR_LATCH]);
-                BUS_SET_DATA(eb, board_.earom().regs_.data[er2055::reg::DATA_IN]);
-                if (data & 0x08) BUS_SET_BIT(eb, er2055::CS1_BIT);
-                BUS_SET_BIT(eb, er2055::CS2_BIT);  // tied high
-                if (data & 0x04) BUS_SET_BIT(eb, er2055::C1_BIT);
-                if (data & 0x02) BUS_SET_BIT(eb, er2055::C2_BIT);
-                if (data & 0x01) BUS_SET_BIT(eb, er2055::CK_BIT);
+                BUS_SET_ADDR(eb, board_.earom().regs_.data[chip::er2055::reg::ADDR_LATCH]);
+                BUS_SET_DATA(eb, board_.earom().regs_.data[chip::er2055::reg::DATA_IN]);
+                if (data & 0x08) BUS_SET_BIT(eb, chip::er2055::CS1_BIT);
+                BUS_SET_BIT(eb, chip::er2055::CS2_BIT);  // tied high
+                if (data & 0x04) BUS_SET_BIT(eb, chip::er2055::C1_BIT);
+                if (data & 0x02) BUS_SET_BIT(eb, chip::er2055::C2_BIT);
+                if (data & 0x01) BUS_SET_BIT(eb, chip::er2055::CK_BIT);
                 board_.earom().tick(eb);
                 return pins;
             }
@@ -1819,13 +1819,13 @@ bus_state_t AtariVectorSystem<V>::io_write(uint16_t addr, uint8_t data, bus_stat
                     // AD EAROM control write ($3A00): CS1=bit3, CS2=tied high,
                     // C1=/bit2, C2=bit1, CK=bit0
                     bus_state_t eb = 0;
-                    BUS_SET_ADDR(eb, board_.earom().regs_.data[er2055::reg::ADDR_LATCH]);
-                    BUS_SET_DATA(eb, board_.earom().regs_.data[er2055::reg::DATA_IN]);
-                    if (data & 0x08) BUS_SET_BIT(eb, er2055::CS1_BIT);
-                    BUS_SET_BIT(eb, er2055::CS2_BIT);  // tied high
-                    if (data & 0x04) BUS_SET_BIT(eb, er2055::C1_BIT);
-                    if (data & 0x02) BUS_SET_BIT(eb, er2055::C2_BIT);
-                    if (data & 0x01) BUS_SET_BIT(eb, er2055::CK_BIT);
+                    BUS_SET_ADDR(eb, board_.earom().regs_.data[chip::er2055::reg::ADDR_LATCH]);
+                    BUS_SET_DATA(eb, board_.earom().regs_.data[chip::er2055::reg::DATA_IN]);
+                    if (data & 0x08) BUS_SET_BIT(eb, chip::er2055::CS1_BIT);
+                    BUS_SET_BIT(eb, chip::er2055::CS2_BIT);  // tied high
+                    if (data & 0x04) BUS_SET_BIT(eb, chip::er2055::C1_BIT);
+                    if (data & 0x02) BUS_SET_BIT(eb, chip::er2055::C2_BIT);
+                    if (data & 0x01) BUS_SET_BIT(eb, chip::er2055::CK_BIT);
                     board_.earom().tick(eb);
                 }
                 break;
@@ -2177,7 +2177,7 @@ bool AtariVectorSystem<V>::load_rom_set(const RomSetMatch& match) {
     // Show reset vector for diagnostic — confirms ROM data is present and mapped
     if constexpr (!Traits::USES_15BIT_ADDR) {
         // 16-bit systems: reset vector at $FFFC in prog_rom_hi_ (or prog_rom_ for Tempest)
-        ROMChip* rst_chip = nullptr;
+        chip::ROMChip* rst_chip = nullptr;
         uint32_t rst_offset = 0;
         if constexpr (V == AtariVectorVariant::TEMPEST) {
             rst_chip = prog_rom_;

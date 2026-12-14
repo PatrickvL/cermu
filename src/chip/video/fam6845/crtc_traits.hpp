@@ -27,6 +27,7 @@
 // CRTCTraits — compile-time chip configuration for NTTP variants
 // ============================================================================
 
+namespace chip::inline video {
 struct CRTCTraits {
     // ── Identity ──────────────────────────────────────────────────────
     const char* chip_name;          // "MC6845", "MOS 8563 VDC" etc.
@@ -134,3 +135,4 @@ inline constexpr uint8_t VDC_VERSION_8563   = 0x00;   // MOS 8563 (original)
 inline constexpr uint8_t VDC_VERSION_8568   = 0x01;   // MOS 8568 (C128DCR)
 
 } // namespace fam6845
+} // namespace chip::video

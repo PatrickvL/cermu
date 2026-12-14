@@ -19,16 +19,16 @@
 #include <vector>
 
 // LC80 bus — Z80 bus defaults
-#define LC80_BUS_DEFAULT_STATE (U880::default_bus_state())
+#define LC80_BUS_DEFAULT_STATE (chip::U880::default_bus_state())
 
 inline constexpr auto kLC80Manifest = make_manifest(
     // Chips
-    Slot<U880>{.base_addr = 0x0000, .label = "U880"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x2000, .addr_mask = 0x07FF, .label = "Monitor ROM", .rom = {"lc80_mon.rom|monitor.rom|MON.ROM"}},
-    Slot<RAMChip>{.base_addr = 0x2000, .size_bytes = 0x2000, .addr_mask = 0x03FF, .label = "RAM"},
-    Slot<z80_pio_t>{.base_addr = 0x00F4, .addr_mask = 0x00FC, .label = "U855 PIO #1"},
-    Slot<z80_pio_t>{.base_addr = 0x00F8, .addr_mask = 0x00FC, .label = "U855 PIO #2"},
-    Slot<z80_ctc_t>{.base_addr = 0x00EC, .addr_mask = 0x00FC, .label = "U857 CTC"},
+    Slot<chip::U880>{.base_addr = 0x0000, .label = "U880"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x2000, .addr_mask = 0x07FF, .label = "Monitor ROM", .rom = {"lc80_mon.rom|monitor.rom|MON.ROM"}},
+    Slot<chip::RAMChip>{.base_addr = 0x2000, .size_bytes = 0x2000, .addr_mask = 0x03FF, .label = "RAM"},
+    Slot<chip::z80_pio_t>{.base_addr = 0x00F4, .addr_mask = 0x00FC, .label = "U855 PIO #1"},
+    Slot<chip::z80_pio_t>{.base_addr = 0x00F8, .addr_mask = 0x00FC, .label = "U855 PIO #2"},
+    Slot<chip::z80_ctc_t>{.base_addr = 0x00EC, .addr_mask = 0x00FC, .label = "U857 CTC"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"}
 );
@@ -41,12 +41,12 @@ struct LC80Board : Board<LC80BusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    U880&      z80  = std::get<0>(components_);
-    ROMChip&   rom  = std::get<1>(components_);
-    RAMChip&   ram  = std::get<2>(components_);
-    z80_pio_t& pio  = std::get<3>(components_);
-    z80_pio_t& pio2 = std::get<4>(components_);
-    z80_ctc_t& ctc  = std::get<5>(components_);
+    chip::U880&      z80  = std::get<0>(components_);
+    chip::ROMChip&   rom  = std::get<1>(components_);
+    chip::RAMChip&   ram  = std::get<2>(components_);
+    chip::z80_pio_t& pio  = std::get<3>(components_);
+    chip::z80_pio_t& pio2 = std::get<4>(components_);
+    chip::z80_ctc_t& ctc  = std::get<5>(components_);
 
     // Port aliases
     PortCassette& cassette_port = std::get<6>(components_);

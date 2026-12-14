@@ -68,7 +68,7 @@ static HardwareTraits create_nes_hardware_traits() {
     
     // Full 64-color NES palette from NES_COLOR_TABLE (ABGR: 0xAABBGGRR)
     for (int i = 0; i < 64; i++) {
-        uint32_t c = NES_COLOR_TABLE[i];
+        uint32_t c = chip::NES_COLOR_TABLE[i];
         traits.display.default_palette.push_back(
             PaletteColor(c & 0xFF, (c >> 8) & 0xFF, (c >> 16) & 0xFF, (c >> 24) & 0xFF)
         );
@@ -213,7 +213,7 @@ const SystemDescriptor& NintendoSystem<V>::static_descriptor() {
         formats,
         create_nes_hardware_traits(),
         nes_probe_file,
-        "Nintendo", 1983, fam65xx::RICOH_2A03Traits.display_name, SystemType::Console
+        "Nintendo", 1983, chip::fam65xx::RICOH_2A03Traits.display_name, SystemType::Console
     };
     return desc;
 }
@@ -326,7 +326,7 @@ bool NintendoSystem<V>::initialize() {
     board_.cpu.set_apu_region(is_pal_);
 
     // Wire audio thread for off-emu-thread synthesis
-    apu_synth_engine_ = std::make_unique<NesApuSynthEngine>(
+    apu_synth_engine_ = std::make_unique<chip::NesApuSynthEngine>(
         is_pal_, nes_constants::AUDIO_SAMPLE_RATE);
     audio_thread_.register_engine(apu_synth_engine_.get());
     audio_thread_.start();
@@ -953,15 +953,15 @@ void NintendoSystem<V>::register_nes_chips() {
         "APU (built-in 2A03)", "APU", "Audio", 0x4000);
 
     // RAM — RAMChip with layout rendering
-    auto ram = std::make_unique<RAMChip>(
-        ChipInfo{"SRAM", "Various", {}}, nes_constants::CPU_RAM_SIZE, RAMChip::SRAM, &pins_,
+    auto ram = std::make_unique<chip::RAMChip>(
+        ChipInfo{"SRAM", "Various", {}}, nes_constants::CPU_RAM_SIZE, chip::RAMChip::SRAM, &pins_,
         "RAM", 0x0000);
     ram->bind(bus_.cpu_ram);  // Point at flat mem RAM for live debug view
     register_chip(std::move(ram));
 
     // CIRAM (2KB nametable VRAM on NES motherboard)
-    auto ciram = std::make_unique<RAMChip>(
-        ChipInfo{"SRAM", "Various", {}}, 2048, RAMChip::SRAM, &pins_,
+    auto ciram = std::make_unique<chip::RAMChip>(
+        ChipInfo{"SRAM", "Various", {}}, 2048, chip::RAMChip::SRAM, &pins_,
         "CIRAM", 0x2000);
     ciram->bind(bus_.ciram);  // Point at flat mem CIRAM for live debug view
     register_chip(std::move(ciram));
@@ -973,10 +973,10 @@ void NintendoSystem<V>::register_nes_chips() {
     }
 
     // Controller shift registers (CD4021 × 2)
-    auto ctrl1 = std::make_unique<CD4021>();
+    auto ctrl1 = std::make_unique<chip::CD4021>();
     register_chip(std::move(ctrl1), "Controller 1 SR", "CTRL1", "Input", 0x4016);
 
-    auto ctrl2 = std::make_unique<CD4021>();
+    auto ctrl2 = std::make_unique<chip::CD4021>();
     register_chip(std::move(ctrl2), "Controller 2 SR", "CTRL2", "Input", 0x4017);
 }
 
@@ -1235,7 +1235,7 @@ void NintendoSystem<V>::tick() {
 
     // PHI2: CPU drives address bus and R/W signal
     NES_PROF_START(phi2);
-    pins_ = board_.cpu.tick<RICOH_2A03::Phase::PHI2>(pins_);
+    pins_ = board_.cpu.tick<chip::RICOH_2A03::Phase::PHI2>(pins_);
     NES_PROF_END(cpu_phi2_cycles, phi2);
 
     const uint16_t addr = BUS_GET_ADDR(pins_);
@@ -1418,7 +1418,7 @@ void NintendoSystem<V>::tick() {
 
     // PHI1: CPU internal operations (including APU clock)
     NES_PROF_START(phi1);
-    pins_ = board_.cpu.tick<RICOH_2A03::Phase::PHI1>(pins_);
+    pins_ = board_.cpu.tick<chip::RICOH_2A03::Phase::PHI1>(pins_);
 
     // ====================================================================
     // Audio sample generation

@@ -368,7 +368,7 @@ int test_tia_collision_detection(harness_t* h) {
     clock_cpu_cycles(h, 76);  // One full scanline
 
     // P0-P1 collision should be set
-    A26_ASSERT_TRUE(h, "CX", h->tia.has_collision(tia_t::PX_P0, tia_t::PX_P1),
+    A26_ASSERT_TRUE(h, "CX", h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_P1),
                     "P0-P1 collision detected");
 
     // Verify via register read
@@ -2107,7 +2107,7 @@ int test_tia_collision_vblank_suppression(harness_t* h) {
     clock_cpu_cycles(h, 76);
 
     // Collisions should NOT be detected during VBLANK
-    A26_ASSERT_TRUE(h, "CX_VBLNK", !h->tia.has_collision(tia_t::PX_P0, tia_t::PX_P1),
+    A26_ASSERT_TRUE(h, "CX_VBLNK", !h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_P1),
                     "No P0-P1 collision during VBLANK");
 
     return h->fail_count - prev_fail;
@@ -2151,35 +2151,35 @@ int test_tia_multi_collision(harness_t* h) {
     clock_cpu_cycles(h, 76);
 
     // Verify all pairwise collisions
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_P0, tia_t::PX_P1),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_P1),
                     "P0-P1 collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M0, tia_t::PX_M1),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M0, chip::tia_t::PX_M1),
                     "M0-M1 collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M0, tia_t::PX_P0),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M0, chip::tia_t::PX_P0),
                     "M0-P0 collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M0, tia_t::PX_P1),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M0, chip::tia_t::PX_P1),
                     "M0-P1 collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M1, tia_t::PX_P0),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M1, chip::tia_t::PX_P0),
                     "M1-P0 collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M1, tia_t::PX_P1),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M1, chip::tia_t::PX_P1),
                     "M1-P1 collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_P0, tia_t::PX_PF),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_PF),
                     "P0-PF collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_P1, tia_t::PX_PF),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_P1, chip::tia_t::PX_PF),
                     "P1-PF collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M0, tia_t::PX_PF),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M0, chip::tia_t::PX_PF),
                     "M0-PF collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M1, tia_t::PX_PF),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M1, chip::tia_t::PX_PF),
                     "M1-PF collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_P0, tia_t::PX_BL),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_BL),
                     "P0-BL collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_P1, tia_t::PX_BL),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_P1, chip::tia_t::PX_BL),
                     "P1-BL collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M0, tia_t::PX_BL),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M0, chip::tia_t::PX_BL),
                     "M0-BL collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_M1, tia_t::PX_BL),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_M1, chip::tia_t::PX_BL),
                     "M1-BL collision");
-    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(tia_t::PX_BL, tia_t::PX_PF),
+    A26_ASSERT_TRUE(h, "MULTI_CX", h->tia.has_collision(chip::tia_t::PX_BL, chip::tia_t::PX_PF),
                     "BL-PF collision");
 
     return h->fail_count - prev_fail;
@@ -2777,7 +2777,7 @@ int test_tia_hmove_blanking(harness_t* h) {
     h->tia.visible_row = 0;
     h->tia.write(HMOVE, 0);  // Strobe during HBLANK
 
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
 
@@ -2825,7 +2825,7 @@ int test_tia_score_mode_priority_interaction(harness_t* h) {
     h->tia.h_counter = 0;
 
     // Render one scanline
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
 
@@ -2886,7 +2886,7 @@ int test_tia_missile_copies(harness_t* h) {
     h->tia.visible_row = 0;
     h->tia.h_counter = 0;
 
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
 
@@ -2908,7 +2908,7 @@ int test_tia_missile_copies(harness_t* h) {
     h->tia.visible_row = 0;
     h->tia.h_counter = 0;
 
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
 
@@ -2931,7 +2931,7 @@ int test_tia_visible_row_tracking(harness_t* h) {
     h->tia.h_counter = 0;
 
     // Run through a full VBLANK scanline
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
     A26_ASSERT_EQ(h, "VIS_ROW", h->tia.visible_row, -1,
@@ -2939,7 +2939,7 @@ int test_tia_visible_row_tracking(harness_t* h) {
 
     // Disable VBLANK, run another scanline
     h->tia.regs_[VBLANK] &= ~0x02;
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
     A26_ASSERT_EQ(h, "VIS_ROW", h->tia.visible_row, 1,
@@ -2947,7 +2947,7 @@ int test_tia_visible_row_tracking(harness_t* h) {
 
     // Re-enable VBLANK, visible_row should reset to -1
     h->tia.regs_[VBLANK] |= 0x02;
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
     A26_ASSERT_EQ(h, "VIS_ROW", h->tia.visible_row, -1,
@@ -3002,7 +3002,7 @@ int test_tia_wsync_release_timing(harness_t* h) {
                     "WSYNC pending after strobe");
 
     // Tick until end-of-line minus 1
-    while (h->tia.h_counter < tia_constants::CLOCKS_PER_LINE - 1) {
+    while (h->tia.h_counter < chip::tia_constants::CLOCKS_PER_LINE - 1) {
         h->tia.tick_color_clock();
     }
     A26_ASSERT_TRUE(h, "WSYNC_REL", h->tia.wsync_pending,
@@ -3038,7 +3038,7 @@ int test_tia_vblank_transition_mid_scanline(harness_t* h) {
     h->tia.regs_[NUSIZ0] = 0;
 
     // Tick into visible area while still in VBLANK
-    for (int i = 0; i < tia_constants::HBLANK_CLOCKS + 40; i++) {
+    for (int i = 0; i < chip::tia_constants::HBLANK_CLOCKS + 40; i++) {
         h->tia.tick_color_clock();
     }
 
@@ -3071,7 +3071,7 @@ int test_tia_color_clock_rendering_window(harness_t* h) {
     h->tia.regs_[COLUBK] = 0x00;
 
     // Render a full scanline
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
 
@@ -3168,7 +3168,7 @@ int test_tia_playfield_score_mode_with_priority(harness_t* h) {
     h->tia.visible_row = 0;
     h->tia.h_counter = 0;
 
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++) {
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++) {
         h->tia.tick_color_clock();
     }
 
@@ -3214,17 +3214,17 @@ int test_tia_collision_during_hblank(harness_t* h) {
     h->tia.h_counter = 0;
 
     // Tick through HBLANK only (0-67)
-    for (int i = 0; i < tia_constants::HBLANK_CLOCKS; i++) {
+    for (int i = 0; i < chip::tia_constants::HBLANK_CLOCKS; i++) {
         h->tia.tick_color_clock();
     }
 
     // No collision registered yet (objects overlap at visible x=0, not rendered yet)
-    A26_ASSERT_TRUE(h, "CX_HBLANK", !h->tia.has_collision(tia_t::PX_P0, tia_t::PX_BL),
+    A26_ASSERT_TRUE(h, "CX_HBLANK", !h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_BL),
                     "No P0-BL collision during HBLANK");
 
     // Now tick one visible pixel
     h->tia.tick_color_clock();
-    A26_ASSERT_TRUE(h, "CX_HBLANK", h->tia.has_collision(tia_t::PX_P0, tia_t::PX_BL),
+    A26_ASSERT_TRUE(h, "CX_HBLANK", h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_BL),
                     "P0-BL collision detected at first visible pixel");
 
     return h->fail_count - prev_fail;
@@ -3254,7 +3254,7 @@ int test_tia_player_copy_positions_exact(harness_t* h) {
         h->tia.regs_[VBLANK] &= ~0x02;
         h->tia.visible_row = row;
         h->tia.h_counter = 0;
-        for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+        for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
             h->tia.tick_color_clock();
     };
 
@@ -3438,7 +3438,7 @@ int test_tia_collision_read_bit_mapping(harness_t* h) {
     // Set a unique collision pair via cx[] accumulators
     // M0-P1: cx[CX_M0] has PX_P1 set
     memset(h->tia.cx, 0, sizeof(h->tia.cx));
-    h->tia.cx[tia_t::CX_M0] = tia_t::PX_P1;
+    h->tia.cx[chip::tia_t::CX_M0] = chip::tia_t::PX_P1;
     A26_ASSERT_MASKED(h, "CX_MAP", h->tia.read(CXM0P), 0x80, 0x80,
                       "CXM0P bit7 = M0-P1");
     A26_ASSERT_MASKED(h, "CX_MAP", h->tia.read(CXM0P), 0x00, 0x40,
@@ -3446,31 +3446,31 @@ int test_tia_collision_read_bit_mapping(harness_t* h) {
 
     // M0-P0: cx[CX_M0] has PX_P0 set
     memset(h->tia.cx, 0, sizeof(h->tia.cx));
-    h->tia.cx[tia_t::CX_M0] = tia_t::PX_P0;
+    h->tia.cx[chip::tia_t::CX_M0] = chip::tia_t::PX_P0;
     A26_ASSERT_MASKED(h, "CX_MAP", h->tia.read(CXM0P), 0x40, 0x40,
                       "CXM0P bit6 = M0-P0");
 
     // M1-P0: cx[CX_M1] has PX_P0 set
     memset(h->tia.cx, 0, sizeof(h->tia.cx));
-    h->tia.cx[tia_t::CX_M1] = tia_t::PX_P0;
+    h->tia.cx[chip::tia_t::CX_M1] = chip::tia_t::PX_P0;
     A26_ASSERT_MASKED(h, "CX_MAP", h->tia.read(CXM1P), 0x80, 0x80,
                       "CXM1P bit7 = M1-P0");
 
     // P0-P1: cx[CX_P0] has PX_P1 set
     memset(h->tia.cx, 0, sizeof(h->tia.cx));
-    h->tia.cx[tia_t::CX_P0] = tia_t::PX_P1;
+    h->tia.cx[chip::tia_t::CX_P0] = chip::tia_t::PX_P1;
     A26_ASSERT_MASKED(h, "CX_MAP", h->tia.read(CXPPMM), 0x80, 0x80,
                       "CXPPMM bit7 = P0-P1");
 
     // M0-M1: cx[CX_M0] has PX_M1 set
     memset(h->tia.cx, 0, sizeof(h->tia.cx));
-    h->tia.cx[tia_t::CX_M0] = tia_t::PX_M1;
+    h->tia.cx[chip::tia_t::CX_M0] = chip::tia_t::PX_M1;
     A26_ASSERT_MASKED(h, "CX_MAP", h->tia.read(CXPPMM), 0x40, 0x40,
                       "CXPPMM bit6 = M0-M1");
 
     // BL-PF: cx[CX_BL] has PX_PF set
     memset(h->tia.cx, 0, sizeof(h->tia.cx));
-    h->tia.cx[tia_t::CX_BL] = tia_t::PX_PF;
+    h->tia.cx[chip::tia_t::CX_BL] = chip::tia_t::PX_PF;
     A26_ASSERT_MASKED(h, "CX_MAP", h->tia.read(CXBLPF), 0x80, 0x80,
                       "CXBLPF bit7 = BL-PF");
     // CXBLPF bit 6 is always 0 (only one pair in this register)
@@ -3672,7 +3672,7 @@ int test_tia_late_hmove_no_blanking(harness_t* h) {
 
     // Tick to the visible area (past HBLANK)
     h->tia.h_counter = 0;
-    while (h->tia.h_counter < tia_constants::HBLANK_CLOCKS + 10)
+    while (h->tia.h_counter < chip::tia_constants::HBLANK_CLOCKS + 10)
         h->tia.tick_color_clock();
 
     // Now HMOVE is strobed during visible area (h_counter > 68)
@@ -3727,7 +3727,7 @@ int test_tia_read_address_mirroring(harness_t* h) {
     int prev_fail = h->fail_count;
 
     // Set a collision to have non-zero read data (P0-P1 overlap)
-    h->tia.cx[tia_t::CX_P0] = tia_t::PX_P1;
+    h->tia.cx[chip::tia_t::CX_P0] = chip::tia_t::PX_P1;
 
     // CXP0P1 is at read addr $07 (CXPPMM). Bits 7:6 = P0P1:M0M1
     uint8_t val_base = h->tia.read(0x07);
@@ -3771,7 +3771,7 @@ int test_tia_playfield_all_40_pixels(harness_t* h) {
     h->tia.h_counter = 0;
 
     // Render a full scanline
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
         h->tia.tick_color_clock();
 
     uint32_t pf_rgba = h->tia.palette_rgba_[(0x1A >> 1) & 0x7F];
@@ -3838,24 +3838,24 @@ int test_tia_collision_persistence_across_scanlines(harness_t* h) {
     h->tia.h_counter = 0;
 
     // Render one scanline — collision should occur
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
         h->tia.tick_color_clock();
 
-    A26_ASSERT_TRUE(h, "CX_PERS", h->tia.has_collision(tia_t::PX_P0, tia_t::PX_P1),
+    A26_ASSERT_TRUE(h, "CX_PERS", h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_P1),
                     "P0-P1 collision on scanline 1");
 
     // Move P1 away — no new collision on scanline 2
     h->tia.pos_p1 = 120;
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
         h->tia.tick_color_clock();
 
     // Collision should STILL be set (latched)
-    A26_ASSERT_TRUE(h, "CX_PERS", h->tia.has_collision(tia_t::PX_P0, tia_t::PX_P1),
+    A26_ASSERT_TRUE(h, "CX_PERS", h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_P1),
                     "P0-P1 collision persists across scanlines");
 
     // CXCLR should clear it
     h->tia.write(CXCLR, 0);
-    A26_ASSERT_TRUE(h, "CX_PERS", !h->tia.has_collision(tia_t::PX_P0, tia_t::PX_P1),
+    A26_ASSERT_TRUE(h, "CX_PERS", !h->tia.has_collision(chip::tia_t::PX_P0, chip::tia_t::PX_P1),
                     "P0-P1 collision cleared by CXCLR");
 
     return h->fail_count - prev_fail;
@@ -3996,7 +3996,7 @@ int test_tia_grp_immediate_effect_on_scanline(harness_t* h) {
     uint32_t bk_rgba = h->tia.palette_rgba_[0];
 
     // Tick to render through pixel 40 (h_counter 108 renders x=40, then increments to 109)
-    while (h->tia.h_counter <= tia_constants::HBLANK_CLOCKS + 40)
+    while (h->tia.h_counter <= chip::tia_constants::HBLANK_CLOCKS + 40)
         h->tia.tick_color_clock();
 
     // Now write GRP0 mid-scanline — pixels 41+ should reflect the new value
@@ -4073,7 +4073,7 @@ int test_tia_ball_color_in_score_mode(harness_t* h) {
     h->tia.visible_row = 0;
     h->tia.h_counter = 0;
 
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
         h->tia.tick_color_clock();
 
     uint32_t p0_rgba = h->tia.palette_rgba_[(0x1A >> 1) & 0x7F];
@@ -4084,7 +4084,7 @@ int test_tia_ball_color_in_score_mode(harness_t* h) {
     h->tia.pos_bl = 100;
     // Render second visible scanline. visible_row was incremented to 1
     // by the end-of-line logic.
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
         h->tia.tick_color_clock();
 
     uint32_t p1_rgba = h->tia.palette_rgba_[(0x2A >> 1) & 0x7F];
@@ -4112,7 +4112,7 @@ int test_tia_missile_width_all_copies(harness_t* h) {
     h->tia.visible_row = 0;
     h->tia.h_counter = 0;
 
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
         h->tia.tick_color_clock();
 
     uint32_t m0_rgba = h->tia.palette_rgba_[(0x1A >> 1) & 0x7F];
@@ -4154,7 +4154,7 @@ int test_tia_hmove_blanking_clears_each_scanline(harness_t* h) {
                   "HMOVE blanking active on scanline 1");
 
     // Complete scanline 1 (use fixed iteration count since h_counter wraps)
-    int remaining = tia_constants::CLOCKS_PER_LINE - h->tia.h_counter;
+    int remaining = chip::tia_constants::CLOCKS_PER_LINE - h->tia.h_counter;
     for (int i = 0; i < remaining; i++)
         h->tia.tick_color_clock();
     // tick_color_clock wraps h_counter to 0 and clears hmove_blank_active.
@@ -4163,7 +4163,7 @@ int test_tia_hmove_blanking_clears_each_scanline(harness_t* h) {
 
     // Render scanline 2 without HMOVE — pixel 4 should NOT be blanked
     uint32_t p0_rgba = h->tia.palette_rgba_[(0x1A >> 1) & 0x7F];
-    for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+    for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
         h->tia.tick_color_clock();
 
     A26_ASSERT_EQ32(h, "HM_CLR", h->framebuffer[1 * 160 + 4], p0_rgba,
@@ -4292,7 +4292,7 @@ int test_tia_collision_all_15_pairs(harness_t* h) {
         h->tia.h_counter = 0;
 
         // Render one scanline
-        for (int i = 0; i < tia_constants::CLOCKS_PER_LINE; i++)
+        for (int i = 0; i < chip::tia_constants::CLOCKS_PER_LINE; i++)
             h->tia.tick_color_clock();
 
         A26_ASSERT_TRUE(h, "CX15", h->tia.has_collision(px_a, px_b),
@@ -4301,21 +4301,21 @@ int test_tia_collision_all_15_pairs(harness_t* h) {
     };
 
     // Test all 15 collision pairs
-    test_pair("M0-P1",  tia_t::PX_M0, tia_t::PX_P1, false, true, true, false, false, false);
-    test_pair("M0-P0",  tia_t::PX_M0, tia_t::PX_P0, true, false, true, false, false, false);
-    test_pair("M1-P0",  tia_t::PX_M1, tia_t::PX_P0, true, false, false, true, false, false);
-    test_pair("M1-P1",  tia_t::PX_M1, tia_t::PX_P1, false, true, false, true, false, false);
-    test_pair("P0-PF",  tia_t::PX_P0, tia_t::PX_PF, true, false, false, false, false, true);
-    test_pair("P0-BL",  tia_t::PX_P0, tia_t::PX_BL, true, false, false, false, true, false);
-    test_pair("P1-PF",  tia_t::PX_P1, tia_t::PX_PF, false, true, false, false, false, true);
-    test_pair("P1-BL",  tia_t::PX_P1, tia_t::PX_BL, false, true, false, false, true, false);
-    test_pair("M0-PF",  tia_t::PX_M0, tia_t::PX_PF, false, false, true, false, false, true);
-    test_pair("M0-BL",  tia_t::PX_M0, tia_t::PX_BL, false, false, true, false, true, false);
-    test_pair("M1-PF",  tia_t::PX_M1, tia_t::PX_PF, false, false, false, true, false, true);
-    test_pair("M1-BL",  tia_t::PX_M1, tia_t::PX_BL, false, false, false, true, true, false);
-    test_pair("BL-PF",  tia_t::PX_BL, tia_t::PX_PF, false, false, false, false, true, true);
-    test_pair("P0-P1",  tia_t::PX_P0, tia_t::PX_P1, true, true, false, false, false, false);
-    test_pair("M0-M1",  tia_t::PX_M0, tia_t::PX_M1, false, false, true, true, false, false);
+    test_pair("M0-P1",  chip::tia_t::PX_M0, chip::tia_t::PX_P1, false, true, true, false, false, false);
+    test_pair("M0-P0",  chip::tia_t::PX_M0, chip::tia_t::PX_P0, true, false, true, false, false, false);
+    test_pair("M1-P0",  chip::tia_t::PX_M1, chip::tia_t::PX_P0, true, false, false, true, false, false);
+    test_pair("M1-P1",  chip::tia_t::PX_M1, chip::tia_t::PX_P1, false, true, false, true, false, false);
+    test_pair("P0-PF",  chip::tia_t::PX_P0, chip::tia_t::PX_PF, true, false, false, false, false, true);
+    test_pair("P0-BL",  chip::tia_t::PX_P0, chip::tia_t::PX_BL, true, false, false, false, true, false);
+    test_pair("P1-PF",  chip::tia_t::PX_P1, chip::tia_t::PX_PF, false, true, false, false, false, true);
+    test_pair("P1-BL",  chip::tia_t::PX_P1, chip::tia_t::PX_BL, false, true, false, false, true, false);
+    test_pair("M0-PF",  chip::tia_t::PX_M0, chip::tia_t::PX_PF, false, false, true, false, false, true);
+    test_pair("M0-BL",  chip::tia_t::PX_M0, chip::tia_t::PX_BL, false, false, true, false, true, false);
+    test_pair("M1-PF",  chip::tia_t::PX_M1, chip::tia_t::PX_PF, false, false, false, true, false, true);
+    test_pair("M1-BL",  chip::tia_t::PX_M1, chip::tia_t::PX_BL, false, false, false, true, true, false);
+    test_pair("BL-PF",  chip::tia_t::PX_BL, chip::tia_t::PX_PF, false, false, false, false, true, true);
+    test_pair("P0-P1",  chip::tia_t::PX_P0, chip::tia_t::PX_P1, true, true, false, false, false, false);
+    test_pair("M0-M1",  chip::tia_t::PX_M0, chip::tia_t::PX_M1, false, false, true, true, false, false);
 
     return h->fail_count - prev_fail;
 }

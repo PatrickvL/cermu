@@ -74,7 +74,7 @@ static SystemDescriptor oric1_descriptor = {
     nullptr,
     create_oric_hardware_traits<OricVariant::ORIC_1>(),
     nullptr,
-    "Oric", 1983, fam65xx::MOS6502Traits.display_name, SystemType::Home
+    "Oric", 1983, chip::fam65xx::MOS6502Traits.display_name, SystemType::Home
 };
 
 static SystemDescriptor oric_atmos_descriptor = {
@@ -84,7 +84,7 @@ static SystemDescriptor oric_atmos_descriptor = {
     nullptr,
     create_oric_hardware_traits<OricVariant::ORIC_ATMOS>(),
     nullptr,
-    "Oric", 1984, fam65xx::MOS6502Traits.display_name, SystemType::Home
+    "Oric", 1984, chip::fam65xx::MOS6502Traits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -200,7 +200,7 @@ void OricSystem<V>::tick() {
     }
 
     // ---- CPU PHI2 — address/R#W valid on bus ----
-    s = board_.cpu.template tick<MOS6502::Phase::PHI2>(s);
+    s = board_.cpu.template tick<chip::MOS6502::Phase::PHI2>(s);
 
     // ---- Address decode + flat-mem service + VIA CS dispatch ----
     s = bus_.resolve(s);
@@ -208,7 +208,7 @@ void OricSystem<V>::tick() {
     s = board_.via.tick(s);
 
     // ---- CPU PHI1 ----
-    s = board_.cpu.template tick<MOS6502::Phase::PHI1>(s);
+    s = board_.cpu.template tick<chip::MOS6502::Phase::PHI1>(s);
 
     BUS_SET_BIT(s, BUS_RW_BIT);
     pins_ = s;

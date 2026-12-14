@@ -9,9 +9,11 @@
 
 #include "chip/sound/ay_psg/ay_psg.hpp"
 
+namespace chip::inline sound {
 inline constexpr AYTraits YM2149_Traits = {
     "Yamaha", "YM2149", "Yamaha YM2149",
     2, 1, 32, AYRegisterMap::STANDARD, false
 };
 
 using YM2149 = ay_psg_t<YM2149_Traits>;
+} // namespace chip::sound

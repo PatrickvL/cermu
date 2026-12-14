@@ -51,6 +51,7 @@
       FLD(REG_MODE, CSS,    4:4, "Color set select",   Flag, 0, 0)            \
       FLD(REG_MODE, GM,     7:5, "Graphics mode",      Value, 0, 0)
 
+namespace chip::inline video {
 namespace mc6847_const {
 
     inline constexpr int DISPLAY_WIDTH  = 256;
@@ -491,3 +492,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

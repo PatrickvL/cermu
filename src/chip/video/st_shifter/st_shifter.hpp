@@ -40,6 +40,7 @@
     REG(0x07, RES,       "Resolution")                                           \
       FLD(RES, MODE,       1:0, "Mode (0=low, 1=med, 2=high)", Value, 0, 0)
 
+namespace chip::inline video {
 namespace st_shifter {
     namespace reg {
         ST_SHIFTER_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -220,3 +221,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

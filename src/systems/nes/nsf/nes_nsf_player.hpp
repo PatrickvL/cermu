@@ -22,9 +22,11 @@
 #include <cstdint>
 #include <memory>
 
+namespace chip::inline video::nes_ppu { class PPU; }
+
 namespace nes_system {
 
-class PPU;
+using PPU = chip::nes_ppu::PPU;
 class Mapper;
 
 /// Static-only class encapsulating all NSF player operations.
@@ -41,7 +43,7 @@ struct NsfPlayer {
     /// @param bank_regs     Current bank register values (for vector mapping)
     /// @param load_addr     NSF load address (for non-bankswitched vector mapping)
     static void setup_cpu(
-        RICOH_2A03* cpu,
+        chip::RICOH_2A03* cpu,
         uint8_t* cpu_ram,
         uint8_t* prg_rom,
         size_t prg_rom_size,
@@ -56,7 +58,7 @@ struct NsfPlayer {
     /// Reloads ROM data, rebuilds stubs, writes vectors, resets CPU.
     /// @param mapper         The MapperNsf instance (for set_bank_regs)
     static void switch_subtune(
-        RICOH_2A03* cpu,
+        chip::RICOH_2A03* cpu,
         PPU* ppu,
         uint8_t* cpu_ram,
         uint8_t* prg_rom,

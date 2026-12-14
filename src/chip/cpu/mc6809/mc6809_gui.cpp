@@ -21,6 +21,7 @@
 #include <imgui.h>
 #endif
 
+namespace chip::inline cpu {
 using namespace mc6809;
 
 // ============================================================================
@@ -173,3 +174,4 @@ template const char*                 mc6809_t<HitachiHD6309Traits>::get_layout_c
 } // namespace mc6809
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

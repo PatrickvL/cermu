@@ -43,6 +43,7 @@
 // Opcode table generation
 #include "chip/cpu/m680x0/m680x0_opcode_tables.inc.hpp"
 
+namespace chip::inline cpu {
 namespace m680x0 {
 
 // ── M680x0-specific bus signal bit positions ───────────────────────
@@ -1353,3 +1354,4 @@ public:
 };
 
 } // namespace m680x0
+} // namespace chip::cpu

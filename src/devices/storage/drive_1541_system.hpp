@@ -50,7 +50,7 @@
 
 // Import only the types we need — avoid `using namespace fam65xx` in a header
 // to prevent namespace pollution (fam65xx::detail conflicts with ::detail).
-using fam65xx::MOS6502;
+using chip::fam65xx::MOS6502;
 
 // ============================================================================
 // GCR disk state
@@ -123,17 +123,17 @@ struct D64Image {
 //
 
 inline constexpr auto kDrive1541Manifest = make_manifest(
-    Slot<MOS6502>   {.label = "MOS 6502"},
-    Slot<RAMChip>   {.base_addr = 0x0000, .size_bytes = 0x0800,
+    Slot<chip::MOS6502>   {.label = "MOS 6502"},
+    Slot<chip::RAMChip>   {.base_addr = 0x0000, .size_bytes = 0x0800,
                      .label = "RAM",
                      .effective_size = 0x1000},                       // Mirror to fill $0000–$0FFF
-    Slot<mos6522_t> {.base_addr = 0x1800, .addr_mask = 0xFFF0,
+    Slot<chip::mos6522_t> {.base_addr = 0x1800, .addr_mask = 0xFFF0,
                      .label = "VIA 1 (IEC)",
                      .bank_size = 0x0400},                            // Mirror across $1800–$1BFF
-    Slot<mos6522_t> {.base_addr = 0x1C00, .addr_mask = 0xFFF0,
+    Slot<chip::mos6522_t> {.base_addr = 0x1C00, .addr_mask = 0xFFF0,
                      .label = "VIA 2 (Drive)",
                      .bank_size = 0x0400},                            // Mirror across $1C00–$1FFF
-    Slot<ROMChip>   {.base_addr = 0xC000, .size_bytes = 0x4000,
+    Slot<chip::ROMChip>   {.base_addr = 0xC000, .size_bytes = 0x4000,
                      .label = "DOS ROM",
                      .rom = {"1541.rom|1541-c000.901229-05.bin"}}
 );
@@ -150,11 +150,11 @@ struct Drive1541Board : Board<Drive1541BusSpec> {
     ComponentTuple components_;
 
     // Chip aliases (indices 0–4)
-    MOS6502&   cpu  = std::get<0>(components_);
-    RAMChip&   ram  = std::get<1>(components_);
-    mos6522_t& via1 = std::get<2>(components_);  // IEC bus VIA
-    mos6522_t& via2 = std::get<3>(components_);  // Drive mechanics VIA
-    ROMChip&   rom  = std::get<4>(components_);
+    chip::MOS6502&   cpu  = std::get<0>(components_);
+    chip::RAMChip&   ram  = std::get<1>(components_);
+    chip::mos6522_t& via1 = std::get<2>(components_);  // IEC bus VIA
+    chip::mos6522_t& via2 = std::get<3>(components_);  // Drive mechanics VIA
+    chip::ROMChip&   rom  = std::get<4>(components_);
 
     Drive1541Board() : Board(kDrive1541Manifest) {}
 };
@@ -241,13 +241,13 @@ public:
     Drive1541Board& board()              { return board_; }
     const Drive1541Board& board() const  { return board_; }
 
-    MOS6502&   cpu()  { return board_.cpu; }
-    mos6522_t& via1() { return board_.via1; }
-    mos6522_t& via2() { return board_.via2; }
+    chip::MOS6502&   cpu()  { return board_.cpu; }
+    chip::mos6522_t& via1() { return board_.via1; }
+    chip::mos6522_t& via2() { return board_.via2; }
 
-    const MOS6502&   cpu() const  { return board_.cpu; }
-    const mos6522_t& via1() const { return board_.via1; }
-    const mos6522_t& via2() const { return board_.via2; }
+    const chip::MOS6502&   cpu() const  { return board_.cpu; }
+    const chip::mos6522_t& via1() const { return board_.via1; }
+    const chip::mos6522_t& via2() const { return board_.via2; }
 
     uint64_t total_cycles() const { return total_cycles_; }
 

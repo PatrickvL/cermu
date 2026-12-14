@@ -12,6 +12,7 @@
 // Commodore PLA MOS 906114-01 implementation
 // Based on detailed analysis from C64 wiki and dissection documents
 
+namespace chip::inline logic {
 void PLA906114::set_cpu_address_bank(uint8_t high_nybble) {
     if (is_ultimax_mode()) {
         // "The address bus lines A15 to A12 (I5 to I8) are connected to the global address bus.
@@ -277,3 +278,4 @@ void PLA906114::update_outputs() {
     }
 #endif
 }
+} // namespace chip::logic

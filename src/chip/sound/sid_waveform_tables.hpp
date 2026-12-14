@@ -19,6 +19,7 @@
 
 #include <cstdint>
 
+namespace chip::inline sound {
 namespace sid_tables {
 
 // The waveform table: [2 models][8 waveform combos][4096 entries]
@@ -28,4 +29,5 @@ extern uint16_t model_wave[2][8][4096];
 void init_waveform_tables();
 
 } // namespace sid_tables
+} // namespace chip::sound
 

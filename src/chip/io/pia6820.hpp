@@ -40,6 +40,7 @@
       FLD(PORTB_CTRL, DDR_SEL_B, 2:2, "DDR select",   Flag,  0, 0)     \
       FLD(PORTB_CTRL, CB1_CTRL,  1:0, "CB1 control",  Value, 0, 0)
 
+namespace chip::inline io {
 // --- Extract address constants ---
 namespace pia { namespace reg {
 PIA_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -225,3 +226,5 @@ struct mos6520_t : public pia6821_t {
         info_ = ChipInfo{"MOS6520", "MOS Technology", "MOS 6520 PIA"};
     }
 };
+} // namespace chip::io
+using namespace chip::pia::reg;

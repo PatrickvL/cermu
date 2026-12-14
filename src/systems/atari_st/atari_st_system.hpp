@@ -38,7 +38,7 @@ enum class AtariSTVariant { ST, STE, MEGA_ST };
 // Atari ST default bus state
 // ============================================================================
 
-#define ATARI_ST_BUS_DEFAULT_STATE (MC68000::default_bus_state())
+#define ATARI_ST_BUS_DEFAULT_STATE (chip::MC68000::default_bus_state())
 
 // ============================================================================
 // Atari ST Manifest
@@ -47,29 +47,29 @@ enum class AtariSTVariant { ST, STE, MEGA_ST };
 template<AtariSTVariant V>
 inline constexpr auto kAtariSTManifest = make_manifest(
     // Chips
-    Slot<MC68000>{.base_addr = 0x000000, .label = "MC68000"},
-    Slot<RAMChip>{.base_addr = 0x000000,
+    Slot<chip::MC68000>{.base_addr = 0x000000, .label = "MC68000"},
+    Slot<chip::RAMChip>{.base_addr = 0x000000,
                   .size_bytes = (V == AtariSTVariant::ST) ?
                       atari_st_constants::RAM_SIZE_512K :
                       atari_st_constants::RAM_SIZE_1M,
                   .label = "Main RAM"},
-    Slot<ROMChip>{.base_addr = atari_st_constants::TOS_ROM_BASE,
+    Slot<chip::ROMChip>{.base_addr = atari_st_constants::TOS_ROM_BASE,
                   .size_bytes = atari_st_constants::TOS_ROM_SIZE,
                   .label = "TOS ROM",
                   .rom = {"tos.img|tos104.img|tos102.img|TOS.IMG"}},
-    Slot<ROMChip>{.base_addr = atari_st_constants::CART_ROM_BASE,
+    Slot<chip::ROMChip>{.base_addr = atari_st_constants::CART_ROM_BASE,
                   .size_bytes = atari_st_constants::CART_ROM_SIZE,
                   .label = "Cartridge ROM"},
-    Slot<st_shifter_t>{.base_addr = atari_st_constants::SHIFTER_BASE,
+    Slot<chip::st_shifter_t>{.base_addr = atari_st_constants::SHIFTER_BASE,
                        .addr_mask = 0x007F,
                        .label = "Shifter"},
-    Slot<YM2149>{.base_addr = atari_st_constants::PSG_BASE,
+    Slot<chip::YM2149>{.base_addr = atari_st_constants::PSG_BASE,
                  .addr_mask = 0x0003,
                  .label = "YM2149 PSG"},
-    Slot<mk68901_t>{.base_addr = atari_st_constants::MFP_BASE,
+    Slot<chip::mk68901_t>{.base_addr = atari_st_constants::MFP_BASE,
                     .addr_mask = 0x003F,
                     .label = "MK68901 MFP"},
-    Slot<wd1772_t>{.base_addr = atari_st_constants::FDC_BASE,
+    Slot<chip::wd1772_t>{.base_addr = atari_st_constants::FDC_BASE,
                    .addr_mask = 0x0007,
                    .label = "WD1772 FDC"},
     // Ports
@@ -91,14 +91,14 @@ struct AtariSTBoard : Board<AtariSTBusSpec<V>> {
     ComponentTuple components_;
 
     // Chip aliases
-    MC68000&       cpu      = std::get<0>(components_);
-    RAMChip&       ram      = std::get<1>(components_);
-    ROMChip&       tos_rom  = std::get<2>(components_);
-    ROMChip&       cart_rom = std::get<3>(components_);
-    st_shifter_t&  shifter  = std::get<4>(components_);
-    YM2149&        psg      = std::get<5>(components_);
-    mk68901_t&     mfp      = std::get<6>(components_);
-    wd1772_t&      fdc      = std::get<7>(components_);
+    chip::MC68000&       cpu      = std::get<0>(components_);
+    chip::RAMChip&       ram      = std::get<1>(components_);
+    chip::ROMChip&       tos_rom  = std::get<2>(components_);
+    chip::ROMChip&       cart_rom = std::get<3>(components_);
+    chip::st_shifter_t&  shifter  = std::get<4>(components_);
+    chip::YM2149&        psg      = std::get<5>(components_);
+    chip::mk68901_t&     mfp      = std::get<6>(components_);
+    chip::wd1772_t&      fdc      = std::get<7>(components_);
 
     // Port aliases
     PortControlDB9&     joy1_port  = std::get<8>(components_);

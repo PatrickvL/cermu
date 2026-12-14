@@ -15,7 +15,7 @@
 #include "chip/video/ted/ted7360.hpp"
 #include "core/os/os.hpp"
 
-using namespace ted::reg;
+using namespace chip::ted::reg;
 
 #ifdef CERMU_USE_STD_FILESYSTEM
     #include <filesystem>
@@ -339,7 +339,7 @@ TestResult TestFramework::run_test(const TestDescriptor& test) {
     sys.set_framebuffer(framebuffer.data(), fb_w, fb_h);
 
     // ---- Load PRG into RAM ----
-    RAMChip& ram = sys.ram();
+    chip::RAMChip& ram = sys.ram();
 
     std::string full_path = vice_testprogs_path_ + "/" + test.path;
     uint16_t load_addr = 0, sys_addr = 0;

@@ -7,6 +7,7 @@
 
 #include "chip/video/fam6845/crtc_common.hpp"
 
+namespace chip::inline video {
 // UM6845 — CPC type 1
 inline constexpr CRTCTraits UM6845_traits = {
     .chip_name          = "UM6845",
@@ -51,3 +52,4 @@ inline constexpr CRTCTraits UM6845R_traits = {
 
 using um6845_t  = crtc_t<UM6845_traits>;
 using um6845r_t = crtc_t<UM6845R_traits>;
+} // namespace chip::video

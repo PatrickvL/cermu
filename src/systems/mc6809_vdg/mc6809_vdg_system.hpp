@@ -109,7 +109,7 @@ inline constexpr bool is_dragon_variant =
 // Default bus state (MC6809E)
 // ============================================================================
 
-#define MC6809_VDG_BUS_DEFAULT_STATE (MotorolaMC6809E::default_bus_state())
+#define MC6809_VDG_BUS_DEFAULT_STATE (chip::MotorolaMC6809E::default_bus_state())
 
 // ============================================================================
 // Hardware traits factory — used by per-variant registration files
@@ -125,7 +125,7 @@ inline HardwareTraits create_mc6809_vdg_hardware_traits() {
     traits.display.visible_width   = mc6809_vdg::DISPLAY_WIDTH;
     traits.display.visible_height  = mc6809_vdg::DISPLAY_HEIGHT;
     traits.display.format          = FramebufferFormat::RGBA8888;
-    traits.display.palette_size    = mc6847_font::PALETTE_SIZE;
+    traits.display.palette_size    = chip::mc6847_font::PALETTE_SIZE;
 
     traits.audio.format            = AudioFormat::CUSTOM;
     traits.audio.sample_rate_hz    = mc6809_vdg::DEFAULT_SAMPLE_RATE;
@@ -147,33 +147,33 @@ inline HardwareTraits create_mc6809_vdg_hardware_traits() {
 template<MC6809VDGVariant V>
 inline constexpr auto kMC6809VDGManifest = make_manifest(
     // ── CPU ──────────────────────────────────────────────────────────
-    Slot<MotorolaMC6809E>{.base_addr = 0x0000, .label = "MC6809E"},
+    Slot<chip::MotorolaMC6809E>{.base_addr = 0x0000, .label = "MC6809E"},
 
     // ── Memory ───────────────────────────────────────────────────────
-    Slot<RAMChip>{.base_addr = 0x0000,
+    Slot<chip::RAMChip>{.base_addr = 0x0000,
                   .size_bytes = MC6809VDGVariantTraits<V>::ram_size,
                   .label = "RAM"},
-    Slot<ROMChip>{.base_addr = 0x8000, .size_bytes = 0x2000,
+    Slot<chip::ROMChip>{.base_addr = 0x8000, .size_bytes = 0x2000,
                   .label = "Extended BASIC ROM",
                   .overlay_group = 1,
                   .rom = {MC6809VDGVariantTraits<V>::ext_basic_roms}},
-    Slot<ROMChip>{.base_addr = 0xA000, .size_bytes = 0x2000,
+    Slot<chip::ROMChip>{.base_addr = 0xA000, .size_bytes = 0x2000,
                   .label = "BASIC ROM",
                   .rom = {MC6809VDGVariantTraits<V>::basic_roms}},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000,
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 0x4000,
                   .label = "Cartridge ROM"},
 
     // ── I/O chips ────────────────────────────────────────────────────
-    Slot<pia6820_t>{.base_addr = mc6809_vdg::PIA0_BASE,
+    Slot<chip::pia6820_t>{.base_addr = mc6809_vdg::PIA0_BASE,
                     .addr_mask = 0x0003,
                     .label = "PIA 0 (Keyboard/Joystick)"},
-    Slot<pia6820_t>{.base_addr = mc6809_vdg::PIA1_BASE,
+    Slot<chip::pia6820_t>{.base_addr = mc6809_vdg::PIA1_BASE,
                     .addr_mask = 0x0003,
                     .label = "PIA 1 (VDG/Sound/Cassette)"},
-    Slot<mc6883_sam_t>{.base_addr = mc6809_vdg::SAM_BASE,
+    Slot<chip::mc6883_sam_t>{.base_addr = mc6809_vdg::SAM_BASE,
                        .addr_mask = 0x001F,
                        .label = "MC6883 SAM"},
-    Slot<mc6847_t>{.base_addr = 0x0000,
+    Slot<chip::mc6847_t>{.base_addr = 0x0000,
                    .label = "MC6847 VDG"},
 
     // ── Ports ────────────────────────────────────────────────────────
@@ -198,15 +198,15 @@ struct MC6809VDGBoard : Board<MC6809VDGBusSpec<V>> {
     ComponentTuple components_;
 
     // Chip aliases
-    MotorolaMC6809E& cpu       = std::get<0>(components_);
-    RAMChip&         ram       = std::get<1>(components_);
-    ROMChip&         ext_basic = std::get<2>(components_);
-    ROMChip&         basic_rom = std::get<3>(components_);
-    ROMChip&         cart      = std::get<4>(components_);
-    pia6820_t&       pia0      = std::get<5>(components_);
-    pia6820_t&       pia1      = std::get<6>(components_);
-    mc6883_sam_t&    sam       = std::get<7>(components_);
-    mc6847_t&        vdg       = std::get<8>(components_);
+    chip::MotorolaMC6809E& cpu       = std::get<0>(components_);
+    chip::RAMChip&         ram       = std::get<1>(components_);
+    chip::ROMChip&         ext_basic = std::get<2>(components_);
+    chip::ROMChip&         basic_rom = std::get<3>(components_);
+    chip::ROMChip&         cart      = std::get<4>(components_);
+    chip::pia6820_t&       pia0      = std::get<5>(components_);
+    chip::pia6820_t&       pia1      = std::get<6>(components_);
+    chip::mc6883_sam_t&    sam       = std::get<7>(components_);
+    chip::mc6847_t&        vdg       = std::get<8>(components_);
 
     // Port aliases
     PortControlDB9&     joy1_port  = std::get<9>(components_);

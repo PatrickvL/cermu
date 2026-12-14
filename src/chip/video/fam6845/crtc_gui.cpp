@@ -74,6 +74,7 @@
 //                  HSYNC = pin between 25 and 26 (actually pin 26 on datasheet)
 //                  (exact pinout per MOS 8563 datasheet)
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -297,3 +298,4 @@ std::vector<PinSignalState> crtc_base_t::get_layout_pin_states(ChipLayout& layou
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

@@ -83,6 +83,7 @@
     REG(0x16, NR52,  "Sound On/Off")                                           \
       FLD(NR52, POWER,       7:7, "All sound on/off",  Flag,  0, 0)
 
+namespace chip::inline sound {
 namespace gb_apu {
     namespace reg {
         GB_APU_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -594,3 +595,4 @@ private:
     }
 #endif
 };
+} // namespace chip::sound

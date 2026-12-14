@@ -12,5 +12,7 @@
 #include "chip/input/cd4021.hpp"
 #include "chip/input/keyboard_encoder.hpp"
 
+namespace chip::inline input {
 REGISTER_CHIP_TYPE("CD4021", CD4021)
 REGISTER_CHIP_TYPE("KeyboardEncoder", KeyboardEncoder)
+} // namespace chip::input

@@ -8,6 +8,7 @@
 
 #include "chip/sound/ym_fm/ym_fm.hpp"
 
+namespace chip::inline sound {
 inline constexpr YMTraits YM2612_Traits = {
     .vendor               = "Yamaha",
     .chip_id              = "YM2612",
@@ -30,3 +31,4 @@ inline constexpr YMTraits YM2612_Traits = {
 };
 
 using YM2612 = ym_fm_t<YM2612_Traits>;
+} // namespace chip::sound

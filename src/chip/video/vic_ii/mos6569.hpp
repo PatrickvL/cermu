@@ -3,6 +3,7 @@
 #include "chip/video/vic_ii/vicii_common.hpp"
 #include "core/signal/sync_types.hpp"
 
+namespace chip::inline video {
 inline constexpr VicIITraits MOS6569_traits = {
     .total_lines = 312, .visible_lines = 284, .cycles_per_line = 63,
     .visible_pixels_per_line = 403,
@@ -20,4 +21,5 @@ static_assert(MAX_SIGNAL_SAMPLES >= MOS6569_traits.cycles_per_line * 8 * MOS6569
 
 // MOS6569 PAL VIC-II — NTTP instantiation with PAL traits
 using mos6569_t = vicii_t<MOS6569_traits>;
+} // namespace chip::video
 

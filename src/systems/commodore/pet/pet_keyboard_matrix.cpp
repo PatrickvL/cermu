@@ -172,9 +172,9 @@ static const HostKeyBinding pet_host_bindings[] = {
     { SDLK_CARET,     UKEY_POUND_SIGN    },
 };
 
-const keyboard_matrix_config_t pet_keyboard_config = {
-    .model = KEYBOARD_MODEL_PET,
-    .scan_chip = KEYBOARD_SCAN_PIA,
+const chip::keyboard_matrix_config_t pet_keyboard_config = {
+    .model = chip::KEYBOARD_MODEL_PET,
+    .scan_chip = chip::KEYBOARD_SCAN_PIA,
     .rows = PET_KEYBOARD_ROWS,
     .cols = PET_KEYBOARD_COLS,
     .description = "PET 10x8 keyboard matrix (graphics keyboard)",

@@ -60,7 +60,7 @@
 // JSON parsing utilities
 #include "json_parser.hpp"
 
-using namespace mc6809;
+using namespace chip::mc6809;
 
 namespace fs = std::filesystem;
 
@@ -967,5 +967,5 @@ int main(int argc, char* argv[]) {
     }
 
     // Default: MC6809 (internal clock variant)
-    return run_all_tests<MotorolaMC6809>(test_paths, opcode_filter, num_workers);
+    return run_all_tests<chip::MotorolaMC6809>(test_paths, opcode_filter, num_workers);
 }

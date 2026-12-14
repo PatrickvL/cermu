@@ -288,7 +288,7 @@ void NsfPlayer::write_vectors(
 // ============================================================================
 
 void NsfPlayer::setup_cpu(
-        RICOH_2A03* cpu,
+        chip::RICOH_2A03* cpu,
         uint8_t* cpu_ram,
         uint8_t* prg_rom,
         size_t prg_rom_size,
@@ -321,7 +321,7 @@ void NsfPlayer::setup_cpu(
 // ============================================================================
 
 void NsfPlayer::switch_subtune(
-        RICOH_2A03* cpu,
+        chip::RICOH_2A03* cpu,
         PPU* ppu,
         uint8_t* cpu_ram,
         uint8_t* prg_rom,

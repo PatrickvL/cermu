@@ -199,6 +199,7 @@
 // Extract constants and debug metadata
 // ============================================================================
 
+namespace chip::inline sound {
 namespace ym_fm {
 namespace reg {
     YM_FM_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -1689,3 +1690,4 @@ private:
         update_channel_freq(ch_idx);
     }
 };
+} // namespace chip::sound

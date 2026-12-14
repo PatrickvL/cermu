@@ -21,7 +21,7 @@
 namespace vicii_test {
 
 // Palette — sourced from vicii_base_t::get_default_palette()
-static const uint32_t* PAL = vicii_base_t::get_default_palette();
+static const uint32_t* PAL = chip::vicii_base_t::get_default_palette();
 
 // =============================================================================
 // COORDINATE MAPPING (PAL MOS6569)
@@ -643,7 +643,7 @@ static void test_sprite_priority(C64System* c64, System* sys, check_ctx_t& ctx) 
     write_ram(c64, 0x07F8, 0x80);
 
     // Position sprite to overlap that character cell
-    int vx = VICII_BORDER_LEFT_CSEL1 + 5 * 8;  // char col 5 VIC-II X
+    int vx = chip::VICII_BORDER_LEFT_CSEL1 + 5 * 8;  // char col 5 VIC-II X
     int vy = 51 + 2 * 8;  // char row 2 VIC-II Y (raster line)
     write_vic(c64, 0x00, vx & 0xFF);
     write_vic(c64, 0x01, vy);
@@ -1078,7 +1078,7 @@ static void test_sprite_bg_collision_pixels(C64System* c64, System* sys, check_c
         write_ram(c64, 0x2000 + i, 0xFF);
     write_ram(c64, 0x07F8, 0x80);
 
-    int vx = VICII_BORDER_LEFT_CSEL1 + 10 * 8;
+    int vx = chip::VICII_BORDER_LEFT_CSEL1 + 10 * 8;
     int vy = 51 + 5 * 8;
     write_vic(c64, 0x00, vx & 0xFF);
     write_vic(c64, 0x01, vy);
@@ -1810,15 +1810,15 @@ static void test_raster_bar_cpu(C64System* c64, System* sys, check_ctx_t& ctx) {
     a.sei();
     a.lda_imm(0x35);                  // All-RAM + I/O banking
     a.sta_zp(0x01);
-    a.store_imm(vicii_regs::ADDR_D011, 0x0B);  // DEN=0 (no display, no bad lines)
-    a.store_imm(vicii_regs::ADDR_D020, 0x00);  // Border = BLACK
+    a.store_imm(chip::vicii_regs::ADDR_D011, 0x0B);  // DEN=0 (no display, no bad lines)
+    a.store_imm(chip::vicii_regs::ADDR_D020, 0x00);  // Border = BLACK
 
     auto loop = a.here();
     a.wait_raster(200);               // Frame sync: wait past visible area
     a.wait_raster(100);               // Wait for line 100
-    a.store_imm(vicii_regs::ADDR_D020, 0x02); // Border = RED
+    a.store_imm(chip::vicii_regs::ADDR_D020, 0x02); // Border = RED
     a.wait_raster(120);               // Wait for line 120
-    a.store_imm(vicii_regs::ADDR_D020, 0x00); // Border = BLACK
+    a.store_imm(chip::vicii_regs::ADDR_D020, 0x00); // Border = BLACK
     a.jmp(loop);
 
     log_info("    Injecting %zu bytes of 6510 raster-bar code at $8000\n", a.pos);
@@ -1945,10 +1945,10 @@ static void test_fli_bug_width(C64System* c64, System* sys, check_ctx_t& ctx) {
     a.sei();
     a.lda_imm(0x35);
     a.sta_zp(0x01);                            // All-RAM + I/O
-    a.store_imm(vicii_regs::ADDR_D018, 0x1C);      // Default: screen A
+    a.store_imm(chip::vicii_regs::ADDR_D018, 0x1C);      // Default: screen A
 
     auto main_loop = a.here();
-    a.lda_abs(vicii_regs::ADDR_D012);
+    a.lda_abs(chip::vicii_regs::ADDR_D012);
     a.and_imm(0x07);
     a.cmp_imm(0x02);
     auto fix_setB = a.beq_fwd();               // BEQ → set_B (patched below)
@@ -1958,12 +1958,12 @@ static void test_fli_bug_width(C64System* c64, System* sys, check_ctx_t& ctx) {
 
     // set_B: switch to screen B ($0800)
     a.fixup(fix_setB);
-    a.store_imm(vicii_regs::ADDR_D018, 0x2C);      // Screen B + charset $3000
+    a.store_imm(chip::vicii_regs::ADDR_D018, 0x2C);      // Screen B + charset $3000
     a.jmp(main_loop);
 
     // set_A: restore screen A ($0400)
     a.fixup(fix_setA);
-    a.store_imm(vicii_regs::ADDR_D018, 0x1C);      // Screen A + charset $3000
+    a.store_imm(chip::vicii_regs::ADDR_D018, 0x1C);      // Screen A + charset $3000
     a.jmp(main_loop);
 
     log_info("    Injecting %zu bytes of D018 switch code at $8000\n", a.pos);
@@ -2147,8 +2147,8 @@ static void test_fli_diagnostic(C64System* c64, System* sys, check_ctx_t& ctx) {
 
         auto frame_loop = a.here();
         // Pre-set: YSCROLL=4 → raster 100 natural bad line; D018=bank for line 0
-        a.store_imm(vicii_regs::ADDR_D011, 0x1C);
-        a.store_imm(vicii_regs::ADDR_D018, d018_for_bank[banks[0]]);
+        a.store_imm(chip::vicii_regs::ADDR_D011, 0x1C);
+        a.store_imm(chip::vicii_regs::ADDR_D018, d018_for_bank[banks[0]]);
 
         a.wait_raster(250);
         // Sync directly to raster 100. The natural bad line freezes the CPU.
@@ -2161,14 +2161,14 @@ static void test_fli_diagnostic(C64System* c64, System* sys, check_ctx_t& ctx) {
         auto fli_loop = a.here();
         // D018 first (before triggering bad line), then D011
         a.lda_abs_x(D018_TABLE);
-        a.sta_abs(vicii_regs::ADDR_D018);
+        a.sta_abs(chip::vicii_regs::ADDR_D018);
         a.lda_abs_x(D011_TABLE);
-        a.sta_abs(vicii_regs::ADDR_D011);
+        a.sta_abs(chip::vicii_regs::ADDR_D011);
         a.dex();
         a.bpl(fli_loop);
 
-        a.store_imm(vicii_regs::ADDR_D011, 0x1C);
-        a.store_imm(vicii_regs::ADDR_D018, d018_for_bank[banks[0]]);
+        a.store_imm(chip::vicii_regs::ADDR_D011, 0x1C);
+        a.store_imm(chip::vicii_regs::ADDR_D018, d018_for_bank[banks[0]]);
         a.jmp(frame_loop);
 
         log_info("    Injecting %zu bytes at $8000\n", a.pos);

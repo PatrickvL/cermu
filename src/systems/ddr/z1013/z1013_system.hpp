@@ -23,7 +23,7 @@
 #include <cstdint>
 #include <vector>
 
-#define Z1013_BUS_DEFAULT_STATE (U880::default_bus_state())
+#define Z1013_BUS_DEFAULT_STATE (chip::U880::default_bus_state())
 
 // ── Variants ─────────────────────────────────────────────────────────────
 enum class Z1013Variant { Z1013_01, Z1013_16, Z1013_64 };
@@ -75,11 +75,11 @@ template<> struct Z1013VariantTraits<Z1013Variant::Z1013_64> {
 
 inline constexpr auto kZ1013_16K_Manifest = make_manifest(
     // Chips
-    Slot<U880>{.base_addr = 0x0000, .label = "U880"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 16384, .label = "RAM"},
-    Slot<RAMChip>{.base_addr = 0xEC00, .size_bytes = 1024, .label = "Video RAM"},
-    Slot<ROMChip>{.base_addr = 0xF000, .size_bytes = 2048, .label = "Monitor ROM", .rom = {"z1013_mon.rom|monitor.rom|MON.ROM"}},
-    Slot<z80_pio_t>{.base_addr = 0x0004, .addr_mask = 0x00FC, .label = "U855 PIO"},
+    Slot<chip::U880>{.base_addr = 0x0000, .label = "U880"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 16384, .label = "RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0xEC00, .size_bytes = 1024, .label = "Video RAM"},
+    Slot<chip::ROMChip>{.base_addr = 0xF000, .size_bytes = 2048, .label = "Monitor ROM", .rom = {"z1013_mon.rom|monitor.rom|MON.ROM"}},
+    Slot<chip::z80_pio_t>{.base_addr = 0x0004, .addr_mask = 0x00FC, .label = "U855 PIO"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortCompositeVideo>{.name = "Video Out", .default_device = "crt_junost"}
@@ -87,13 +87,13 @@ inline constexpr auto kZ1013_16K_Manifest = make_manifest(
 
 inline constexpr auto kZ1013_64K_Manifest = make_manifest(
     // Chips
-    Slot<U880>{.base_addr = 0x0000, .label = "U880"},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "RAM"},
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 8192, .label = "BASIC ROM lo", .rom = {"z1013_basic.rom@0|basic_lo.rom|BASIC.ROM@0"}},
-    Slot<ROMChip>{.base_addr = 0xE000, .size_bytes = 2048, .label = "BASIC ROM hi", .rom = {"z1013_basic.rom@8192|basic_hi.rom|BASIC.ROM@8192"}},
-    Slot<RAMChip>{.base_addr = 0xEC00, .size_bytes = 1024, .label = "Video RAM"},
-    Slot<ROMChip>{.base_addr = 0xF000, .size_bytes = 2048, .label = "Monitor ROM", .rom = {"z1013_mon.rom|monitor.rom|MON.ROM"}},
-    Slot<z80_pio_t>{.base_addr = 0x0004, .addr_mask = 0x00FC, .label = "U855 PIO"},
+    Slot<chip::U880>{.base_addr = 0x0000, .label = "U880"},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 65536, .label = "RAM"},
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 8192, .label = "BASIC ROM lo", .rom = {"z1013_basic.rom@0|basic_lo.rom|BASIC.ROM@0"}},
+    Slot<chip::ROMChip>{.base_addr = 0xE000, .size_bytes = 2048, .label = "BASIC ROM hi", .rom = {"z1013_basic.rom@8192|basic_hi.rom|BASIC.ROM@8192"}},
+    Slot<chip::RAMChip>{.base_addr = 0xEC00, .size_bytes = 1024, .label = "Video RAM"},
+    Slot<chip::ROMChip>{.base_addr = 0xF000, .size_bytes = 2048, .label = "Monitor ROM", .rom = {"z1013_mon.rom|monitor.rom|MON.ROM"}},
+    Slot<chip::z80_pio_t>{.base_addr = 0x0004, .addr_mask = 0x00FC, .label = "U855 PIO"},
     // Ports
     Slot<PortCassette>{.name = "Cassette Port"},
     Slot<PortCompositeVideo>{.name = "Video Out", .default_device = "crt_junost"}
@@ -128,11 +128,11 @@ struct Z1013Board16K : Board<BSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    U880&       z80      = std::get<0>(components_);
-    RAMChip&    ram      = std::get<1>(components_);
-    RAMChip&    vram     = std::get<2>(components_);
-    ROMChip&    monitor  = std::get<3>(components_);
-    z80_pio_t&  pio      = std::get<4>(components_);
+    chip::U880&       z80      = std::get<0>(components_);
+    chip::RAMChip&    ram      = std::get<1>(components_);
+    chip::RAMChip&    vram     = std::get<2>(components_);
+    chip::ROMChip&    monitor  = std::get<3>(components_);
+    chip::z80_pio_t&  pio      = std::get<4>(components_);
 
     // Port aliases
     PortCassette&       cassette_port = std::get<5>(components_);
@@ -150,13 +150,13 @@ struct Z1013Board64K : Board<BSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    U880&       z80      = std::get<0>(components_);
-    RAMChip&    ram      = std::get<1>(components_);
-    ROMChip&    basic_lo = std::get<2>(components_);
-    ROMChip&    basic_hi = std::get<3>(components_);
-    RAMChip&    vram     = std::get<4>(components_);
-    ROMChip&    monitor  = std::get<5>(components_);
-    z80_pio_t&  pio      = std::get<6>(components_);
+    chip::U880&       z80      = std::get<0>(components_);
+    chip::RAMChip&    ram      = std::get<1>(components_);
+    chip::ROMChip&    basic_lo = std::get<2>(components_);
+    chip::ROMChip&    basic_hi = std::get<3>(components_);
+    chip::RAMChip&    vram     = std::get<4>(components_);
+    chip::ROMChip&    monitor  = std::get<5>(components_);
+    chip::z80_pio_t&  pio      = std::get<6>(components_);
 
     // Port aliases
     PortCassette&       cassette_port = std::get<7>(components_);
@@ -213,7 +213,7 @@ private:
 
     // ── Display ──────────────────────────────────────────────────────────
     std::unique_ptr<CompositeVideoPort> video_port_;  // Video output
-    CharDisplayGenerator video_gen_;                  // TTL character display generator
+    chip::CharDisplayGenerator video_gen_;                  // TTL character display generator
 
     // ── Keyboard ─────────────────────────────────────────────────────────
     uint8_t keyboard_matrix_[z1013_constants::KEYBOARD_ROWS] = {};

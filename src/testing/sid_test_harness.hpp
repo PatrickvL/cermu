@@ -194,7 +194,7 @@ struct test_script_t {
 
 struct harness_t {
     // SID chip under test
-    mos6581_t*  sid;
+    chip::mos6581_t*  sid;
     bool        sid_owned;      // True if we allocated it
 
     // Execution state
@@ -226,7 +226,7 @@ struct harness_t {
 harness_t* create(bool verbose = false);
 
 /// Create a test harness wrapping an existing SID (does not take ownership).
-harness_t* create_with_sid(mos6581_t* sid, bool verbose = false);
+harness_t* create_with_sid(chip::mos6581_t* sid, bool verbose = false);
 
 /// Destroy harness (and owned SID if applicable).
 void destroy(harness_t* h);

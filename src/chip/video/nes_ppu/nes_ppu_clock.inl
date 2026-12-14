@@ -1,7 +1,7 @@
 /*
  * nes_ppu_clock.inl — PPU hot-path inline implementations
  *
- * Included at the end of nes_ppu.hpp, INSIDE namespace nes_system.
+ * Included at the end of nes_ppu.hpp, INSIDE namespace chip::nes_ppu.
  *
  * These functions are called 89,342 times per NTSC frame (once per PPU dot).
  * Keeping them in the header allows the compiler to inline them into the

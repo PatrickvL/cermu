@@ -46,6 +46,7 @@
 #define KEYMOD_CBM       0x02    // Commodore (C=) key
 #define KEYMOD_CTRL      0x04    // Control key
 
+namespace chip::inline input {
 // ============================================================================
 // PETSCII type alias
 // ============================================================================
@@ -335,3 +336,4 @@ struct commodore_keyboard_t {
     void print_matrix();
     void print_state();
 };
+} // namespace chip::input

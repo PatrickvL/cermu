@@ -31,17 +31,17 @@
 // Einstein default bus state
 // ============================================================================
 
-#define EINSTEIN_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define EINSTEIN_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 inline constexpr auto kEinsteinManifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<AY_3_8910>{.base_addr = 0x0000, .label = "AY-3-8910"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x2000, .label = "OS ROM", .rom = {"einstein.rom|EINSTEIN.ROM|tcei.rom"}},
-    Slot<RAMChip>{.base_addr = 0x0000, .size_bytes = 0x10000, .label = "Main RAM"},
-    Slot<TMS9929A>{.base_addr = 0x0003, .label = "TMS9929A"},
-    Slot<z80_ctc_t>{.base_addr = 0x0008, .label = "Z80 CTC"},
-    Slot<z80_pio_t>{.base_addr = 0x0010, .label = "Z80 PIO"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::AY_3_8910>{.base_addr = 0x0000, .label = "AY-3-8910"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x2000, .label = "OS ROM", .rom = {"einstein.rom|EINSTEIN.ROM|tcei.rom"}},
+    Slot<chip::RAMChip>{.base_addr = 0x0000, .size_bytes = 0x10000, .label = "Main RAM"},
+    Slot<chip::TMS9929A>{.base_addr = 0x0003, .label = "TMS9929A"},
+    Slot<chip::z80_ctc_t>{.base_addr = 0x0008, .label = "Z80 CTC"},
+    Slot<chip::z80_pio_t>{.base_addr = 0x0010, .label = "Z80 PIO"},
     // Ports
     Slot<PortExpansion>{.name = "Expansion Port"},
     Slot<PortCompositeVideo>{.name = "Video Out", .default_device = "crt_tv_pal"},
@@ -56,13 +56,13 @@ struct EinsteinBoard : Board<EinsteinBusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    ZilogZ80A& z80 = std::get<0>(components_);
-    AY_3_8910& psg = std::get<1>(components_);
-    ROMChip&   rom = std::get<2>(components_);
-    RAMChip&   ram = std::get<3>(components_);
-    TMS9929A&  vdp = std::get<4>(components_);
-    z80_ctc_t& ctc = std::get<5>(components_);
-    z80_pio_t& pio = std::get<6>(components_);
+    chip::ZilogZ80A& z80 = std::get<0>(components_);
+    chip::AY_3_8910& psg = std::get<1>(components_);
+    chip::ROMChip&   rom = std::get<2>(components_);
+    chip::RAMChip&   ram = std::get<3>(components_);
+    chip::TMS9929A&  vdp = std::get<4>(components_);
+    chip::z80_ctc_t& ctc = std::get<5>(components_);
+    chip::z80_pio_t& pio = std::get<6>(components_);
 
     // Port aliases
     PortExpansion&      expansion_port = std::get<7>(components_);

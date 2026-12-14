@@ -22,6 +22,7 @@
 //
 // PLA MOS 906114-01 DIP has 28 pins; Pinout :
 
+namespace chip::inline logic {
 // Input pins structure
 struct pla_inputs_t {
     // Left hand side, top>down pins:
@@ -254,3 +255,4 @@ private:
     }
 #endif
 };
+} // namespace chip::logic

@@ -34,18 +34,18 @@ struct C64Board : Board<C64BusSpec> {
     ComponentTuple components_;
 
     // Chip aliases [0..11]
-    MOS6510&      cpu      = std::get<0>(components_);
-    RAMChip&      ram      = std::get<1>(components_);
-    ROMChip&      roml     = std::get<2>(components_);
-    ROMChip&      basic    = std::get<3>(components_);
-    ROMChip&      romh     = std::get<4>(components_);
-    vicii_base_t& vicii    = std::get<5>(components_);
-    ROMChip&      charrom  = std::get<6>(components_);
-    mos6581_t&    sid      = std::get<7>(components_);
-    MOS2114&      colorram = std::get<8>(components_);
-    mos6526_t&    cia1     = std::get<9>(components_);
-    mos6526_t&    cia2     = std::get<10>(components_);
-    ROMChip&      kernal   = std::get<11>(components_);
+    chip::MOS6510&      cpu      = std::get<0>(components_);
+    chip::RAMChip&      ram      = std::get<1>(components_);
+    chip::ROMChip&      roml     = std::get<2>(components_);
+    chip::ROMChip&      basic    = std::get<3>(components_);
+    chip::ROMChip&      romh     = std::get<4>(components_);
+    chip::vicii_base_t& vicii    = std::get<5>(components_);
+    chip::ROMChip&      charrom  = std::get<6>(components_);
+    chip::mos6581_t&    sid      = std::get<7>(components_);
+    chip::MOS2114&      colorram = std::get<8>(components_);
+    chip::mos6526_t&    cia1     = std::get<9>(components_);
+    chip::mos6526_t&    cia2     = std::get<10>(components_);
+    chip::ROMChip&      kernal   = std::get<11>(components_);
 
     // Port aliases [12..20]
     PortControlDB9&     control1_port  = std::get<12>(components_);
@@ -124,7 +124,7 @@ public:
     // The following members are NOT board components:
     // =========================================================================
 public:
-    commodore_keyboard_t* keyboard = nullptr; // Keyboard matrix (connected to CIA1)
+    chip::commodore_keyboard_t* keyboard = nullptr; // Keyboard matrix (connected to CIA1)
     void* io1 = nullptr;               // Cartridge I/O 1 ($DE00-$DEFF)
     void* io2 = nullptr;               // Cartridge I/O 2 ($DF00-$DFFF)
 
@@ -172,7 +172,7 @@ private:
     std::unique_ptr<CompositeVideoPort> video_port_;  // Video output
     std::unique_ptr<AudioPort> audio_port_;            // Audio signal output
     vicii_standard_t created_vicii_standard_ = VIC_PAL;  // Actual VIC-II standard at creation time
-    sid_revision_t pending_sid_revision_ = SID_REVISION_6581_R4AR;  // Applied after SID creation
+    chip::sid_revision_t pending_sid_revision_ = chip::SID_REVISION_6581_R4AR;  // Applied after SID creation
 
     // ---- CommodoreSystem loading hooks ----
     bool is_basic_ready() const override;

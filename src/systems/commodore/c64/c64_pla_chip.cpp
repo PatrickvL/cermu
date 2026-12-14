@@ -103,7 +103,7 @@ static const char* get_memory_bank_notes(int bank) {
 // Uses PLA906114::tick() to evaluate the PLA, then overlays the
 // PLA-specific input/output pins onto the generic bus-derived pin states.
 static std::vector<PinSignalState> get_pla_pin_states(
-    const ChipLayout& layout, const PLA906114& pla, bus_state_t bus_state) {
+    const ChipLayout& layout, const chip::PLA906114& pla, bus_state_t bus_state) {
 
     // Generic bus-derived pin states (address, data, power, clock, control)
     auto pin_states = populate_pin_states_from_bus(layout, bus_state);
@@ -154,7 +154,7 @@ static std::vector<PinSignalState> get_pla_pin_states(
 // Tick a PLA instance with the current bus state and banking mode.
 // Sets VIC-II lines to idle defaults (VA12/VA13=0, VA14=high, CAS=high)
 // since those signals are not captured in bus_state.
-static void tick_pla_for_rendering(PLA906114& pla, bus_state_t bus_state, uint8_t banking_mode) {
+static void tick_pla_for_rendering(chip::PLA906114& pla, bus_state_t bus_state, uint8_t banking_mode) {
     pla.reset();
     pla.inputs().n_va14 = true;   // VA14 not asserted (idle)
     pla.inputs().va13   = false;
@@ -168,7 +168,7 @@ static void tick_pla_for_rendering(PLA906114& pla, bus_state_t bus_state, uint8_
 #endif // CERMU_HAS_GUI (helper functions)
 
 #ifdef CERMU_HAS_GUI
-void c64_pla_render_debug(void* ctx, PLA906114& pla) {
+void c64_pla_render_debug(void* ctx, chip::PLA906114& pla) {
     C64System* c64 = static_cast<C64System*>(ctx);
     if (!c64) return;
 
@@ -194,7 +194,7 @@ void c64_pla_render_debug(void* ctx, PLA906114& pla) {
         ChipLayout& layout = *pla.get_chip_layout();
         
         // Tick PLA with current bus state and banking mode
-        PLA906114 pla_tmp;
+        chip::PLA906114 pla_tmp;
         tick_pla_for_rendering(pla_tmp, pla.bus_snapshot_, c64->get_pla_banking_mode());
         
         // Get pin states using generic bus population + PLA overlay
@@ -510,7 +510,7 @@ void c64_pla_render_debug(void* ctx, PLA906114& pla) {
 // ============================================================================
 
 #ifdef CERMU_HAS_GUI
-void c64_pla_render_settings(void* ctx, PLA906114& pla) {
+void c64_pla_render_settings(void* ctx, chip::PLA906114& pla) {
     C64System* c64 = static_cast<C64System*>(ctx);
     if (!c64) return;
 

@@ -12,6 +12,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // WDC 65C816 — 16-bit CMOS extension of the 6502 (SNES CPU core)
@@ -71,3 +72,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::WDC_65C816Traits>() 
   return create_wdc_65c816_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

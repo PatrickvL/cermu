@@ -1,7 +1,9 @@
 #include "chip/io/mos6526.hpp"
+namespace chip::inline io {
 using namespace MOS6526;
 using namespace MOS6526::reg;
 using namespace MOS6526::cia_detail;
+} // namespace chip::io
 #include "core/chip_layout.hpp"
 #include "core/pin_macros.hpp"
 // Native Dear ImGui C++ - conditional compilation for GUI availability
@@ -14,6 +16,7 @@ using namespace MOS6526::cia_detail;
 #include <cstddef>  // For offsetof
 #include <memory>
 
+namespace chip::inline io {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -218,3 +221,4 @@ void mos6526_t::render_settings_content() {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::io

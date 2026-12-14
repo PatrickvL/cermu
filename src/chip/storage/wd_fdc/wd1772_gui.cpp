@@ -7,6 +7,7 @@
 #include "chip/storage/wd_fdc/wd1772.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline storage {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* wd1772_t::create_chip_layout() const {
@@ -40,3 +41,4 @@ std::vector<PinSignalState> wd1772_t::get_layout_pin_states(ChipLayout& layout) 
 }
 
 #endif
+} // namespace chip::storage

@@ -24,10 +24,10 @@ namespace palette_selector {
 //
 // Returns true if the user changed the selection.  The caller is
 // responsible for calling set_configuration() / apply_configuration().
-inline bool render(VideoChipBase& chip,
+inline bool render(chip::VideoChipBase& chip,
                    std::map<std::string, std::string>& settings,
                    const char* key = "display_palette") {
-    const NamedPalette* palettes = chip.named_palettes();
+    const chip::NamedPalette* palettes = chip.named_palettes();
     const int count = chip.named_palette_count();
     if (count < 2) return false;  // Nothing to select
 
@@ -41,8 +41,8 @@ inline bool render(VideoChipBase& chip,
 
     bool changed = ImGui::Combo("Display Palette", &selected,
         [](void* data, int idx) -> const char* {
-            return static_cast<const NamedPalette*>(data)[idx].name;
-        }, const_cast<NamedPalette*>(palettes), count);
+            return static_cast<const chip::NamedPalette*>(data)[idx].name;
+        }, const_cast<chip::NamedPalette*>(palettes), count);
 
     if (changed) {
         settings[key] = palettes[selected].id;

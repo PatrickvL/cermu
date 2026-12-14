@@ -32,6 +32,7 @@
 // Debug field registration
 // ============================================================================
 
+namespace chip::inline sound {
 #ifdef CERMU_HAS_CHIP_DEBUG
 template <const AYTraits& Traits>
 void ay_psg_t<Traits>::register_debug_fields() {
@@ -199,3 +200,4 @@ template ChipLayout* ay_psg_t<AY8930_Traits>::create_chip_layout() const;
 template std::vector<PinSignalState> ay_psg_t<AY8930_Traits>::get_layout_pin_states(ChipLayout&);
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::sound

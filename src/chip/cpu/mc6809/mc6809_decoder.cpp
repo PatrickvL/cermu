@@ -30,6 +30,7 @@
 // ADDRESSING MODE ENUMERATION
 // ============================================================================
 
+namespace chip::inline cpu {
 enum AddrMode : uint8_t {
     AM_INH,     // Inherent
     AM_IMM8,    // Immediate 8-bit (#nn)
@@ -1196,3 +1197,4 @@ int mc6809_assemble(const char* text, uint16_t pc,
 
     return -1;
 }
+} // namespace chip::cpu

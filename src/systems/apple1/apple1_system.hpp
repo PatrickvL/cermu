@@ -15,7 +15,7 @@
 // Apple 1 default bus state — derived from CPU.
 // MOS6502 provides: RW, RDY, IRQ, NMI, RES.
 #define APPLE1_BUS_DEFAULT_STATE \
-    (MOS6502::default_bus_state())
+    (chip::MOS6502::default_bus_state())
 
 
 // =============================================================================
@@ -44,13 +44,13 @@ inline constexpr uint16_t kApple1HasBasic = 1;
 
 inline constexpr auto kApple1Manifest = make_manifest(
     // Chips
-    Slot<MOS6502>  {.base_addr = 0x0000,                                   .label = "MOS 6502"},
-    Slot<RAMChip>  {.base_addr = 0x0000, .size_bytes = 0x10000,            .label = "RAM"},
-    Slot<pia6820_t>{.base_addr = 0xD010,              .addr_mask = 0xFFFC, .label = "PIA"},
-    Slot<ROMChip>  {.base_addr = 0xE000, .size_bytes = 0x1000,             .label = "BASIC",
+    Slot<chip::MOS6502>  {.base_addr = 0x0000,                                   .label = "MOS 6502"},
+    Slot<chip::RAMChip>  {.base_addr = 0x0000, .size_bytes = 0x10000,            .label = "RAM"},
+    Slot<chip::pia6820_t>{.base_addr = 0xD010,              .addr_mask = 0xFFFC, .label = "PIA"},
+    Slot<chip::ROMChip>  {.base_addr = 0xE000, .size_bytes = 0x1000,             .label = "BASIC",
                     .condition = kApple1HasBasic,
                     .rom = {"apple1basic.rom|basic.rom", true}},
-    Slot<ROMChip>  {.base_addr = 0xFF00, .size_bytes = 0x0100,             .label = "Monitor",
+    Slot<chip::ROMChip>  {.base_addr = 0xFF00, .size_bytes = 0x0100,             .label = "Monitor",
                     .rom = {"apple1.rom|monitor.rom|wozmon.rom"}},
     // Ports
     Slot<PortExpansion>      {.name = "Expansion Connector"},
@@ -75,11 +75,11 @@ struct Apple1Board : Board<Apple1BusSpec> {
     ComponentTuple components_;
 
     // Chip aliases (indices 0–4)
-    MOS6502&   cpu     = std::get<0>(components_);
-    RAMChip&   ram     = std::get<1>(components_);
-    pia6820_t& pia     = std::get<2>(components_);
-    ROMChip&   basic   = std::get<3>(components_);
-    ROMChip&   monitor = std::get<4>(components_);
+    chip::MOS6502&   cpu     = std::get<0>(components_);
+    chip::RAMChip&   ram     = std::get<1>(components_);
+    chip::pia6820_t& pia     = std::get<2>(components_);
+    chip::ROMChip&   basic   = std::get<3>(components_);
+    chip::ROMChip&   monitor = std::get<4>(components_);
 
     // Port aliases (indices 5–7)
     PortExpansion&      expansion_port = std::get<5>(components_);
@@ -142,7 +142,7 @@ private:
     TextTerminal* terminal_;         // Text terminal (40x24)
     
     // Memory chips — Signetics 2513 not on the bus (terminal renderer only)
-    ROMChip* char_rom_    = nullptr;  // Signetics 2513 character ROM (512 bytes)
+    chip::ROMChip* char_rom_    = nullptr;  // Signetics 2513 character ROM (512 bytes)
     
     // MemoryBus — declarative setup via chip manifest + Board::apply()
     using Bus = MemoryBus<Apple1BusSpec>;

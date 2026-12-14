@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <type_traits>
 
+namespace chip::inline cpu {
 namespace m680x0 {
 
 namespace detail {
@@ -171,3 +172,4 @@ template <const M680x0Traits& Traits> constexpr bool has_fpu() {
 using namespace detail;
 
 } // namespace m680x0
+} // namespace chip::cpu

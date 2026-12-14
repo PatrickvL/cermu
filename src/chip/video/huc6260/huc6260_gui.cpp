@@ -8,6 +8,7 @@
 #include "chip/video/huc6260/huc6260.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* huc6260_t::create_chip_layout() const {
@@ -39,3 +40,4 @@ std::vector<PinSignalState> huc6260_t::get_layout_pin_states(ChipLayout& layout)
 }
 
 #endif
+} // namespace chip::video

@@ -2,6 +2,7 @@
 
 #include "chip/video/vic_ii/vicii_common.hpp"
 
+namespace chip::inline video {
 inline constexpr VicIITraits MOS6567R8_traits = {
     .total_lines = 263, .visible_lines = 235, .cycles_per_line = 65,
     .visible_pixels_per_line = 418,
@@ -26,3 +27,4 @@ inline constexpr VicIITraits MOS6567R56A_traits = {
 
 // MOS6567 NTSC VIC-II — NTTP instantiation with NTSC R8 traits
 using mos6567_t = vicii_t<MOS6567R8_traits>;
+} // namespace chip::video

@@ -15,7 +15,7 @@
 
 // PET default bus state — MOS6502 defaults + data lines all high (pull-up)
 #define PET_BUS_DEFAULT_STATE \
-    (MOS6502::default_bus_state() | BUS_DATA_MASK)
+    (chip::MOS6502::default_bus_state() | BUS_DATA_MASK)
 
 // PET bus structure
 struct pet_bus_t {

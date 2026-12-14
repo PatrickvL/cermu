@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cassert>
 
+namespace chip::inline video {
 using namespace vic::reg;
 
 // VIC color palette (16 colors) - Hardware accurate VIC-20 colors
@@ -713,3 +714,4 @@ void vic_base_t::register_debug_fields() {
     // by the DECL walk (FLD entries with DataKind::Color + set_palette()).
 }
 #endif // CERMU_HAS_CHIP_DEBUG
+} // namespace chip::video

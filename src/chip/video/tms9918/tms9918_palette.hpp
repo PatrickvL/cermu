@@ -12,6 +12,7 @@
 #include "chip/video/video_chip_base.hpp"
 #include <cstdint>
 
+namespace chip::inline video {
 namespace tms9918 {
 
 // ============================================================================
@@ -100,3 +101,4 @@ inline constexpr int NAMED_PALETTE_COUNT =
     sizeof(NAMED_PALETTES) / sizeof(NAMED_PALETTES[0]);
 
 } // namespace tms9918
+} // namespace chip::video

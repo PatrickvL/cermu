@@ -55,6 +55,7 @@
 // DVG CONSTANTS
 // ============================================================================
 
+namespace chip::inline video {
 namespace dvg_constants {
 
     // DVG address space is 12 bits (4 KB)
@@ -473,3 +474,4 @@ private:
         });
     }
 };
+} // namespace chip::video

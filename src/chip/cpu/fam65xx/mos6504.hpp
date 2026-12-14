@@ -9,6 +9,7 @@
 
 #include "chip/cpu/fam65xx/fam65xx.hpp"
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 inline constexpr CPUTraits MOS6504Traits = {
@@ -29,3 +30,4 @@ using MOS6504 = fam65xx_t<MOS6504Traits>;
 // Re-export type alias outside fam65xx namespace for convenience.
 // Trait constants remain internal to namespace fam65xx.
 using MOS6504 = fam65xx::MOS6504;
+} // namespace chip::cpu

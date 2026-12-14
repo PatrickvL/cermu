@@ -10,6 +10,7 @@
 #include "chip/sound/ym_fm/ym_fm.hpp"
 #include "chip/sound/ay_psg/ym2149.hpp"   // SSG traits
 
+namespace chip::inline sound {
 inline constexpr YMTraits YM2608_Traits = {
     .vendor               = "Yamaha",
     .chip_id              = "YM2608",
@@ -32,3 +33,4 @@ inline constexpr YMTraits YM2608_Traits = {
 };
 
 using YM2608 = ym_fm_t<YM2608_Traits>;
+} // namespace chip::sound

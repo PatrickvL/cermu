@@ -22,6 +22,7 @@
 #include "chip/io/io_chip_base.hpp"
 #include <cstdint>
 
+namespace chip::inline io {
 // Timer divider values (set via address bits A4:A3)
 static constexpr uint16_t RIOT_TIM1T   = 0x14;   // Divide by 1
 static constexpr uint16_t RIOT_TIM8T   = 0x15;   // Divide by 8
@@ -207,3 +208,5 @@ private:
         "TIM64T (\xC3\xB7" "64)", "TIM1024T (\xC3\xB7" "1024)"
     };
 };
+} // namespace chip::io
+using namespace chip::riot::reg;

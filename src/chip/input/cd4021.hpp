@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <cstring>
 
+namespace chip::inline input {
 class CD4021 : public InputChipBase {
 public:
     CD4021()
@@ -86,3 +87,4 @@ private:
     }
 #endif
 };
+} // namespace chip::input

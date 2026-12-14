@@ -10,6 +10,7 @@
 #include "chip/input/keyboard_encoder.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline input {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* KeyboardEncoder::create_chip_layout() const {
@@ -38,3 +39,4 @@ std::vector<PinSignalState> KeyboardEncoder::get_layout_pin_states(ChipLayout& /
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::input

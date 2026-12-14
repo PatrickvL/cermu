@@ -29,6 +29,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // Ricoh 5A22 — SNES CPU (65C816-based, integrated DMA/HDMA)
@@ -141,3 +142,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::RICOH_5A22Traits>() 
   return create_ricoh_5a22_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

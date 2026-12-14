@@ -48,6 +48,7 @@
       FLD(PORT_FE, MIC,    3:3, "MIC output",       Flag, 0, 0)               \
       FLD(PORT_FE, EAR,    4:4, "EAR/speaker out",  Flag, 0, 0)
 
+namespace chip::inline video {
 namespace spectrum_ula {
 
     // Register constants from DECL
@@ -431,3 +432,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

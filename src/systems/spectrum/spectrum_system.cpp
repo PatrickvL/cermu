@@ -39,7 +39,7 @@
 #include <cstring>
 #include <cstdio>
 
-using namespace z80::reg;  // PC, AF, BC, etc.
+using namespace chip::z80::reg;  // PC, AF, BC, etc.
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -141,7 +141,7 @@ static SystemDescriptor spectrum48k_descriptor = {
     spectrum_formats,
     create_spectrum_hardware_traits<SpectrumVariant::ZX48K>(),
     spectrum_probe_file,
-    "Sinclair", 1982, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Sinclair", 1982, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 static SystemDescriptor spectrum128k_descriptor = {
@@ -153,7 +153,7 @@ static SystemDescriptor spectrum128k_descriptor = {
     spectrum_formats,
     create_spectrum_hardware_traits<SpectrumVariant::ZX128K>(),
     spectrum_probe_file,
-    "Sinclair", 1985, z80::ZilogZ80ATraits.display_name, SystemType::Home
+    "Sinclair", 1985, chip::z80::ZilogZ80ATraits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -365,8 +365,8 @@ void SpectrumSystem<V>::configure_bus_memory_map() {
         //   $8000-$BFFF: always bank 2
         //   $C000-$FFFF: selected by bank_select_ bits 0-2
         //   $0000-$3FFF: ROM bank selected by bank_select_ bit 4
-        board_.select_bank_at(bus_, 0, BT::kManifest.template find<RAMChip>(), 5, 0x40);
-        board_.select_bank_at(bus_, 0, BT::kManifest.template find<RAMChip>(), 2, 0x80);
+        board_.select_bank_at(bus_, 0, BT::kManifest.template find<chip::RAMChip>(), 5, 0x40);
+        board_.select_bank_at(bus_, 0, BT::kManifest.template find<chip::RAMChip>(), 2, 0x80);
 
         // Switchable bank at $C000 + ROM bank at $0000
         update_banking();
@@ -377,7 +377,7 @@ void SpectrumSystem<V>::configure_bus_memory_map() {
         bool use_bank7 = (bank_select_ & 0x08) != 0;
         size_t screen_bank = use_bank7 ? 7 : 5;
         screen_ram_ptr_ = board_.chip_buffer(
-            ChipId(size_t(board_.slot(BT::kManifest.template find<RAMChip>()).base_id) + screen_bank));
+            ChipId(size_t(board_.slot(BT::kManifest.template find<chip::RAMChip>()).base_id) + screen_bank));
     } else {
         // 48K: screen starts at $4000 = page $40 = chip ID 64
         screen_ram_ptr_ = board_.chip_buffer(ChipId(0x40));
@@ -392,17 +392,17 @@ void SpectrumSystem<V>::update_banking() {
 
     // Switchable RAM bank at $C000-$FFFF (bits 0-2 of bank_select_)
     uint8_t ram_bank = bank_select_ & 0x07;
-    board_.select_bank_at(bus_, 0, BT::kManifest.template find<RAMChip>(), ram_bank, 0xC0);
+    board_.select_bank_at(bus_, 0, BT::kManifest.template find<chip::RAMChip>(), ram_bank, 0xC0);
 
     // ROM bank at $0000-$3FFF (bit 4 of bank_select_)
     uint8_t rom_bank = (bank_select_ & 0x10) ? 1 : 0;
-    board_.select_bank_at(bus_, 0, BT::kManifest.template find<ROMChip>(), rom_bank, 0x00);
+    board_.select_bank_at(bus_, 0, BT::kManifest.template find<chip::ROMChip>(), rom_bank, 0x00);
 
     // Screen bank: bit 3 selects bank 5 or 7
     bool use_bank7 = (bank_select_ & 0x08) != 0;
     size_t screen_bank = use_bank7 ? 7 : 5;
     screen_ram_ptr_ = board_.chip_buffer(
-        ChipId(size_t(board_.slot(BT::kManifest.template find<RAMChip>()).base_id) + screen_bank));
+        ChipId(size_t(board_.slot(BT::kManifest.template find<chip::RAMChip>()).base_id) + screen_bank));
 }
 
 // ============================================================================

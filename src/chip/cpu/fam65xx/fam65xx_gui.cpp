@@ -42,6 +42,7 @@
 #endif
 #include "chip/cpu/fam65xx/fam65xx_pin_states.hpp"
 
+namespace chip::inline cpu {
 using namespace fam65xx;
 
 // ============================================================================
@@ -293,3 +294,4 @@ template const char* fam65xx_t<HUDSON_HUC6280Traits>::get_layout_chip_name() con
 } // namespace fam65xx
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

@@ -43,6 +43,7 @@
 //   Pin 20: VCC           Pin 21: R/W
 //
 
+namespace chip::inline io {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -181,3 +182,4 @@ std::vector<PinSignalState> pia6820_t::get_layout_pin_states(ChipLayout& layout)
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::io

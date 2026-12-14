@@ -9,6 +9,7 @@
 
 #include "chip/cpu/m680x0/m680x0.hpp"
 
+namespace chip::inline cpu {
 namespace m680x0 {
 
 inline constexpr M680x0Traits MC68000Traits = {
@@ -27,3 +28,4 @@ using MC68000 = m680x0_t<MC68000Traits>;
 } // namespace m680x0
 
 using MC68000 = m680x0::MC68000;
+} // namespace chip::cpu

@@ -8,6 +8,7 @@
 
 #include <cstdint>
 
+namespace chip::inline cpu {
 namespace m680x0 {
 
 // ============================================================================
@@ -138,3 +139,4 @@ namespace Vector {
 } // namespace Vector
 
 } // namespace m680x0
+} // namespace chip::cpu

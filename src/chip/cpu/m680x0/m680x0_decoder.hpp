@@ -13,6 +13,7 @@
 
 #include <cstdint>
 
+namespace chip::inline cpu {
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -34,3 +35,4 @@ int m68k_instruction_length(uint32_t pc, const uint8_t* memory);
 #ifdef __cplusplus
 }
 #endif
+} // namespace chip::cpu

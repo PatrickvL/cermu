@@ -52,6 +52,7 @@
       FLD(OUTPUTS, _Y6,  6:6, "_Y6 output (pin 9)",     Flag, 0, 0)             \
       FLD(OUTPUTS, _Y7,  7:7, "_Y7 output (pin 7)",     Flag, 0, 0)
 
+namespace chip::inline logic {
 namespace ls138 { namespace reg {
 LS138_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
 } } // namespace ls138::reg
@@ -151,3 +152,4 @@ private:
     }
 #endif
 };
+} // namespace chip::logic

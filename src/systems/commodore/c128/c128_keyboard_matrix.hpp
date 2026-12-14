@@ -22,4 +22,4 @@
 #define C128_KEYBOARD_COLS 11
 
 // Pre-built configuration struct for commodore_keyboard_t::init()
-extern const keyboard_matrix_config_t c128_keyboard_config;
+extern const chip::keyboard_matrix_config_t c128_keyboard_config;

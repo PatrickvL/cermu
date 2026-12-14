@@ -20,6 +20,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // CSG 8502 — C128 CPU (NMOS with I/O port and variable clock)
@@ -98,3 +99,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::CSG8502Traits>() {
   return create_csg8502_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

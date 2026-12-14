@@ -30,7 +30,7 @@
 #include <cstdint>
 #include <memory>
 
-#define BOMBJACK_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define BOMBJACK_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 // ============================================================================
 // Bomb Jack manifests — dual-board, dual-CPU arcade hardware
@@ -53,14 +53,14 @@
 
 inline constexpr auto kBombJackMainManifest = make_manifest(
     // ── Chips ──────────────────────────────────────────────────────────
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Main CPU"},                      // [0]
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "Program ROM"},  // [1]  EPROMs 09–12
-    Slot<ROMChip>{.base_addr = 0xC000, .size_bytes = 8192, .label = "Program ROM 2"}, // [2]  EPROM 13
-    Slot<RAMChip>{.base_addr = 0x8000, .size_bytes = 4096, .label = "Work RAM"},      // [3]
-    Slot<RAMChip>{.base_addr = 0x9000, .size_bytes = 1024, .label = "FG Tilemap"},    // [4]
-    Slot<RAMChip>{.base_addr = 0x9400, .size_bytes = 1024, .label = "FG Attributes"}, // [5]
-    Slot<RAMChip>{.base_addr = 0x9800, .size_bytes = 256, .label = "Sprite RAM"},     // [6]
-    Slot<RAMChip>{.base_addr = 0x9C00, .size_bytes = 256, .label = "Palette RAM"},    // [7]
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Main CPU"},                      // [0]
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 32768, .label = "Program ROM"},  // [1]  EPROMs 09–12
+    Slot<chip::ROMChip>{.base_addr = 0xC000, .size_bytes = 8192, .label = "Program ROM 2"}, // [2]  EPROM 13
+    Slot<chip::RAMChip>{.base_addr = 0x8000, .size_bytes = 4096, .label = "Work RAM"},      // [3]
+    Slot<chip::RAMChip>{.base_addr = 0x9000, .size_bytes = 1024, .label = "FG Tilemap"},    // [4]
+    Slot<chip::RAMChip>{.base_addr = 0x9400, .size_bytes = 1024, .label = "FG Attributes"}, // [5]
+    Slot<chip::RAMChip>{.base_addr = 0x9800, .size_bytes = 256, .label = "Sprite RAM"},     // [6]
+    Slot<chip::RAMChip>{.base_addr = 0x9C00, .size_bytes = 256, .label = "Palette RAM"},    // [7]
     Slot<DipSwitchBankComponent>{.descriptor = &bombjack_constants::kBjDSW1, .label = "DSW1"},  // [8]
     Slot<DipSwitchBankComponent>{.descriptor = &bombjack_constants::kBjDSW2, .label = "DSW2"},  // [9]
     // ── Ports (top board connectors) ──────────────────────────────────
@@ -69,12 +69,12 @@ inline constexpr auto kBombJackMainManifest = make_manifest(
 );
 
 inline constexpr auto kBombJackSoundManifest = make_manifest(
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Sound CPU"},                      // Z80A @ 3.072 MHz
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 8192, .label = "Sound ROM"},     // EPROM 01
-    Slot<RAMChip>{.base_addr = 0x4000, .size_bytes = 1024, .label = "Sound RAM"},
-    Slot<AY_3_8910>{.label = "PSG 1"},                                                // @ 1.536 MHz
-    Slot<AY_3_8910>{.label = "PSG 2"},
-    Slot<AY_3_8910>{.label = "PSG 3"}
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Sound CPU"},                      // Z80A @ 3.072 MHz
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 8192, .label = "Sound ROM"},     // EPROM 01
+    Slot<chip::RAMChip>{.base_addr = 0x4000, .size_bytes = 1024, .label = "Sound RAM"},
+    Slot<chip::AY_3_8910>{.label = "PSG 1"},                                                // @ 1.536 MHz
+    Slot<chip::AY_3_8910>{.label = "PSG 2"},
+    Slot<chip::AY_3_8910>{.label = "PSG 3"}
 );
 
 inline constexpr size_t kBJMainChipCount  = decltype(kBombJackMainManifest)::chip_count;
@@ -97,14 +97,14 @@ struct BombJackMainBoard : Board<BombJackMainBusTraits::Spec> {
     using ComponentTuple = decltype(kBombJackMainManifest)::component_tuple;
     ComponentTuple components_;
 
-    ZilogZ80A& cpu      = std::get<0>(components_);
-    ROMChip&   rom      = std::get<1>(components_);
-    ROMChip&   rom2     = std::get<2>(components_);
-    RAMChip&   work_ram = std::get<3>(components_);
-    RAMChip&   fg_map   = std::get<4>(components_);
-    RAMChip&   fg_attr  = std::get<5>(components_);
-    RAMChip&   sprites  = std::get<6>(components_);
-    RAMChip&   palette  = std::get<7>(components_);
+    chip::ZilogZ80A& cpu      = std::get<0>(components_);
+    chip::ROMChip&   rom      = std::get<1>(components_);
+    chip::ROMChip&   rom2     = std::get<2>(components_);
+    chip::RAMChip&   work_ram = std::get<3>(components_);
+    chip::RAMChip&   fg_map   = std::get<4>(components_);
+    chip::RAMChip&   fg_attr  = std::get<5>(components_);
+    chip::RAMChip&   sprites  = std::get<6>(components_);
+    chip::RAMChip&   palette  = std::get<7>(components_);
     DipSwitchBankComponent& dsw1 = std::get<8>(components_);
     DipSwitchBankComponent& dsw2 = std::get<9>(components_);
 
@@ -121,12 +121,12 @@ struct BombJackSoundBoard : Board<BombJackSoundBusTraits::Spec> {
     using ComponentTuple = decltype(kBombJackSoundManifest)::component_tuple;
     ComponentTuple components_;
 
-    ZilogZ80A& cpu = std::get<0>(components_);
-    ROMChip&   rom = std::get<1>(components_);
-    RAMChip&   ram = std::get<2>(components_);
-    AY_3_8910& ay0 = std::get<3>(components_);
-    AY_3_8910& ay1 = std::get<4>(components_);
-    AY_3_8910& ay2 = std::get<5>(components_);
+    chip::ZilogZ80A& cpu = std::get<0>(components_);
+    chip::ROMChip&   rom = std::get<1>(components_);
+    chip::RAMChip&   ram = std::get<2>(components_);
+    chip::AY_3_8910& ay0 = std::get<3>(components_);
+    chip::AY_3_8910& ay1 = std::get<4>(components_);
+    chip::AY_3_8910& ay2 = std::get<5>(components_);
 
     template<size_t N>
     BombJackSoundBoard(const ChipManifest<N>& m) : Board<BombJackSoundBusTraits::Spec>(m) {}
@@ -164,7 +164,7 @@ public:
 private:
     // ── Audio thread — synthesis runs off the emu thread ────────────────
     AudioThread audio_thread_;
-    std::unique_ptr<WriteOnlySynthAdapter<AY_3_8910, true>> ay_adapter_[3];
+    std::unique_ptr<WriteOnlySynthAdapter<chip::AY_3_8910, true>> ay_adapter_[3];
     std::unique_ptr<AudioPort> audio_port_[3];   // Audio signal output (one per AY)
     uint8_t   ay_latch_[3]{};            // Cached latched register per AY (emu thread)
     uint64_t  sound_cycles_ = 0;         // Monotonic sound-CPU cycle counter (3 MHz)
@@ -190,9 +190,9 @@ private:
 
     // ── Sound — AY refs into sound_board_ (manifest slots, always valid) ──
     struct {
-        AY_3_8910* p[3];
-        AY_3_8910& operator[](int i)       { return *p[i]; }
-        const AY_3_8910& operator[](int i) const { return *p[i]; }
+        chip::AY_3_8910* p[3];
+        chip::AY_3_8910& operator[](int i)       { return *p[i]; }
+        const chip::AY_3_8910& operator[](int i) const { return *p[i]; }
     } ay_ = {{ &sound_board_.ay0, &sound_board_.ay1, &sound_board_.ay2 }};
 
     // ── Inter-CPU communication ──────────────────────────────────────────
@@ -201,7 +201,7 @@ private:
 
     // ── Display ──────────────────────────────────────────────────────────
     std::unique_ptr<CompositeVideoPort> video_port_;  // Video output
-    BombJackVideo video_gen_;                         // TTL video renderer
+    chip::BombJackVideo video_gen_;                         // TTL video renderer
     uint8_t bg_image_select_ = 0;       // Active background (0–4)
     uint8_t nmi_mask_        = 0;       // NMI enable (0 = disabled)
 

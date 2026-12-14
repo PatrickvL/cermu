@@ -66,6 +66,7 @@
       FLD(SAM_CONFIG, TY,      3:3, "Map type",           Flag, 0, 0) \
       FLD(SAM_CONFIG, M0,      4:4, "MPU rate",           Flag, 0, 0)
 
+namespace chip::inline io {
 namespace mc6883 {
     namespace reg {
         MC6883_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -199,3 +200,4 @@ private:
     }
 #endif
 };
+} // namespace chip::io

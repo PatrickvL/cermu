@@ -31,6 +31,7 @@
 #include <cstdint>
 #include <cstddef>
 
+namespace chip::inline cpu {
 struct z80_asm {
     uint8_t* buf;
     size_t   pos;
@@ -760,3 +761,4 @@ private:
         return static_cast<uint8_t>(static_cast<int8_t>(delta));
     }
 };
+} // namespace chip::cpu

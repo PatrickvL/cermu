@@ -80,7 +80,7 @@ struct AtariVectorTraits;
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::ASTEROIDS> {
-    using VideoChip = dvg_t;
+    using VideoChip = chip::dvg_t;
     static constexpr const char* NAME         = "Asteroids";
     static constexpr const char* SHORT_NAME   = "Asteroids";
     static constexpr const char* DESCRIPTION  = "Atari Asteroids (1979) — 6502 CPU, DVG vector display";
@@ -128,7 +128,7 @@ struct AtariVectorTraits<AtariVectorVariant::ASTEROIDS> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::ASTEROIDS_DELUXE> {
-    using VideoChip = dvg_t;
+    using VideoChip = chip::dvg_t;
     static constexpr const char* NAME         = "Asteroids Deluxe";
     static constexpr const char* SHORT_NAME   = "AsteroidsDeluxe";
     static constexpr const char* DESCRIPTION  = "Atari Asteroids Deluxe (1980) — 6502 CPU, DVG, POKEY";
@@ -177,7 +177,7 @@ struct AtariVectorTraits<AtariVectorVariant::ASTEROIDS_DELUXE> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::LUNAR_LANDER> {
-    using VideoChip = dvg_t;
+    using VideoChip = chip::dvg_t;
     static constexpr const char* NAME         = "Lunar Lander";
     static constexpr const char* SHORT_NAME   = "LunarLander";
     static constexpr const char* DESCRIPTION  = "Atari Lunar Lander (1979) — 6502 CPU, DVG vector display";
@@ -225,7 +225,7 @@ struct AtariVectorTraits<AtariVectorVariant::LUNAR_LANDER> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::BATTLEZONE> {
-    using VideoChip = avg_t;
+    using VideoChip = chip::avg_t;
     static constexpr const char* NAME         = "Battlezone";
     static constexpr const char* SHORT_NAME   = "Battlezone";
     static constexpr const char* DESCRIPTION  = "Atari Battlezone (1980) — 6502 CPU, AVG vector display";
@@ -277,7 +277,7 @@ struct AtariVectorTraits<AtariVectorVariant::BATTLEZONE> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::RED_BARON> {
-    using VideoChip = avg_t;
+    using VideoChip = chip::avg_t;
     static constexpr const char* NAME         = "Red Baron";
     static constexpr const char* SHORT_NAME   = "RedBaron";
     static constexpr const char* DESCRIPTION  = "Atari Red Baron (1980) — 6502 CPU, AVG, POKEY";
@@ -333,7 +333,7 @@ struct AtariVectorTraits<AtariVectorVariant::RED_BARON> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::TEMPEST> {
-    using VideoChip = avg_t;
+    using VideoChip = chip::avg_t;
     static constexpr const char* NAME         = "Tempest";
     static constexpr const char* SHORT_NAME   = "Tempest";
     static constexpr const char* DESCRIPTION  = "Atari Tempest (1980) — 6502 CPU, AVG color vector, POKEY";
@@ -387,7 +387,7 @@ struct AtariVectorTraits<AtariVectorVariant::TEMPEST> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::GRAVITAR> {
-    using VideoChip = avg_t;
+    using VideoChip = chip::avg_t;
     static constexpr const char* NAME         = "Gravitar";
     static constexpr const char* SHORT_NAME   = "Gravitar";
     static constexpr const char* DESCRIPTION  = "Atari Gravitar (1982) — 6502 CPU, AVG vector, POKEY";
@@ -435,7 +435,7 @@ struct AtariVectorTraits<AtariVectorVariant::GRAVITAR> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::SPACE_DUEL> {
-    using VideoChip = avg_t;
+    using VideoChip = chip::avg_t;
     static constexpr const char* NAME         = "Space Duel";
     static constexpr const char* SHORT_NAME   = "SpaceDuel";
     static constexpr const char* DESCRIPTION  = "Atari Space Duel (1982) — 6502 CPU, AVG color vector, POKEY";
@@ -488,7 +488,7 @@ struct AtariVectorTraits<AtariVectorVariant::SPACE_DUEL> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::BLACK_WIDOW> {
-    using VideoChip = avg_t;
+    using VideoChip = chip::avg_t;
     static constexpr const char* NAME         = "Black Widow";
     static constexpr const char* SHORT_NAME   = "BlackWidow";
     static constexpr const char* DESCRIPTION  = "Atari Black Widow (1982) — 6502 CPU, AVG color vector, POKEY";
@@ -536,7 +536,7 @@ struct AtariVectorTraits<AtariVectorVariant::BLACK_WIDOW> {
 
 template<>
 struct AtariVectorTraits<AtariVectorVariant::MAJOR_HAVOC> {
-    using VideoChip = avg_t;
+    using VideoChip = chip::avg_t;
     static constexpr const char* NAME         = "Major Havoc";
     static constexpr const char* SHORT_NAME   = "MajorHavoc";
     static constexpr const char* DESCRIPTION  = "Atari Major Havoc (1983) — 6502 CPU, AVG color vector, POKEY";
@@ -600,15 +600,15 @@ constexpr auto make_atv_manifest() {
 
     // Core slots present in every variant
     auto core = std::make_tuple(
-        Slot<RAMChip>{T::RAM_BASE,     T::RAM_SIZE,     0, "Work RAM"},
-        Slot<RAMChip>{T::VECRAM_BASE,  T::VECRAM_SIZE,  0, "Vector RAM"},
-        Slot<ROMChip>{T::VECROM_BASE,  vrom_slot,       0, "Vector ROM",  0, 0, 0, vrom_eff},
-        Slot<ROMChip>{T::PROGROM_BASE, prom_slot,       0,
+        Slot<chip::RAMChip>{T::RAM_BASE,     T::RAM_SIZE,     0, "Work RAM"},
+        Slot<chip::RAMChip>{T::VECRAM_BASE,  T::VECRAM_SIZE,  0, "Vector RAM"},
+        Slot<chip::ROMChip>{T::VECROM_BASE,  vrom_slot,       0, "Vector ROM",  0, 0, 0, vrom_eff},
+        Slot<chip::ROMChip>{T::PROGROM_BASE, prom_slot,       0,
                       V == AtariVectorVariant::SPACE_DUEL ? "Program ROM Low" : "Program ROM",
                       0, 0, 0, prom_eff},
-        Slot<MOS6502>{0, 0, 0, "MOS 6502"},
+        Slot<chip::MOS6502>{0, 0, 0, "MOS 6502"},
         Slot<VG>{0, 0, 0, T::VIDEO_CHIP_NAME},
-        Slot<LS259>{0, 0, 0, "74LS259"}
+        Slot<chip::LS259>{0, 0, 0, "74LS259"}
     );
 
     // Variant-specific optional slots (extra ROM, POKEY, EAROM)
@@ -618,20 +618,20 @@ constexpr auto make_atv_manifest() {
             // e.g. SIZE=0x10 → mask=0xFFF0; SIZE=0x0400 → mask=0xFC00.
             constexpr uint16_t pokey_mask = uint16_t(~(T::POKEY1_SIZE - 1));
             return std::make_tuple(
-                Slot<ROMChip>{T::PROGROM_HI_BASE, T::PROGROM_HI_SIZE, 0, "Program ROM High"},
-                Slot<pokey::C012294>{T::POKEY1_BASE, 0, pokey_mask, "POKEY 1"}
+                Slot<chip::ROMChip>{T::PROGROM_HI_BASE, T::PROGROM_HI_SIZE, 0, "Program ROM High"},
+                Slot<chip::pokey::C012294>{T::POKEY1_BASE, 0, pokey_mask, "POKEY 1"}
             );
         } else if constexpr (T::HAS_POKEY && T::HAS_EAROM) {
             constexpr uint16_t pokey_mask = uint16_t(~(T::POKEY1_SIZE - 1));
             constexpr uint16_t earom_mask = uint16_t(~(T::EAROM_SIZE - 1));
             return std::make_tuple(
-                Slot<pokey::C012294>{T::POKEY1_BASE, 0, pokey_mask, "POKEY 1"},
-                Slot<ER2055>{T::EAROM_BASE, 0, earom_mask, "ER2055 EAROM"}
+                Slot<chip::pokey::C012294>{T::POKEY1_BASE, 0, pokey_mask, "POKEY 1"},
+                Slot<chip::ER2055>{T::EAROM_BASE, 0, earom_mask, "ER2055 EAROM"}
             );
         } else if constexpr (T::HAS_POKEY) {
             constexpr uint16_t pokey_mask = uint16_t(~(T::POKEY1_SIZE - 1));
             return std::make_tuple(
-                Slot<pokey::C012294>{T::POKEY1_BASE, 0, pokey_mask, "POKEY 1"}
+                Slot<chip::pokey::C012294>{T::POKEY1_BASE, 0, pokey_mask, "POKEY 1"}
             );
         } else {
             return std::tuple<>();
@@ -673,20 +673,20 @@ struct AtariVectorBoard : Board<VectorBusSpec<V>> {
     Components components_;
 
     // Core chips (indices 0-6, always present in every variant)
-    RAMChip&  work_ram = std::get<0>(components_);
-    RAMChip&  vec_ram  = std::get<1>(components_);
-    ROMChip&  vec_rom  = std::get<2>(components_);
-    ROMChip&  prog_rom = std::get<3>(components_);
-    MOS6502&  m6502    = std::get<4>(components_);
+    chip::RAMChip&  work_ram = std::get<0>(components_);
+    chip::RAMChip&  vec_ram  = std::get<1>(components_);
+    chip::ROMChip&  vec_rom  = std::get<2>(components_);
+    chip::ROMChip&  prog_rom = std::get<3>(components_);
+    chip::MOS6502&  m6502    = std::get<4>(components_);
     VideoChip& vg      = std::get<5>(components_);
-    LS259&    latch    = std::get<6>(components_);
+    chip::LS259&    latch    = std::get<6>(components_);
 
     // Optional chip accessors — only valid when the variant has the chip.
     // Callers must guard with if constexpr (Traits::HAS_POKEY) etc.
-    auto& pokey1()     { return std::get<Manifest::template find_nth<pokey::C012294>()>(components_); }
-    auto& earom()      { return std::get<Manifest::template find_nth<ER2055>()>(components_); }
+    auto& pokey1()     { return std::get<Manifest::template find_nth<chip::pokey::C012294>()>(components_); }
+    auto& earom()      { return std::get<Manifest::template find_nth<chip::ER2055>()>(components_); }
     // prog_rom_hi = 3rd ROMChip (after vec_rom @idx0 and prog_rom @idx1)
-    auto& prog_rom_hi(){ return std::get<Manifest::template find_nth<ROMChip, 2>()>(components_); }
+    auto& prog_rom_hi(){ return std::get<Manifest::template find_nth<chip::ROMChip, 2>()>(components_); }
 
     AtariVectorBoard() : Board<VectorBusSpec<V>>(kVectorChips<V>) {}
 };
@@ -754,10 +754,10 @@ public:
 
 private:
     // Memory chips (non-owning; owned by board_)
-    RAMChip*    vec_ram_     = nullptr;
-    ROMChip*    vec_rom_     = nullptr;
-    ROMChip*    prog_rom_    = nullptr;
-    ROMChip*    prog_rom_hi_ = nullptr;  // 16-bit games: upper ROM ($8000-$FFFF)
+    chip::RAMChip*    vec_ram_     = nullptr;
+    chip::ROMChip*    vec_rom_     = nullptr;
+    chip::ROMChip*    prog_rom_    = nullptr;
+    chip::ROMChip*    prog_rom_hi_ = nullptr;  // 16-bit games: upper ROM ($8000-$FFFF)
 
     // ── Memory bus ───────────────────────────────────────────────────────
     Bus bus_;
@@ -771,7 +771,7 @@ private:
     int audio_sample_rate_ = atv::DEFAULT_SAMPLE_RATE;
 
     // ── System state ─────────────────────────────────────────────────────
-    bus_state_t pins_ = MOS6502::default_bus_state();
+    bus_state_t pins_ = chip::MOS6502::default_bus_state();
     bool system_ready_    = false;
     bool initializing_    = false;  ///< Guard against reentrant initialize()
     uint32_t nmi_counter_ = 0;
@@ -794,7 +794,7 @@ private:
     uint8_t snd_latch_ = 0x00;
 
     // ── Math Box (BZ, RB, Tempest) ──────────────────────────────────────
-    MathBox mathbox_;
+    chip::MathBox mathbox_;
 
     // ── Internal helpers ────────────────────────────────────────────────
     void tick_cpu();

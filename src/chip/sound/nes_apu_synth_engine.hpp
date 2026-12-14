@@ -20,7 +20,8 @@
 
 #include <cstdint>
 
-struct AudioPort;  // Forward declaration for analog signal output
+struct AudioPort;
+namespace chip::inline sound {
 
 class NesApuSynthEngine : public AudioSynthEngine {
 public:
@@ -121,3 +122,4 @@ private:
     uint32_t          sample_period_;       // NTSC=37, PAL=33
     AudioPort*        audio_port_ = nullptr;  // Optional analog signal output
 };
+} // namespace chip::sound

@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <type_traits>
 
+namespace chip::inline cpu {
 namespace mc6809 {
 
 namespace detail {
@@ -149,3 +150,4 @@ template <const MC6809Traits& Traits> constexpr bool has_native_mode() {
 using namespace detail;
 
 } // namespace mc6809
+} // namespace chip::cpu

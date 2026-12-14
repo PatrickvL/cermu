@@ -14,7 +14,9 @@
 #include "chip/video/vic/vic_common.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 using namespace vic::reg;
+} // namespace chip::video
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
 #include "gui/chip_visualization.hpp"
@@ -22,6 +24,7 @@ using namespace vic::reg;
 #endif
 #include <cstdio>
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -122,3 +125,4 @@ void vic_base_t::render_settings_content() {
     ImGui::Text("Cycles/line: %u", vic->cycles_per_line);
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

@@ -67,9 +67,14 @@ namespace nes_constants {
 // NES default bus state — derived from CPU.
 // RICOH_2A03 provides: RW, RDY, IRQ, NMI, RES.
 #define NES_BUS_DEFAULT_STATE \
-    (RICOH_2A03::default_bus_state())
+    (chip::RICOH_2A03::default_bus_state())
 
 namespace nes_system {
+
+// The PPU and its register names (chip/video/nes_ppu), as before the chip namespace.
+using PPU = chip::nes_ppu::PPU;
+using namespace chip::nes_ppu::reg;
+
 
 // ============================================================================
 // NES Manifest — chips + removable controller ports (7-pin, 48-pin expansion)
@@ -77,7 +82,7 @@ namespace nes_system {
 
 inline constexpr auto kNESManifest = make_manifest(
     // Chips
-    Slot<RICOH_2A03>{.base_addr = 0x0000, .label = "Ricoh 2A03"},
+    Slot<chip::RICOH_2A03>{.base_addr = 0x0000, .label = "Ricoh 2A03"},
     Slot<PPU>{.base_addr = 0x2000, .label = "Ricoh 2C02 PPU"},
     // Ports
     Slot<PortControllerNes>{.name = "Controller Port 1", .port_number = 1, .default_device = "nes_gamepad"},
@@ -93,7 +98,7 @@ inline constexpr auto kNESManifest = make_manifest(
 
 inline constexpr auto kFCManifest = make_manifest(
     // Chips
-    Slot<RICOH_2A03>{.base_addr = 0x0000, .label = "Ricoh 2A03"},
+    Slot<chip::RICOH_2A03>{.base_addr = 0x0000, .label = "Ricoh 2A03"},
     Slot<PPU>{.base_addr = 0x2000, .label = "Ricoh 2C02 PPU"},
     // Ports
     Slot<PortControllerNes>{.name = "Controller I (hardwired)",              .port_number = 1, .default_device = "nes_gamepad"},
@@ -111,7 +116,7 @@ struct NESBoard : Board<NESBusSpec> {
     ComponentTuple components_;
 
     // Chip aliases (ports are at indices 2+ but managed by the port framework)
-    RICOH_2A03& cpu = std::get<0>(components_);
+    chip::RICOH_2A03& cpu = std::get<0>(components_);
     PPU&        ppu = std::get<1>(components_);
 
     NESBoard() : Board(kNESManifest) {}
@@ -207,7 +212,7 @@ private:
     // Audio thread separation — when active, synthesis runs off the emu thread.
     // In single-threaded mode both are null/stopped and the legacy path applies.
     AudioThread audio_thread_;
-    std::unique_ptr<NesApuSynthEngine> apu_synth_engine_;
+    std::unique_ptr<chip::NesApuSynthEngine> apu_synth_engine_;
     
     // Timing
     double residual_time_;

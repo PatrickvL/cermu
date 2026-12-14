@@ -29,7 +29,7 @@
 #include <vector>
 
 // Atari 2600 default bus state — derived from MOS6507 CPU.
-#define ATARI2600_BUS_DEFAULT_STATE (MOS6507::default_bus_state())
+#define ATARI2600_BUS_DEFAULT_STATE (chip::MOS6507::default_bus_state())
 
 
 // =============================================================================
@@ -72,9 +72,9 @@ private:
 
 inline constexpr auto kAtari2600Manifest = make_manifest(
     // Chips
-    Slot<MOS6507>{.label = "MOS 6507"},
-    Slot<tia_t>{.base_addr = 0x0000, .addr_mask = 0x0080, .label = "TIA"},
-    Slot<pia6532_t>{.base_addr = 0x0080, .addr_mask = 0x0080, .label = "PIA 6532"},
+    Slot<chip::MOS6507>{.label = "MOS 6507"},
+    Slot<chip::tia_t>{.base_addr = 0x0000, .addr_mask = 0x0080, .label = "TIA"},
+    Slot<chip::pia6532_t>{.base_addr = 0x0080, .addr_mask = 0x0080, .label = "PIA 6532"},
     Slot<Atari2600CartChip>{.base_addr = 0x1000, .label = "Cartridge"},
     // Ports
     Slot<PortControlDB9>{.name = "Left Controller", .port_number = 1, .default_device = "joystick"},
@@ -122,9 +122,9 @@ struct Atari2600Board : Board<Atari2600BusSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    MOS6507&           cpu  = std::get<0>(components_);
-    tia_t&             tia  = std::get<1>(components_);
-    pia6532_t&         riot = std::get<2>(components_);
+    chip::MOS6507&           cpu  = std::get<0>(components_);
+    chip::tia_t&             tia  = std::get<1>(components_);
+    chip::pia6532_t&         riot = std::get<2>(components_);
     Atari2600CartChip& cart = std::get<3>(components_);
 
     // Port aliases

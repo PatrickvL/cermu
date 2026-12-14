@@ -13,6 +13,7 @@
 #include "chip/video/bbc_vidproc/bbc_vidproc.hpp"
 #include "core/chip_layout.hpp"
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 ChipLayout* bbc_vidproc_t::create_chip_layout() const {
@@ -70,3 +71,4 @@ std::vector<PinSignalState> bbc_vidproc_t::get_layout_pin_states(ChipLayout& /*l
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

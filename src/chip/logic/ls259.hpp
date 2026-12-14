@@ -37,6 +37,7 @@
     FLD(Q_OUTPUTS, Q6, 6:6, "Q6 output", Flag, 0, 0)                          \
     FLD(Q_OUTPUTS, Q7, 7:7, "Q7 output", Flag, 0, 0)
 
+namespace chip::inline logic {
 namespace ls259 { namespace reg {
 LS259_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
 } } // namespace ls259::reg
@@ -97,3 +98,4 @@ private:
     }
 #endif
 };
+} // namespace chip::logic

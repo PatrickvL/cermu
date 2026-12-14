@@ -23,6 +23,7 @@
 
 #include "chip/cpu/z80/z80.hpp"
 
+namespace chip::inline cpu {
 namespace z80 {
 
 inline constexpr Z80Traits SharpSM83Traits = {
@@ -40,3 +41,4 @@ using SharpSM83 = z80_t<SharpSM83Traits>;
 } // namespace z80
 
 using SharpSM83 = z80::SharpSM83;
+} // namespace chip::cpu

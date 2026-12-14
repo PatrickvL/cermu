@@ -140,9 +140,9 @@ static const HostKeyBinding vic20_host_bindings[] = {
     { SDLK_CARET,     UKEY_POUND_SIGN    },
 };
 
-const keyboard_matrix_config_t vic20_keyboard_config = {
-    .model = KEYBOARD_MODEL_VIC20,
-    .scan_chip = KEYBOARD_SCAN_VIA,
+const chip::keyboard_matrix_config_t vic20_keyboard_config = {
+    .model = chip::KEYBOARD_MODEL_VIC20,
+    .scan_chip = chip::KEYBOARD_SCAN_VIA,
     .rows = VIC20_KEYBOARD_ROWS,
     .cols = VIC20_KEYBOARD_COLS,
     .description = "VIC-20 8x8 keyboard matrix",

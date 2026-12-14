@@ -20,6 +20,7 @@
 // Debug field registration
 // ============================================================================
 
+namespace chip::inline io {
 #ifdef CERMU_HAS_CHIP_DEBUG
 void i8255_t::register_debug_fields() {
     using S = const i8255_t;
@@ -139,3 +140,4 @@ std::vector<PinSignalState> i8255_t::get_layout_pin_states(ChipLayout& layout) {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::io

@@ -9,6 +9,7 @@
 #ifdef CERMU_HAS_GUI
 #include "core/chip_layout.hpp"
 
+namespace chip::inline logic {
 // 74LS138 — 3-to-8 line decoder/demultiplexer — DIP-16
 // Pinout from TI SN74LS138 datasheet
 ChipLayout* LS138::create_chip_layout() const {
@@ -32,6 +33,9 @@ ChipLayout* LS138::create_chip_layout() const {
 std::vector<PinSignalState> LS138::get_layout_pin_states(ChipLayout& /*layout*/) {
     return {};
 }
+} // namespace chip::logic
 #endif
 
+namespace chip::inline logic {
 LS138::~LS138() = default;
+} // namespace chip::logic

@@ -15,6 +15,7 @@
 // Helpers
 // ============================================================================
 
+namespace chip::inline memory {
 const char* MemoryChipBase::type_label(MemoryType t) {
     switch (t) {
         case RAM:   return "DRAM";
@@ -354,6 +355,7 @@ void MemoryChipBase::register_debug_fields() {
                 base_address_, 256);
 }
 #endif // CERMU_HAS_CHIP_DEBUG
+} // namespace chip::memory
 
 // ============================================================================
 // Slot factories — used by Board::create_chips()
@@ -364,6 +366,7 @@ void MemoryChipBase::register_debug_fields() {
 #include "chip/memory/ram_chip.hpp"
 #include "chip/memory/rom_chip.hpp"
 
+namespace chip::inline memory {
 ChipBase* RAMChip::create_from_slot(const ChipSlot& slot,
                                      const bus_state_t* system_bus,
                                      uint8_t* buffer) {
@@ -386,3 +389,4 @@ ChipBase* ROMChip::create_from_slot(const ChipSlot& slot,
 
 REGISTER_CHIP("RAM", &RAMChip::create_from_slot)
 REGISTER_CHIP("ROM", &ROMChip::create_from_slot)
+} // namespace chip::memory

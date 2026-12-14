@@ -32,6 +32,7 @@
 // Chip layout and signal mapping
 // ============================================================================
 
+namespace chip::inline video {
 #ifdef CERMU_HAS_GUI
 
 // ── TMS9918/A / TMS9928A / TMS9929/A — 40-pin DIP ─────────────────────────
@@ -203,3 +204,4 @@ template ChipLayout* tms9918::tms9918_t<tms9918::SEGA_315_5246Traits>::create_ch
 template std::vector<PinSignalState> tms9918::tms9918_t<tms9918::SEGA_315_5246Traits>::get_layout_pin_states(ChipLayout&);
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::video

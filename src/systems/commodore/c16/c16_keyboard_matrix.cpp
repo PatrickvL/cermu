@@ -142,9 +142,9 @@ static const HostKeyBinding c16_host_bindings[] = {
     { SDLK_CARET,     UKEY_POUND_SIGN    },
 };
 
-const keyboard_matrix_config_t c16_keyboard_config = {
-    .model = KEYBOARD_MODEL_PLUS4_C16,
-    .scan_chip = KEYBOARD_SCAN_TED,
+const chip::keyboard_matrix_config_t c16_keyboard_config = {
+    .model = chip::KEYBOARD_MODEL_PLUS4_C16,
+    .scan_chip = chip::KEYBOARD_SCAN_TED,
     .rows = C16_KEYBOARD_ROWS,
     .cols = C16_KEYBOARD_COLS,
     .description = "C16/Plus4 8x8 keyboard matrix (TED 7360)",

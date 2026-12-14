@@ -10,7 +10,7 @@
 #include <cstring>
 #include <cstdio>
 
-using namespace fam6845::reg;
+using namespace chip::fam6845::reg;
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -117,7 +117,7 @@ static SystemDescriptor bbc_descriptor = {
     nullptr,  // supported_formats — simple probe for now
     create_bbc_hardware_traits(),
     bbc_probe_file,
-    "Acorn", 1981, fam65xx::MOS6502Traits.display_name, SystemType::Home
+    "Acorn", 1981, chip::fam65xx::MOS6502Traits.display_name, SystemType::Home
 };
 
 REGISTER_SYSTEM(bbc_descriptor, []() {
@@ -228,7 +228,7 @@ bool BBCMicroSystem::initialize() {
 
     // Wire SN76489 to audio thread — PSG is clocked at CRTC rate (1 MHz),
     // CPU runs at 2 MHz → 2 CPU cycles per PSG tick.
-    psg_adapter_ = std::make_unique<WriteOnlySynthAdapter<sn76489_t>>(&board_.psg, 2);
+    psg_adapter_ = std::make_unique<WriteOnlySynthAdapter<chip::sn76489_t>>(&board_.psg, 2);
     audio_thread_.register_engine(psg_adapter_.get());
     audio_thread_.start();
 
@@ -343,7 +343,7 @@ void BBCMicroSystem::tick() {
     }
 
     // ---- CPU PHI2 — address/R#W valid on bus ----
-    s = board_.m6502.tick<MOS6502::Phase::PHI2>(s);
+    s = board_.m6502.tick<chip::MOS6502::Phase::PHI2>(s);
 
     // ---- Address decode + flat-mem service + MMIO self-dispatch ----
     s = bus_.resolve(s);
@@ -377,7 +377,7 @@ void BBCMicroSystem::tick() {
     board_.m6502.sample_nmi_pin(s);
 
     // ---- CPU PHI1 ----
-    s = board_.m6502.tick<MOS6502::Phase::PHI1>(s);
+    s = board_.m6502.tick<chip::MOS6502::Phase::PHI1>(s);
 
     BUS_SET_BIT(s, BUS_RW_BIT);
     pins_ = s;
@@ -423,7 +423,7 @@ void BBCMicroSystem::configure_bus_memory_map() {
 }
 
 void BBCMicroSystem::update_paged_rom() {
-    board_.select_bank_at(bus_, 0, kBBCMicroManifest.find<ROMChip>(),
+    board_.select_bank_at(bus_, 0, kBBCMicroManifest.find<chip::ROMChip>(),
                            rom_select_ & 0x0F, 0x80);
 }
 

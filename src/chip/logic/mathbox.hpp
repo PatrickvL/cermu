@@ -23,6 +23,7 @@
 #include <cstdint>
 #include <cstring>
 
+namespace chip::inline logic {
 class MathBox : public LogicChipBase {
 public:
     MathBox()
@@ -298,3 +299,4 @@ private:
     int16_t result_ = 0;       // Last computation result
     int16_t reg_[16] = {};     // 16 working registers
 };
+} // namespace chip::logic

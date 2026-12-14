@@ -2,7 +2,8 @@
 
 #include "chip/memory/memory_chip_base.hpp"
 
-struct ChipSlot;  // Forward declaration for factory
+struct ChipSlot;
+namespace chip::inline memory {
 
 // ============================================================================
 // ROMChip — read-only memory (ROM, PROM, EPROM)
@@ -27,3 +28,4 @@ public:
                                       const bus_state_t* system_bus,
                                       uint8_t* buffer);
 };
+} // namespace chip::memory

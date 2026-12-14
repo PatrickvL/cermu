@@ -17,5 +17,5 @@
 
 // Pre-built configuration struct for commodore_keyboard_t::init()
 // Contains KeyMatrixEntry entries and character overrides.
-extern const keyboard_matrix_config_t c64_keyboard_config;
+extern const chip::keyboard_matrix_config_t c64_keyboard_config;
 

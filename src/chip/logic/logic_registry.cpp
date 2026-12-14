@@ -15,8 +15,10 @@
 #include "chip/logic/ls259.hpp"
 #include "chip/logic/pla.hpp"
 
+namespace chip::inline logic {
 REGISTER_CHIP_TYPE("74LS138", LS138)
 REGISTER_CHIP_TYPE("74LS139", LS139)
 REGISTER_CHIP_TYPE("74LS175", LS175)
 REGISTER_CHIP_TYPE("74LS259", LS259)
 REGISTER_CHIP_TYPE("906114-01", PLA906114)
+} // namespace chip::logic

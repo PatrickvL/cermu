@@ -4,6 +4,7 @@
 #include "core/chip_layout.hpp"
 #include "core/pin_macros.hpp"
 
+namespace chip::inline memory {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -47,3 +48,4 @@ std::vector<PinSignalState> ER2055::get_layout_pin_states(ChipLayout& layout) {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::memory

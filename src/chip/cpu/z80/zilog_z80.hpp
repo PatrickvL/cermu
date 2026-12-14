@@ -12,6 +12,7 @@
 
 #include "chip/cpu/z80/z80.hpp"
 
+namespace chip::inline cpu {
 namespace z80 {
 
 inline constexpr Z80Traits ZilogZ80Traits = {
@@ -29,3 +30,4 @@ using ZilogZ80 = z80_t<ZilogZ80Traits>;
 } // namespace z80
 
 using ZilogZ80 = z80::ZilogZ80;
+} // namespace chip::cpu

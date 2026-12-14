@@ -197,7 +197,7 @@ static uint16_t find_free_screen_base(uint16_t load_addr, uint32_t payload_size,
 static void configure_vic_screen_base(C64System* c64, uint16_t screen_addr) {
     if (!c64) return;
 
-    vicii_base_t& vicii = c64->board_.vicii;
+    chip::vicii_base_t& vicii = c64->board_.vicii;
     uint8_t bank = static_cast<uint8_t>(screen_addr >> 14);       // 0–3
     uint16_t bank_base = static_cast<uint16_t>(bank) * 0x4000;
     uint16_t offset    = screen_addr - bank_base;
@@ -536,12 +536,12 @@ void c64_apply_sid_load(C64System* c64, const sid_header_t* sid,
 
     // ---- Step 2: Set SID revision from metadata (v2+ flags) ----
     if (sid->version >= 2 && sid->sid_model != SID_MODEL_UNKNOWN) {
-        sid_revision_t rev = (sid->sid_model == SID_MODEL_8580)
-                             ? SID_REVISION_8580_R5
-                             : SID_REVISION_6581_R4AR;
+        chip::sid_revision_t rev = (sid->sid_model == SID_MODEL_8580)
+                             ? chip::SID_REVISION_8580_R5
+                             : chip::SID_REVISION_6581_R4AR;
         c64->board_.sid.set_revision(rev);
         log_info("C64: SID revision set to %s (from SID file flags)\n",
-               rev == SID_REVISION_8580_R5 ? "MOS 8580" : "MOS 6581");
+               rev == chip::SID_REVISION_8580_R5 ? "MOS 8580" : "MOS 6581");
     }
 
     // ---- Step 3: Determine playback timer period ----

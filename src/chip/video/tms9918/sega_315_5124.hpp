@@ -12,6 +12,7 @@
 
 #include "chip/video/tms9918/tms9918.hpp"
 
+namespace chip::inline video {
 namespace tms9918 {
 
 inline constexpr VDPTraits SEGA_315_5124Traits = {
@@ -36,3 +37,4 @@ using SEGA_315_5124 = tms9918_t<SEGA_315_5124Traits>;
 } // namespace tms9918
 
 using SEGA_315_5124 = tms9918::SEGA_315_5124;
+} // namespace chip::video

@@ -22,6 +22,7 @@
 // STRING TABLES
 // ============================================================================
 
+namespace chip::inline cpu {
 static const char* r_names[8]    = { "B", "C", "D", "E", "H", "L", "(HL)", "A" };
 static const char* rp_names[4]   = { "BC", "DE", "HL", "SP" };
 static const char* rp2_names[4]  = { "BC", "DE", "HL", "AF" };
@@ -703,3 +704,4 @@ int z80_instruction_length(const uint8_t* memory) {
 
     return offset + extra;
 }
+} // namespace chip::cpu

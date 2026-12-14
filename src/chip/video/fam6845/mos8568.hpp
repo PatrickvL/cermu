@@ -7,6 +7,7 @@
 
 #include "chip/video/fam6845/crtc_common.hpp"
 
+namespace chip::inline video {
 inline constexpr CRTCTraits MOS8568_traits = {
     .chip_name          = "MOS 8568 DVDC",
     .chip_id            = "MOS8568",
@@ -28,3 +29,4 @@ inline constexpr CRTCTraits MOS8568_traits = {
 };
 
 using mos8568_t = crtc_t<MOS8568_traits>;
+} // namespace chip::video

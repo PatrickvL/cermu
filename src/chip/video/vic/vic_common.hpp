@@ -8,6 +8,7 @@
 #include "core/system_lines.hpp"
 
 struct AudioPort;
+namespace chip::inline video {
 
 // ============================================================================
 // VIC 6560/6561 REGISTER TABLE — single source of truth
@@ -387,3 +388,4 @@ struct vic_t : public vic_base_t {
         init_base(Traits);
     }
 };
+} // namespace chip::video

@@ -61,15 +61,15 @@ template<> struct VZVariantTraits<VZVariant::VZ300> {
 // VZ default bus state
 // ============================================================================
 
-#define VZ_BUS_DEFAULT_STATE (ZilogZ80A::default_bus_state())
+#define VZ_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
 inline constexpr auto kVZ200Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "BASIC ROM", .rom = {"vz200.rom|BASIC.ROM|laser200.rom"}},
-    Slot<RAMChip>{.base_addr = 0x7000, .size_bytes = 0x0800, .label = "Video RAM"},
-    Slot<RAMChip>{.base_addr = 0x7800, .size_bytes = 0x4000, .label = "User RAM"},
-    Slot<mc6847_t>{.base_addr = 0x0000, .label = "MC6847 VDG"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "BASIC ROM", .rom = {"vz200.rom|BASIC.ROM|laser200.rom"}},
+    Slot<chip::RAMChip>{.base_addr = 0x7000, .size_bytes = 0x0800, .label = "Video RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x7800, .size_bytes = 0x4000, .label = "User RAM"},
+    Slot<chip::mc6847_t>{.base_addr = 0x0000, .label = "MC6847 VDG"},
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port", .port_number = 1, .default_device = "joystick"},
     Slot<PortCassette>{.name = "Cassette Port"},
@@ -78,11 +78,11 @@ inline constexpr auto kVZ200Manifest = make_manifest(
 
 inline constexpr auto kVZ300Manifest = make_manifest(
     // Chips
-    Slot<ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
-    Slot<ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "BASIC ROM", .rom = {"vz300.rom|BASIC.ROM|laser310.rom"}},
-    Slot<RAMChip>{.base_addr = 0x7000, .size_bytes = 0x0800, .label = "Video RAM"},
-    Slot<RAMChip>{.base_addr = 0x7800, .size_bytes = 0x4000, .label = "User RAM"},
-    Slot<mc6847_t>{.base_addr = 0x0000, .label = "MC6847 VDG"},
+    Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
+    Slot<chip::ROMChip>{.base_addr = 0x0000, .size_bytes = 0x4000, .label = "BASIC ROM", .rom = {"vz300.rom|BASIC.ROM|laser310.rom"}},
+    Slot<chip::RAMChip>{.base_addr = 0x7000, .size_bytes = 0x0800, .label = "Video RAM"},
+    Slot<chip::RAMChip>{.base_addr = 0x7800, .size_bytes = 0x4000, .label = "User RAM"},
+    Slot<chip::mc6847_t>{.base_addr = 0x0000, .label = "MC6847 VDG"},
     // Ports
     Slot<PortControlDB9>{.name = "Joystick Port", .port_number = 1, .default_device = "joystick"},
     Slot<PortCassette>{.name = "Cassette Port"},
@@ -110,11 +110,11 @@ struct VZBoard : Board<BSpec> {
     ComponentTuple components_;
 
     // Chip aliases
-    ZilogZ80A& z80  = std::get<0>(components_);
-    ROMChip&   rom  = std::get<1>(components_);
-    RAMChip&   vram = std::get<2>(components_);
-    RAMChip&   ram  = std::get<3>(components_);
-    mc6847_t&  vdg  = std::get<4>(components_);
+    chip::ZilogZ80A& z80  = std::get<0>(components_);
+    chip::ROMChip&   rom  = std::get<1>(components_);
+    chip::RAMChip&   vram = std::get<2>(components_);
+    chip::RAMChip&   ram  = std::get<3>(components_);
+    chip::mc6847_t&  vdg  = std::get<4>(components_);
 
     // Port aliases
     PortControlDB9&     joy_port      = std::get<5>(components_);

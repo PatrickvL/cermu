@@ -19,6 +19,7 @@
 // PRIMARY TEMPLATE — generic DIP-40 fallback
 // ============================================================================
 
+namespace chip::inline cpu {
 /// Per-CPU headers override this via explicit specialization.
 /// CPUs without a custom layout get a generic DIP-40 package with the
 /// vendor and chip-id strings from their traits.
@@ -28,5 +29,6 @@ inline ChipLayout create_cpu_pin_layout() {
 
   return layout;
 }
+} // namespace chip::cpu
 
 #endif // CERMU_HAS_GUI

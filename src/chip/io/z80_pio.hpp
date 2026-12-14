@@ -47,6 +47,7 @@
     REG(0x08, PORT_A_IMASK, "Port A interrupt mask")   \
     REG(0x09, PORT_B_IMASK, "Port B interrupt mask")
 
+namespace chip::inline io {
 namespace z80_pio::reg {
     Z80_PIO_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
     constexpr uint8_t REG_COUNT = 10;
@@ -316,3 +317,4 @@ private:
     void register_debug_fields();
 #endif
 };
+} // namespace chip::io

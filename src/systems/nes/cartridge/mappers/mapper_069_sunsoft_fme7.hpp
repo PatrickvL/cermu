@@ -45,7 +45,7 @@ private:
     uint16_t irq_counter_ = 0;
 
     // Sunsoft 5B expansion audio — YM2149-compatible PSG
-    YM2149 psg_;
+    chip::YM2149 psg_;
     uint16_t psg_divider_ = 0;  // CPU→PSG clock divider
 
 public:

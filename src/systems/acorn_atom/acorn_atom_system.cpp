@@ -20,7 +20,7 @@ static SystemDescriptor atom_descriptor = {
     "Acorn Atom — MOS 6502 @ 1MHz, MC6847 VDG, 2KB–12KB RAM (1980)",
     "acorn_atom", {"Atom", "AcornAtom"},
     nullptr, {}, nullptr,
-    "Acorn", 1980, fam65xx::MOS6502Traits.display_name, SystemType::Home
+    "Acorn", 1980, chip::fam65xx::MOS6502Traits.display_name, SystemType::Home
 };
 
 // ============================================================================
@@ -117,7 +117,7 @@ void AcornAtomSystem::tick() {
     }
 
     // ---- CPU PHI2 — address/R#W valid on bus ----
-    pins_ = board_.cpu.tick<MOS6502::Phase::PHI2>(pins_);
+    pins_ = board_.cpu.tick<chip::MOS6502::Phase::PHI2>(pins_);
 
     // ---- Address decode + flat-mem service + MMIO self-dispatch ----
     pins_ = bus_.resolve(pins_);
@@ -126,7 +126,7 @@ void AcornAtomSystem::tick() {
     pins_ = board_.via.tick(pins_);
 
     // ---- CPU PHI1 ----
-    pins_ = board_.cpu.tick<MOS6502::Phase::PHI1>(pins_);
+    pins_ = board_.cpu.tick<chip::MOS6502::Phase::PHI1>(pins_);
 
     // Re-assert deasserted control lines for next cycle
     BUS_SET_BIT(pins_, BUS_RW_BIT);
@@ -221,7 +221,7 @@ void AcornAtomSystem::configure_bus_memory_map() {
     // Trim RAM to configured size BEFORE apply() — effective_size limits
     // Phase 1 page mapping.  MMIO sub-tables on pages beyond the effective
     // range automatically capture kNoChipSelected as their base chip.
-    board_.set_effective_size(board_.find_index<RAMChip>(),
+    board_.set_effective_size(board_.find_index<chip::RAMChip>(),
                               ram_size_kb_ * 1024);
     board_.apply(bus_);
 }

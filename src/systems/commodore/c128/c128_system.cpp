@@ -18,9 +18,9 @@
 #include <cstdio>
 
 // Forward declarations
-static KeyboardMapper* create_c128_keyboard_mapper(commodore_keyboard_t* keyboard);
+static KeyboardMapper* create_c128_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
 // C64 mapper factory — defined in c64_system.cpp, used for C64 compatibility mode
-extern KeyboardMapper* create_c64_keyboard_mapper(commodore_keyboard_t* keyboard);
+extern KeyboardMapper* create_c64_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
 #endif
@@ -165,9 +165,9 @@ bool C128System::apply_configuration() {
     // Apply SID revision from custom settings
     auto sid_it = config_.custom_settings.find("sid_revision");
     if (sid_it != config_.custom_settings.end() && system_ready_) {
-        sid_revision_t rev = SID_REVISION_6581_R4AR;
+        chip::sid_revision_t rev = chip::SID_REVISION_6581_R4AR;
         if (sid_it->second == "MOS 8580")
-            rev = SID_REVISION_8580_R5;
+            rev = chip::SID_REVISION_8580_R5;
         board_.sid.set_revision(rev);
     }
 
@@ -246,7 +246,7 @@ bool C128System::initialize() {
     register_board(&board_);
 
     // Bus pull-up defaults — same as C64 (BA, CNT, FLAG, data lines)
-    default_state_ = CSG8502::default_bus_state()
+    default_state_ = chip::CSG8502::default_bus_state()
                    | BUS_BIT(BUS_BA_BIT) | BUS_BIT(BUS_CNT_BIT)
                    | BUS_BIT(BUS_FLAG_BIT) | BUS_DATA_MASK;
     pins_ = default_state_;
@@ -271,7 +271,7 @@ bool C128System::initialize() {
     auto& cia1    = board_.cia1;
     auto& cia2    = board_.cia2;
 
-    vic_iie.init(vicii_base_t::memory_bank_change);
+    vic_iie.init(chip::vicii_base_t::memory_bank_change);
     vic_iie.colorram = &board_.colorram;
 
     // VIC-IIe memory read callback — routes through MemoryBus viewer 1
@@ -288,7 +288,7 @@ bool C128System::initialize() {
     // CIA2 Port A → VIC-IIe bank selection
     cia2.port_a_change_callback = [](void* ctx, uint8_t value) {
         auto* sys = static_cast<C128System*>(ctx);
-        vicii_base_t::memory_bank_change(&sys->board_.vic_iie, value & 0x03);
+        chip::vicii_base_t::memory_bank_change(&sys->board_.vic_iie, value & 0x03);
     };
     cia2.port_a_callback_context = this;
 
@@ -349,7 +349,7 @@ bool C128System::initialize() {
     active_cpu_ = &board_.z80;
 
     // Set initial VIC-IIe bank from CIA2 PA (defaults to bank 0 = $0000-$3FFF)
-    vicii_base_t::memory_bank_change(&vic_iie, cia2.port_a_value & 0x03);
+    chip::vicii_base_t::memory_bank_change(&vic_iie, cia2.port_a_value & 0x03);
 
     // Video output — VIC-IIe drives composite video (primary, 40-col)
     video_port_ = std::make_unique<CompositeVideoPort>();
@@ -357,8 +357,8 @@ bool C128System::initialize() {
 
     // Compute back porch for signal→framebuffer reconstruction.
     // Back porch = distance from HSync falling edge to first visible pixel.
-    const uint16_t ppl = MOS8566_traits.cycles_per_line * 8;
-    const int back_porch = (int(MOS8566_traits.first_visible_x_coord) - int(MOS8566_traits.hsync_end) + ppl) % ppl;
+    const uint16_t ppl = chip::MOS8566_traits.cycles_per_line * 8;
+    const int back_porch = (int(chip::MOS8566_traits.first_visible_x_coord) - int(chip::MOS8566_traits.hsync_end) + ppl) % ppl;
     video_port_->bind_display(nullptr, nullptr,
                               c128_constants::VIC_DISPLAY_WIDTH_PAL, back_porch);
     video_port_->bind_frame_output(&last_frame_data_);
@@ -375,7 +375,7 @@ bool C128System::initialize() {
     //
     // Values from the KERNAL init table at $CE0C (PAL, 80-col text mode).
     {
-        using namespace fam6845::reg;
+        using namespace chip::fam6845::reg;
         auto& r = vdc.regs_;
         r[R0_HTOTAL]        = 126;  //  127 character clocks per line
         r[R1_HDISPLAYED]    =  80;  //   80 visible characters
@@ -451,7 +451,7 @@ bool C128System::initialize() {
     // scanline-map arithmetic wraps correctly, mapping each HSync event
     // back to its own line's start position rather than the next line's.
     {
-        using namespace fam6845::reg;
+        using namespace chip::fam6845::reg;
         const int ppc = 8;  // pixels per VDC character
         uint8_t hsw = vdc.regs_[R3_SYNC_WIDTHS] & 0x0F;
         if (hsw == 0) hsw = 16;
@@ -473,7 +473,7 @@ bool C128System::initialize() {
     rebind_active_video_output();
 
     // ── Keyboard matrix ──────────────────────────────────────────────
-    keyboard_ = new commodore_keyboard_t();
+    keyboard_ = new chip::commodore_keyboard_t();
     if (!keyboard_->init(&c128_keyboard_config)) {
         log_info("C128: ERROR — Failed to create keyboard\n");
         delete keyboard_;
@@ -547,7 +547,7 @@ void C128System::reset() {
     update_bank_config();
 
     // Re-sync VIC-IIe bank from CIA2 PA
-    vicii_base_t::memory_bank_change(&board_.vic_iie, board_.cia2.port_a_value & 0x03);
+    chip::vicii_base_t::memory_bank_change(&board_.vic_iie, board_.cia2.port_a_value & 0x03);
 
     // Sync 40/80 UI toggle with the MMU latch (survives reset — matches
     // real hardware where the 40/80 DISPLAY key is a physical switch).
@@ -655,7 +655,7 @@ void C128System::tick_impl() {
             BUS_CLR_BIT(s, BUS_RDY_BIT);
 
         // CPU PHI2 — instruction execution
-        s = cpu.tick<CSG8502::Phase::PHI2>(s);
+        s = cpu.tick<chip::CSG8502::Phase::PHI2>(s);
 
         // Address decode + buffer service + MMIO self-dispatch
         const uint16_t addr = BUS_GET_ADDR(s);
@@ -727,12 +727,12 @@ void C128System::tick_impl() {
 
     // ── 8502-only: CPU PHI1 + R/W restore ────────────────────────────
     if constexpr (Mode == CPUMode::MODE_8502) {
-        s = cpu.tick<CSG8502::Phase::PHI1>(s);
+        s = cpu.tick<chip::CSG8502::Phase::PHI1>(s);
         BUS_SET_BIT(s, BUS_RW_BIT);
 
         // KERNAL serial trap check — intercept IEC bus routines at instruction boundaries
         if (serial_traps_enabled_ && cpu.opdone()) {
-            uint16_t pc = cpu.get(reg::PC);
+            uint16_t pc = cpu.get(chip::reg::PC);
             if (c64_mode_) {
                 if (pc >= 0xED00 && pc < 0xEF00)
                     check_serial_traps(pc);
@@ -861,13 +861,13 @@ commodore_load_context_t C128System::build_load_context() {
     commodore_load_context_t ctx = {};
     ctx.system_name     = "C128";
     ctx.write_byte      = [](void* c, uint16_t a, uint8_t v) {
-        static_cast<RAMChip*>(c)->data()[a] = v;
+        static_cast<chip::RAMChip*>(c)->data()[a] = v;
     };
     ctx.write_block     = [](void* c, uint16_t a, const uint8_t* d, size_t n) {
-        memcpy(&static_cast<RAMChip*>(c)->data()[a], d, n);
+        memcpy(&static_cast<chip::RAMChip*>(c)->data()[a], d, n);
     };
     ctx.mem_read        = [](void* c, uint16_t a) -> uint8_t {
-        return static_cast<RAMChip*>(c)->data()[a];
+        return static_cast<chip::RAMChip*>(c)->data()[a];
     };
     ctx.mem_ctx         = &board_.main_ram;
     ctx.basic_params    = &COMMODORE_BASIC_C64;  // BASIC 7.0 shares V2 tokens for SYS
@@ -969,11 +969,11 @@ void C128System::init_io_dispatch() {
     using PT = PackingTraits<C128BusSpec>;
 
     // Register legacy MMIO handlers (for debug peek/poke)
-    (void)bus_.register_handler({&board_.vic_iie,  vicii_base_t::registers_read,  vicii_base_t::registers_write});
-    (void)bus_.register_handler({&board_.sid,      mos6581_t::registers_read,     mos6581_t::registers_write});
-    (void)bus_.register_handler({&board_.colorram, MOS2114::bus_read,             MOS2114::bus_write});
-    (void)bus_.register_handler({&board_.cia1,     mos6526_t::registers_read,     mos6526_t::registers_write});
-    (void)bus_.register_handler({&board_.cia2,     mos6526_t::registers_read,     mos6526_t::registers_write});
+    (void)bus_.register_handler({&board_.vic_iie,  chip::vicii_base_t::registers_read,  chip::vicii_base_t::registers_write});
+    (void)bus_.register_handler({&board_.sid,      chip::mos6581_t::registers_read,     chip::mos6581_t::registers_write});
+    (void)bus_.register_handler({&board_.colorram, chip::MOS2114::bus_read,             chip::MOS2114::bus_write});
+    (void)bus_.register_handler({&board_.cia1,     chip::mos6526_t::registers_read,     chip::mos6526_t::registers_write});
+    (void)bus_.register_handler({&board_.cia2,     chip::mos6526_t::registers_read,     chip::mos6526_t::registers_write});
 
     // Create indexed sub-table for I/O page ($D000-$DFFF)
     // 4 bits → 16 entries, extracted from address bits 11-8
@@ -1166,7 +1166,7 @@ void C128System::generate_bank_snapshots() {
             // $8000-$BFFF: mid-hi ROM select (CR bits 3-2)
             {
                 ChipId rd = ramRd;
-                if (mid_hi_sel == mos8722::cr::ROM_DEFAULT) rd = kBasicHi;
+                if (mid_hi_sel == chip::mos8722::cr::ROM_DEFAULT) rd = kBasicHi;
                 // sel 1/2 = internal/external function ROM (not yet implemented → RAM)
                 for (size_t p = 8; p < 12; ++p)
                     bus_.set_page(kViewerCpu, p, rd, ramWr);
@@ -1176,11 +1176,11 @@ void C128System::generate_bank_snapshots() {
             {
                 auto [rd, wr] = ram_for_page(0xC);
                 bus_.set_page(kViewerCpu, 0xC,
-                    (high_sel == mos8722::cr::ROM_DEFAULT) ? kEditor : rd, wr);
+                    (high_sel == chip::mos8722::cr::ROM_DEFAULT) ? kEditor : rd, wr);
             }
 
             // $D000-$DFFF: I/O / char ROM / RAM (CR bits 5-4 + bit 0)
-            if (high_sel == mos8722::cr::ROM_RAM) {
+            if (high_sel == chip::mos8722::cr::ROM_RAM) {
                 auto [rd, wr] = ram_for_page(0xD);
                 bus_.set_page(kViewerCpu, 0xD, rd, wr);
             } else if (io_visible) {
@@ -1194,7 +1194,7 @@ void C128System::generate_bank_snapshots() {
             for (size_t p = 0xE; p <= 0xF; ++p) {
                 auto [rd, wr] = ram_for_page(p);
                 bus_.set_page(kViewerCpu, p,
-                    (high_sel == mos8722::cr::ROM_DEFAULT) ? kKernal : rd, wr);
+                    (high_sel == chip::mos8722::cr::ROM_DEFAULT) ? kKernal : rd, wr);
             }
 
             bus_.save_snapshot(kViewerCpu, c128_cpu_snapshots_[mode]);
@@ -1595,7 +1595,7 @@ void C128System::rebind_active_video_output() {
             video_port_->bind_frame_output(nullptr);
         if (vdc_video_port_)
             vdc_video_port_->bind_frame_output(&last_frame_data_);
-        palette_.set(fam6845::RGBI_PALETTE, 16);
+        palette_.set(chip::fam6845::RGBI_PALETTE, 16);
     } else {
         // 40-col: VIC-IIe composite (key released = 40-column mode)
         if (vdc_video_port_)
@@ -1610,7 +1610,7 @@ void C128System::rebind_active_video_output() {
 // Keyboard mapper factory
 // ============================================================================
 
-static KeyboardMapper* create_c128_keyboard_mapper(commodore_keyboard_t* keyboard) {
+static KeyboardMapper* create_c128_keyboard_mapper(chip::commodore_keyboard_t* keyboard) {
     KeyboardMapper* mapper = new KeyboardMapper();
     mapper->set_guest_keyboard(keyboard);
     mapper->build_character_map_from_matrix(&c128_keyboard_config);
@@ -1673,13 +1673,13 @@ bool C128DCRSystem::initialize() {
     // but crtc_base_t::traits_ is a runtime pointer — swapping it makes
     // the chip behave as an 8568 for all trait-gated logic.
     auto& vdc = vdc_chip();
-    vdc.traits_ = &MOS8568_traits;
+    vdc.traits_ = &chip::MOS8568_traits;
 
     // Fix status register version bits: 8563=0x00, 8568=0x01.
-    vdc.status_register = (vdc.status_register & 0xF0) | fam6845::VDC_VERSION_8568;
+    vdc.status_register = (vdc.status_register & 0xF0) | chip::fam6845::VDC_VERSION_8568;
 
     // R28 bit 4: signal 64K DRAM type to software.
-    using namespace fam6845::reg;
+    using namespace chip::fam6845::reg;
     vdc.regs_[R28_CHARSET_BASE] = 0x30;
 
     log_info("C128DCR: VDC configured as MOS 8568 (64KB VRAM)\n");

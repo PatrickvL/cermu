@@ -14,6 +14,7 @@
 // OPERATION NAME LOOKUP TABLE
 // ============================================================================
 
+namespace chip::inline cpu {
 static const char *op_names[] = {
     // Core 6502 operations (0-56)
     "LDA", "LDX", "LDY",                      // 0-2: Load operations
@@ -211,3 +212,4 @@ int fam65xx_disassemble_vice_format(uint16_t pc, opcode_info_t entry, uint8_t op
     
     return pos;
 }
+} // namespace chip::cpu

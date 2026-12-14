@@ -9,6 +9,7 @@
 
 #include "chip/video/tms9918/tms9918.hpp"
 
+namespace chip::inline video {
 namespace tms9918 {
 
 inline constexpr VDPTraits TMS9918Traits = {
@@ -33,3 +34,4 @@ using TMS9918 = tms9918_t<TMS9918Traits>;
 } // namespace tms9918
 
 using TMS9918 = tms9918::TMS9918;
+} // namespace chip::video

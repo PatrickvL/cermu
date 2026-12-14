@@ -73,6 +73,7 @@
       FLD(TSR, BUF_EMPTY,  7:7, "Buffer empty",           Flag,  0, 0)          \
     REG(0x17, UDR,    "USART Data")
 
+namespace chip::inline io {
 namespace mk68901 {
     namespace reg {
         MK68901_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -233,3 +234,4 @@ private:
     }
 #endif
 };
+} // namespace chip::io

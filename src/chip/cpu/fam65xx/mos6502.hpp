@@ -12,6 +12,7 @@
 #include "core/system_lines.hpp"
 #endif
 
+namespace chip::inline cpu {
 namespace fam65xx {
 
 // MOS 6502 — Original NMOS with illegal opcodes
@@ -71,3 +72,4 @@ template<> inline ChipLayout create_cpu_pin_layout<fam65xx::MOS6502Traits>() {
   return create_mos6502_layout();
 }
 #endif // CERMU_HAS_GUI
+} // namespace chip::cpu

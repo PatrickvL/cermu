@@ -17,6 +17,7 @@
 // DISASSEMBLER
 // ============================================================================
 
+namespace chip::inline cpu {
 /// Disassemble one MC6809 instruction at `pc` from `memory`.
 /// Writes the mnemonic + operands into `buffer`.
 /// Returns: instruction length in bytes (1–5).
@@ -42,3 +43,4 @@ int mc6809_instruction_length(const uint8_t* memory);
 /// Returns: number of bytes written, or -1 on error.
 int mc6809_assemble(const char* text, uint16_t pc,
                     uint8_t* out, size_t out_size);
+} // namespace chip::cpu

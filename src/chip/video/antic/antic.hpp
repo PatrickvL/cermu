@@ -66,6 +66,7 @@
       FLD(NMIEN, RESET_EN,    5:5, "Reset key enable",        Flag, 0, 0)      \
     REG(0x0F, NMIRES,  "NMI reset / status (read=NMIST)")
 
+namespace chip::inline video {
 namespace antic {
     namespace reg {
         ANTIC_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -189,3 +190,4 @@ private:
     }
 #endif
 };
+} // namespace chip::video

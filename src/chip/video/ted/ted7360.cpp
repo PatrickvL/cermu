@@ -38,6 +38,7 @@
 #include <array>
 #include <cstring>
 
+namespace chip::inline video {
 using namespace ted::reg;
 
 REGISTER_CHIP_TYPE("TED7360", ted7360_t)
@@ -1660,3 +1661,4 @@ void ted7360_t::register_debug_fields() {
     // by the DECL walk (REG entries with DataKind::Color + set_palette()).
 }
 #endif // CERMU_HAS_CHIP_DEBUG
+} // namespace chip::video

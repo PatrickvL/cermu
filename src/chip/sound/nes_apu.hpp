@@ -105,6 +105,7 @@
       FLD(FRAME_CNT, MODE,     7:7, "Sequencer mode (5-step)", Flag, 0, 0)   \
       FLD(FRAME_CNT, IRQ_INH,  6:6, "IRQ inhibit",        Flag, 0, 0)
 
+namespace chip::inline sound {
 namespace nes_apu {
 namespace reg {
     NES_APU_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
@@ -1454,3 +1455,4 @@ private:
 };
 
 } // namespace nes6502_apu
+} // namespace chip::sound

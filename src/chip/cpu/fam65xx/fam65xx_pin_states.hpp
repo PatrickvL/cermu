@@ -20,6 +20,7 @@
 // CPU PIN STATE EXTRACTION WITH BUS STATE
 // ============================================================================
 
+namespace chip::inline cpu {
 template <const fam65xx::detail::CPUTraits &Traits>
 std::vector<PinSignalState> get_cpu_pin_states(fam65xx::fam65xx_t<Traits> *cpu,
                                                const ChipLayout *layout,
@@ -68,3 +69,4 @@ std::vector<PinSignalState> get_cpu_pin_states(fam65xx::fam65xx_t<Traits> *cpu,
 
   return states;
 }
+} // namespace chip::cpu

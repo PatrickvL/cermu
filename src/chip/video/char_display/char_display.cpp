@@ -1,5 +1,6 @@
 #include "chip/video/char_display/char_display.hpp"
 
+namespace chip::inline video {
 void CharDisplayGenerator::render_frame() {
     if (!vram_ || !char_rom_ || !video_out_) return;
     if (pixel_buf_.empty()) return;
@@ -49,3 +50,4 @@ void CharDisplayGenerator::drive_video_out() {
     }
     video_out_->drive({0, SyncFlag::FrameEnd});
 }
+} // namespace chip::video

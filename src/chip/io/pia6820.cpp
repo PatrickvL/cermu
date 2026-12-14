@@ -30,6 +30,7 @@
 #define IRQ1_ENABLED(cr)        ((cr) & PIA_CTRL_IRQ_ENABLE)
 #define IRQ2_ENABLED(cr)        (!IS_CA2_OUTPUT(cr) && ((cr) & PIA_CTRL_CA2_CTRL))
 
+namespace chip::inline io {
 void pia6820_t::init() {
     // Zero all registers (data, DDR, control for both ports)
     regs_.clear();
@@ -394,3 +395,4 @@ uint8_t pia6820_t::read_port_with_direction(uint8_t output_reg, uint8_t ddr,
 REGISTER_CHIP_TYPE("PIA6820", pia6820_t)
 REGISTER_CHIP_TYPE("PIA6821", pia6821_t)
 REGISTER_CHIP_TYPE("MOS6520", mos6520_t)
+} // namespace chip::io

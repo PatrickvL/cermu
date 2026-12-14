@@ -42,7 +42,7 @@ inline constexpr size_t kNumPlaModes = 32;
 
 /// Convert PLA906114 output signals to the abstract PlaOutput enum.
 /// Priority matches hardware signal routing (active-low, priority decode).
-inline PlaOutput pla_decode_output(const PLA906114& pla) {
+inline PlaOutput pla_decode_output(const chip::PLA906114& pla) {
     if (!pla.outputs().n_casram)  return PlaOutput::ram;
     if (!pla.outputs().n_basic)   return PlaOutput::basic;
     if (!pla.outputs().n_kernal)  return PlaOutput::kernal;
@@ -164,7 +164,7 @@ void generate_pla_mode_snapshots(
     std::array<ModeSnapshot<BusSpec>, kNumPlaModes>& vic_snaps,
     PlaDebugInfo* debug = nullptr)
 {
-    PLA906114 pla;
+    chip::PLA906114 pla;
 
     for (int mode = 0; mode < (int)kNumPlaModes; mode++) {
         pla.set_banking_mode((uint8_t)mode);

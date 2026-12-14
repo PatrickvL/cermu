@@ -19,6 +19,7 @@
 #include <cstdio>
 #include <memory>
 
+namespace chip::inline sound {
 #ifdef CERMU_HAS_GUI
 
 // ============================================================================
@@ -142,3 +143,4 @@ void nes6502_apu::APU::render_settings_content() {
 }
 
 #endif // CERMU_HAS_GUI
+} // namespace chip::sound

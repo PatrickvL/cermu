@@ -28,6 +28,7 @@
 #include <cstring>
 #include <vector>
 
+namespace chip::inline video {
 // Optional color attribute configuration
 struct CharDisplayColorAttr {
     const uint8_t* color_ram  = nullptr;  // per-character color bytes (may be null)
@@ -84,3 +85,4 @@ private:
     uint8_t default_bg_  = 0;
     std::vector<uint8_t> pixel_buf_;
 };
+} // namespace chip::video

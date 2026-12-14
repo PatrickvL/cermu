@@ -14,7 +14,7 @@ namespace apu_test {
 
 harness_t* create(bool verbose) {
     auto* h = new harness_t();
-    h->apu = new nes6502_apu::APU(false); // NTSC
+    h->apu = new chip::nes6502_apu::APU(false); // NTSC
     h->apu_owned = true;
     h->total_cycles = 0;
     h->pass_count = 0;
@@ -556,9 +556,9 @@ int test_pulse_duty_cycles(harness_t* h) {
     // Verify the duty TABLE constants themselves are correct
     for (int d = 0; d < 4; d++) {
         for (int s = 0; s < 8; s++) {
-            if (DUTY_TABLE[d][s] != expected[d][s]) {
+            if (chip::DUTY_TABLE[d][s] != expected[d][s]) {
                 log_info("    FAIL: DUTY_TABLE[%d][%d] = %d, expected %d\n",
-                       d, s, DUTY_TABLE[d][s], expected[d][s]);
+                       d, s, chip::DUTY_TABLE[d][s], expected[d][s]);
                 failures++;
             }
         }
@@ -769,9 +769,9 @@ int test_triangle_waveform(harness_t* h) {
         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
     };
     for (int i = 0; i < 32; i++) {
-        if (TRIANGLE_TABLE[i] != expected_table[i]) {
+        if (chip::TRIANGLE_TABLE[i] != expected_table[i]) {
             log_info("    FAIL: TRIANGLE_TABLE[%d] = %d, expected %d\n",
-                   i, TRIANGLE_TABLE[i], expected_table[i]);
+                   i, chip::TRIANGLE_TABLE[i], expected_table[i]);
             failures++;
         }
     }

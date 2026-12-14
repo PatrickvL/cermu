@@ -15,6 +15,7 @@
 #include "chip/cpu/z80/z80_opcodes.hpp"
 #include <array>
 
+namespace chip::inline cpu {
 namespace z80 {
 
 // Shorthand aliases for table construction
@@ -490,3 +491,4 @@ inline constexpr auto cb_opcode_table   = generate_cb_opcode_table();
 inline constexpr auto ed_opcode_table   = generate_ed_opcode_table();
 
 } // namespace z80
+} // namespace chip::cpu
