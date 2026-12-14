@@ -24,6 +24,7 @@
 #include "core/peripherals/control_port_device.hpp"
 #include <functional>
 
+namespace device::input {
 class LightpenDevice : public ControlPortInputDevice {
 public:
     LightpenDevice();
@@ -96,3 +97,4 @@ private:
     // Returns false if mouse is outside the display area.
     bool sdl_to_vic(int* vic_x, int* vic_y) const;
 };
+} // namespace device::input

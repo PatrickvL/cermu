@@ -13,6 +13,7 @@
 // Media State
 // ============================================================================
 
+namespace device::storage {
 void StorageDevice::eject_media() {
     media_path_.clear();
     media_loaded_ = false;
@@ -78,3 +79,4 @@ bool StorageDevice::flip_prev() {
 
     return swap_media(fliplist_[fliplist_index_].c_str());
 }
+} // namespace device::storage

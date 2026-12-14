@@ -16,6 +16,7 @@
 
 #include "core/peripherals/control_port_device.hpp"
 
+namespace device::input {
 class Commodore1350Mouse : public ControlPortInputDevice {
 public:
     Commodore1350Mouse();
@@ -53,3 +54,4 @@ private:
     /// Threshold (pixels) before a direction pulse is generated.
     static constexpr int MOTION_THRESHOLD = 2;
 };
+} // namespace device::input

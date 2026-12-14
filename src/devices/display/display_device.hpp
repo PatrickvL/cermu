@@ -31,6 +31,7 @@
 // DISPLAY TECHNOLOGY
 // ============================================================================
 
+namespace device::display {
 /// Physical display technology.
 enum class DisplayTechnology : uint8_t {
     CRT_Shadow,       ///< CRT with shadow mask (consumer TVs, many monitors)
@@ -193,3 +194,4 @@ public:
         }
     }
 };
+} // namespace device::display

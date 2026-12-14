@@ -168,11 +168,11 @@ protected:
 
     /// Active display device (non-owning pointer to system's attached display).
     /// nullptr when no DisplayDevice is attached to the system.
-    DisplayDevice*  display_device_           = nullptr;
+    device::display::DisplayDevice*  display_device_           = nullptr;
 
     /// Cached display characteristics from the active display device.
     /// Default values used when no display device is attached.
-    DisplayCharacteristics display_characteristics_{};
+    device::display::DisplayCharacteristics display_characteristics_{};
 
     // ========================================================================
     // Statistics / Frame pacing

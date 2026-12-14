@@ -1615,59 +1615,59 @@ void SessionGUI::render_about() {
 // Display Settings Panel
 // ============================================================================
 
-static const char* display_technology_name(DisplayTechnology t) {
+static const char* display_technology_name(device::display::DisplayTechnology t) {
     switch (t) {
-        case DisplayTechnology::CRT_Shadow:     return "CRT (Shadow Mask)";
-        case DisplayTechnology::CRT_Aperture:   return "CRT (Aperture Grille)";
-        case DisplayTechnology::CRT_SlotMask:   return "CRT (Slot Mask)";
-        case DisplayTechnology::CRT_Monochrome: return "CRT (Monochrome)";
-        case DisplayTechnology::CRT_Vector:     return "CRT (Vector)";
-        case DisplayTechnology::LCD:            return "LCD";
-        case DisplayTechnology::LED:            return "LED";
+        case device::display::DisplayTechnology::CRT_Shadow:     return "CRT (Shadow Mask)";
+        case device::display::DisplayTechnology::CRT_Aperture:   return "CRT (Aperture Grille)";
+        case device::display::DisplayTechnology::CRT_SlotMask:   return "CRT (Slot Mask)";
+        case device::display::DisplayTechnology::CRT_Monochrome: return "CRT (Monochrome)";
+        case device::display::DisplayTechnology::CRT_Vector:     return "CRT (Vector)";
+        case device::display::DisplayTechnology::LCD:            return "LCD";
+        case device::display::DisplayTechnology::LED:            return "LED";
         default: return "Unknown";
     }
 }
 
-static const char* phosphor_type_name(PhosphorType p) {
+static const char* phosphor_type_name(device::display::PhosphorType p) {
     switch (p) {
-        case PhosphorType::P1:     return "P1 (Green, medium)";
-        case PhosphorType::P4:     return "P4 (White, B&W TV)";
-        case PhosphorType::P7:     return "P7 (Blue/Yellow, long)";
-        case PhosphorType::P22:    return "P22 (Tricolor, standard)";
-        case PhosphorType::P31:    return "P31 (Green, oscilloscope)";
-        case PhosphorType::P39:    return "P39 (Green, long)";
-        case PhosphorType::P43:    return "P43 (Green, military)";
-        case PhosphorType::Custom: return "Custom";
+        case device::display::PhosphorType::P1:     return "P1 (Green, medium)";
+        case device::display::PhosphorType::P4:     return "P4 (White, B&W TV)";
+        case device::display::PhosphorType::P7:     return "P7 (Blue/Yellow, long)";
+        case device::display::PhosphorType::P22:    return "P22 (Tricolor, standard)";
+        case device::display::PhosphorType::P31:    return "P31 (Green, oscilloscope)";
+        case device::display::PhosphorType::P39:    return "P39 (Green, long)";
+        case device::display::PhosphorType::P43:    return "P43 (Green, military)";
+        case device::display::PhosphorType::Custom: return "Custom";
         default: return "Unknown";
     }
 }
 
-static const char* lcd_panel_type_name(LCDPanelType t) {
+static const char* lcd_panel_type_name(device::display::LCDPanelType t) {
     switch (t) {
-        case LCDPanelType::STN:  return "STN";
-        case LCDPanelType::DSTN: return "DSTN";
-        case LCDPanelType::TN:   return "TN";
-        case LCDPanelType::IPS:  return "IPS";
+        case device::display::LCDPanelType::STN:  return "STN";
+        case device::display::LCDPanelType::DSTN: return "DSTN";
+        case device::display::LCDPanelType::TN:   return "TN";
+        case device::display::LCDPanelType::IPS:  return "IPS";
         default: return "Unknown";
     }
 }
 
-static const char* lcd_backlight_type_name(LCDBacklightType t) {
+static const char* lcd_backlight_type_name(device::display::LCDBacklightType t) {
     switch (t) {
-        case LCDBacklightType::None:               return "None (reflective)";
-        case LCDBacklightType::Frontlight:         return "Frontlight";
-        case LCDBacklightType::Electroluminescent: return "Electroluminescent";
-        case LCDBacklightType::LED:                return "LED";
-        case LCDBacklightType::CCFL:               return "CCFL";
+        case device::display::LCDBacklightType::None:               return "None (reflective)";
+        case device::display::LCDBacklightType::Frontlight:         return "Frontlight";
+        case device::display::LCDBacklightType::Electroluminescent: return "Electroluminescent";
+        case device::display::LCDBacklightType::LED:                return "LED";
+        case device::display::LCDBacklightType::CCFL:               return "CCFL";
         default: return "Unknown";
     }
 }
 
-static const char* lcd_subpixel_layout_name(LCDSubpixelLayout l) {
+static const char* lcd_subpixel_layout_name(device::display::LCDSubpixelLayout l) {
     switch (l) {
-        case LCDSubpixelLayout::RGBStripe:  return "RGB Stripe";
-        case LCDSubpixelLayout::BGRStripe:  return "BGR Stripe";
-        case LCDSubpixelLayout::Monochrome: return "Monochrome";
+        case device::display::LCDSubpixelLayout::RGBStripe:  return "RGB Stripe";
+        case device::display::LCDSubpixelLayout::BGRStripe:  return "BGR Stripe";
+        case device::display::LCDSubpixelLayout::Monochrome: return "Monochrome";
         default: return "Unknown";
     }
 }
@@ -1780,17 +1780,17 @@ void SessionGUI::render_display_settings() {
     ImGui::Text("Monitor: %s", display_device_->get_name());
 
     // Determine the signal type the system's video port outputs
-    video_signal_mask_t port_signal_mask = 0;
+    device::display::video_signal_mask_t port_signal_mask = 0;
     if (system_) {
         const auto& ports = system_->get_ports();
         for (const auto& port : ports) {
             if (port->get_attached_device() == display_device_) {
                 // Map port type to the signal mask it carries
                 switch (port->get_type()) {
-                    case PortType::VIDEO_COMPOSITE: port_signal_mask = VideoSignalMask::Composite; break;
-                    case PortType::VIDEO_SVIDEO:    port_signal_mask = VideoSignalMask::SVideo; break;
-                    case PortType::VIDEO_RGB:       port_signal_mask = VideoSignalMask::RGB; break;
-                    case PortType::VIDEO_RGBI:      port_signal_mask = VideoSignalMask::RGBI; break;
+                    case PortType::VIDEO_COMPOSITE: port_signal_mask = device::display::VideoSignalMask::Composite; break;
+                    case PortType::VIDEO_SVIDEO:    port_signal_mask = device::display::VideoSignalMask::SVideo; break;
+                    case PortType::VIDEO_RGB:       port_signal_mask = device::display::VideoSignalMask::RGB; break;
+                    case PortType::VIDEO_RGBI:      port_signal_mask = device::display::VideoSignalMask::RGBI; break;
                     default: break;
                 }
                 break;
@@ -1799,7 +1799,7 @@ void SessionGUI::render_display_settings() {
     }
     // If no port found (passive device), use the active signal type
     if (port_signal_mask == 0) {
-        port_signal_mask = video_signal_bit(active_signal_type_);
+        port_signal_mask = device::display::video_signal_bit(active_signal_type_);
     }
 
     // Combo to switch between available display presets — filtered by signal compatibility
@@ -1811,7 +1811,7 @@ void SessionGUI::render_display_settings() {
     int filtered_indices[preset_count];
     int filtered_count = 0;
     for (int i = 0; i < preset_count; i++) {
-        GenericCRT probe(static_cast<CRTPreset>(i));
+        device::display::GenericCRT probe(static_cast<device::display::CRTPreset>(i));
         if (probe.get_accepted_video_signals() & port_signal_mask) {
             filtered_indices[filtered_count++] = i;
         }
@@ -1888,7 +1888,7 @@ void SessionGUI::render_display_settings() {
     // --- Display characteristics (read-only info) ---
     auto& dc = display_characteristics_;
     ImGui::Text("Technology: %s", display_technology_name(dc.technology));
-    if (dc.technology == DisplayTechnology::LCD) {
+    if (dc.technology == device::display::DisplayTechnology::LCD) {
         ImGui::Text("Panel: %s, %s", lcd_panel_type_name(dc.lcd.panel_type),
                      lcd_backlight_type_name(dc.lcd.backlight_type));
     } else {
@@ -1902,9 +1902,9 @@ void SessionGUI::render_display_settings() {
     ImGui::Separator();
 
     // --- Adjustable parameters ---
-    bool is_crt = (dc.technology != DisplayTechnology::LCD
-                && dc.technology != DisplayTechnology::LED);
-    bool is_lcd = (dc.technology == DisplayTechnology::LCD);
+    bool is_crt = (dc.technology != device::display::DisplayTechnology::LCD
+                && dc.technology != device::display::DisplayTechnology::LED);
+    bool is_lcd = (dc.technology == device::display::DisplayTechnology::LCD);
 
     // CRT post-processing toggle — swap display panel when changed (CRT only)
     if (is_crt) {
@@ -1956,15 +1956,15 @@ void SessionGUI::render_display_settings() {
     }
     ImGui::SameLine();
     if (ImGui::Button("Reset to Preset Defaults")) {
-        auto* crt = dynamic_cast<GenericCRT*>(display_device_);
-        auto* lcd = dynamic_cast<GenericLCD*>(display_device_);
+        auto* crt = dynamic_cast<device::display::GenericCRT*>(display_device_);
+        auto* lcd = dynamic_cast<device::display::GenericLCD*>(display_device_);
         if (crt) {
-            GenericCRT fresh(crt->get_preset());
+            device::display::GenericCRT fresh(crt->get_preset());
             crt->mutable_characteristics() = fresh.get_display_characteristics();
             dc = crt->get_display_characteristics();
             device_settings_cache_.erase(crt->get_id());
         } else if (lcd) {
-            GenericLCD fresh(lcd->get_preset());
+            device::display::GenericLCD fresh(lcd->get_preset());
             lcd->mutable_characteristics() = fresh.get_display_characteristics();
             dc = lcd->get_display_characteristics();
             device_settings_cache_.erase(lcd->get_id());
@@ -2000,7 +2000,7 @@ void SessionGUI::render_display_settings() {
             };
             int ptype = static_cast<int>(dc.phosphor.type);
             if (ImGui::Combo("Type##phos", &ptype, phosphor_names, IM_ARRAYSIZE(phosphor_names))) {
-                dc.phosphor.type = static_cast<PhosphorType>(ptype);
+                dc.phosphor.type = static_cast<device::display::PhosphorType>(ptype);
                 // Auto-set glow color from phosphor type
                 phosphor_tint_rgb(dc.phosphor.type,
                     dc.phosphor.glow_color[0],
@@ -2049,7 +2049,7 @@ void SessionGUI::render_display_settings() {
             const char* mask_names[] = { "Shadow", "Aperture", "Slot Mask" };
             int mpat = static_cast<int>(dc.mask.pattern);
             if (ImGui::Combo("Pattern", &mpat, mask_names, IM_ARRAYSIZE(mask_names))) {
-                dc.mask.pattern = static_cast<MaskPattern>(mpat);
+                dc.mask.pattern = static_cast<device::display::MaskPattern>(mpat);
                 changed = true;
             }
             changed |= ImGui::SliderFloat("Opacity",    &dc.mask.opacity,         0.0f, 1.0f, "%.2f");
@@ -2107,7 +2107,7 @@ void SessionGUI::render_display_settings() {
         }
 
         // --- Backlight ---
-        if (dc.lcd.backlight_type != LCDBacklightType::None) {
+        if (dc.lcd.backlight_type != device::display::LCDBacklightType::None) {
             if (ImGui::TreeNode("Backlight")) {
                 changed |= ImGui::SliderFloat("Brightness",  &dc.lcd.backlight_brightness, 0.0f, 1.0f, "%.2f");
                 changed |= ImGui::SliderFloat("Bleed",       &dc.lcd.backlight_bleed,      0.0f, 1.0f, "%.2f");
@@ -2141,8 +2141,8 @@ void SessionGUI::render_display_settings() {
 
     if (changed) {
         // Push adjustments back to the device
-        auto* crt = dynamic_cast<GenericCRT*>(display_device_);
-        auto* lcd = dynamic_cast<GenericLCD*>(display_device_);
+        auto* crt = dynamic_cast<device::display::GenericCRT*>(display_device_);
+        auto* lcd = dynamic_cast<device::display::GenericLCD*>(display_device_);
         if (crt) {
             crt->mutable_characteristics() = dc;
         } else if (lcd) {
@@ -2152,14 +2152,14 @@ void SessionGUI::render_display_settings() {
 
     ImGui::Separator();
     ImGui::Text("Accepted signals:");
-    video_signal_mask_t mask = display_device_->get_accepted_video_signals();
-    if (mask & VideoSignalMask::Composite) ImGui::BulletText("Composite");
-    if (mask & VideoSignalMask::SVideo)    ImGui::BulletText("S-Video");
-    if (mask & VideoSignalMask::RGB)       ImGui::BulletText("RGB");
-    if (mask & VideoSignalMask::RGBI)      ImGui::BulletText("RGBI");
-    if (mask & VideoSignalMask::YPbPr)     ImGui::BulletText("Component (YPbPr)");
-    if (mask & VideoSignalMask::Digital)   ImGui::BulletText("Digital");
-    if (mask & VideoSignalMask::Vector)    ImGui::BulletText("Vector");
+    device::display::video_signal_mask_t mask = display_device_->get_accepted_video_signals();
+    if (mask & device::display::VideoSignalMask::Composite) ImGui::BulletText("Composite");
+    if (mask & device::display::VideoSignalMask::SVideo)    ImGui::BulletText("S-Video");
+    if (mask & device::display::VideoSignalMask::RGB)       ImGui::BulletText("RGB");
+    if (mask & device::display::VideoSignalMask::RGBI)      ImGui::BulletText("RGBI");
+    if (mask & device::display::VideoSignalMask::YPbPr)     ImGui::BulletText("Component (YPbPr)");
+    if (mask & device::display::VideoSignalMask::Digital)   ImGui::BulletText("Digital");
+    if (mask & device::display::VideoSignalMask::Vector)    ImGui::BulletText("Vector");
     if (display_device_->has_builtin_speakers()) {
         ImGui::BulletText("Built-in speaker");
         ImGui::Separator();
@@ -2178,18 +2178,18 @@ void SessionGUI::refresh_display_device() {
     if (!system_) return;
 
     // Scan ports first (port-attached displays take priority)
-    DisplayDevice* found = nullptr;
+    device::display::DisplayDevice* found = nullptr;
     for (const auto& port : system_->get_ports()) {
         auto* dev = port->get_attached_device();
         if (dev) {
-            auto* dd = dynamic_cast<DisplayDevice*>(dev);
+            auto* dd = dynamic_cast<device::display::DisplayDevice*>(dev);
             if (dd) { found = dd; break; }
         }
     }
     // Fall back to passive owned devices
     if (!found) {
         for (const auto& dev : system_->get_owned_devices()) {
-            auto* dd = dynamic_cast<DisplayDevice*>(dev.get());
+            auto* dd = dynamic_cast<device::display::DisplayDevice*>(dev.get());
             if (dd) { found = dd; break; }
         }
     }
@@ -2210,14 +2210,14 @@ void SessionGUI::refresh_display_device() {
     if (it != device_settings_cache_.end()) {
         display_characteristics_ = it->second;
         // Push cached settings back to the device
-        auto* crt = dynamic_cast<GenericCRT*>(found);
-        auto* lcd = dynamic_cast<GenericLCD*>(found);
+        auto* crt = dynamic_cast<device::display::GenericCRT*>(found);
+        auto* lcd = dynamic_cast<device::display::GenericLCD*>(found);
         if (crt) crt->mutable_characteristics() = display_characteristics_;
         else if (lcd) lcd->mutable_characteristics() = display_characteristics_;
     } else {
         display_characteristics_ = found
             ? found->get_display_characteristics()
-            : DisplayCharacteristics{};
+            : device::display::DisplayCharacteristics{};
     }
 
     display_has_speakers_.store(
@@ -2226,9 +2226,9 @@ void SessionGUI::refresh_display_device() {
 
     // Auto-toggle post-processing based on display technology
     auto tech = display_characteristics_.technology;
-    bool want_crt = (tech != DisplayTechnology::LCD
-                  && tech != DisplayTechnology::LED);
-    bool want_lcd = (tech == DisplayTechnology::LCD);
+    bool want_crt = (tech != device::display::DisplayTechnology::LCD
+                  && tech != device::display::DisplayTechnology::LED);
+    bool want_lcd = (tech == device::display::DisplayTechnology::LCD);
 
     // Re-create display panel if mode changed
     if (want_crt != use_crt_shader_ || want_lcd != use_lcd_shader_) {
@@ -2519,7 +2519,7 @@ void SessionGUI::allocate_framebuffer() {
     for (const auto& port : system_->get_ports()) {
         auto* dev = port->get_attached_device();
         if (dev) {
-            auto* dd = dynamic_cast<DisplayDevice*>(dev);
+            auto* dd = dynamic_cast<device::display::DisplayDevice*>(dev);
             if (dd) {
                 display_device_ = dd;
                 display_characteristics_ = dd->get_display_characteristics();
@@ -2529,7 +2529,7 @@ void SessionGUI::allocate_framebuffer() {
     }
     if (!display_device_) {
         for (const auto& dev : system_->get_owned_devices()) {
-            auto* dd = dynamic_cast<DisplayDevice*>(dev.get());
+            auto* dd = dynamic_cast<device::display::DisplayDevice*>(dev.get());
             if (dd) {
                 display_device_ = dd;
                 display_characteristics_ = dd->get_display_characteristics();
@@ -2538,7 +2538,7 @@ void SessionGUI::allocate_framebuffer() {
         }
     }
     if (!display_device_) {
-        display_characteristics_ = DisplayCharacteristics{};  // defaults
+        display_characteristics_ = device::display::DisplayCharacteristics{};  // defaults
     }
     display_has_speakers_.store(
         display_device_ ? display_device_->has_builtin_speakers() : false,
@@ -2548,9 +2548,9 @@ void SessionGUI::allocate_framebuffer() {
     // Auto-set post-processing mode based on initial display technology
     {
         auto tech = display_characteristics_.technology;
-        use_crt_shader_ = (tech != DisplayTechnology::LCD
-                        && tech != DisplayTechnology::LED);
-        use_lcd_shader_ = (tech == DisplayTechnology::LCD);
+        use_crt_shader_ = (tech != device::display::DisplayTechnology::LCD
+                        && tech != device::display::DisplayTechnology::LED);
+        use_lcd_shader_ = (tech == device::display::DisplayTechnology::LCD);
     }
 
     if (window_) {
@@ -3496,7 +3496,7 @@ void SessionGUI::poll_drive_file_dialog_requests() {
     for (auto& port : system_->get_ports()) {
         if (!port->get_definition().is_bus) continue;
         for (auto* dev : port->get_attached_devices()) {
-            auto* drive = dynamic_cast<Drive1541Device*>(dev);
+            auto* drive = dynamic_cast<device::storage::Drive1541Device*>(dev);
             if (drive && drive->wants_file_dialog()) {
                 drive->clear_file_dialog_request();
                 pending_drive_insert_ = drive;

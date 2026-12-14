@@ -32,6 +32,7 @@
  * Maps host keyboard scancodes to SNES controller buttons.
  * Uses scancodes (layout-independent) like NesKeyMap / JoystickKeyMap.
  */
+namespace device::input {
 struct SnesKeyMap {
     SDL_Scancode up     = SDL_SCANCODE_UP;
     SDL_Scancode down   = SDL_SCANCODE_DOWN;
@@ -142,3 +143,4 @@ private:
     uint32_t output_signals_ = 0xFFFFFFFF; // Active-low output (all released)
     SnesKeyMap keymap_{};                  // Keyboard scancode → button mapping
 };
+} // namespace device::input

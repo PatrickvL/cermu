@@ -20,6 +20,7 @@
 
 // ── Drive family identifiers ────────────────────────────────────────────────
 
+namespace device::storage {
 enum class DriveFamily : uint8_t {
     CBM_1541,    // 1541 / 1541C / 1541-II
     CBM_1570,    // 1570 (single-sided 1571)
@@ -160,3 +161,4 @@ inline constexpr DriveTraits CBM1541IITraits = {
     .rom_filename  = "1541-II.251968-03.bin",     // 1541-II ROM
     .gcr           = GCR_1541,
 };
+} // namespace device::storage

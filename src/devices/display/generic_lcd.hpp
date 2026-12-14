@@ -27,6 +27,7 @@
 // LCD PRESETS
 // ============================================================================
 
+namespace device::display {
 /// Predefined LCD panel configurations.
 enum class LCDPreset : uint8_t {
     // --- Nintendo Game Boy family ---
@@ -81,3 +82,4 @@ private:
     DisplayCharacteristics characteristics_;
     bool                   has_speakers_;
 };
+} // namespace device::display

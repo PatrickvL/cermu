@@ -10,6 +10,7 @@
 #include <cstdio>
 #include <algorithm>
 
+namespace device::input {
 NEOSMouse::NEOSMouse() {
     binding_.type = HostInputType::HOST_MOUSE;
     binding_.label = "Host Mouse";
@@ -126,3 +127,4 @@ static const DeviceDescriptor neos_mouse_descriptor = {
 REGISTER_DEVICE(neos_mouse_descriptor, []() {
     return std::make_unique<NEOSMouse>();
 })
+} // namespace device::input

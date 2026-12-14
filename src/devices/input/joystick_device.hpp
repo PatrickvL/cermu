@@ -20,6 +20,7 @@
  * DirectionBit layout matches PortSignals::ControlPortBit:
  *   bit 0 = UP, bit 1 = DOWN, bit 2 = LEFT, bit 3 = RIGHT, bit 6 = FIRE
  */
+namespace device::input {
 class JoystickDevice : public ControlPortInputDevice {
 public:
     JoystickDevice();
@@ -96,3 +97,4 @@ private:
     const ControllerKeyMapPreset* get_keymap_presets_table() const override;
     int get_keymap_presets_table_size() const override;
 };
+} // namespace device::input

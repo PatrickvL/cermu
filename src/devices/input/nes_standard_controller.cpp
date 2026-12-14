@@ -18,6 +18,7 @@
 #include <SDL_events.h>
 #include <SDL_gamecontroller.h>
 
+namespace device::input {
 using PortSignals::NESControllerBit;
 
 // ============================================================================
@@ -287,3 +288,4 @@ static const DeviceDescriptor nes_gamepad_descriptor = {
 REGISTER_DEVICE(nes_gamepad_descriptor, []() {
     return std::make_unique<NesStandardController>();
 })
+} // namespace device::input

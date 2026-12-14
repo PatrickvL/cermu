@@ -13,6 +13,7 @@
 // CONSTRUCTOR â€” preset switch
 // ============================================================================
 
+namespace device::display {
 GenericLCD::GenericLCD(LCDPreset preset) : preset_(preset) {
     switch (preset) {
 
@@ -678,3 +679,4 @@ static const DeviceDescriptor lcd_switch_desc{
 REGISTER_DEVICE(lcd_switch_desc,
     []() { return std::make_unique<GenericLCD>(LCDPreset::NintendoSwitch); }
 )
+} // namespace device::display

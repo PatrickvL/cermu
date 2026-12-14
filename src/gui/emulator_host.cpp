@@ -696,7 +696,7 @@ void EmulatorHost::free_framebuffer() {
 
     // Clear display device reference (system owns the device)
     display_device_ = nullptr;
-    display_characteristics_ = DisplayCharacteristics{};
+    display_characteristics_ = device::display::DisplayCharacteristics{};
     display_has_speakers_.store(false, std::memory_order_relaxed);
 }
 

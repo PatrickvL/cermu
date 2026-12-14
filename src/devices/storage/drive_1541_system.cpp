@@ -13,6 +13,7 @@
 // D64Image — Disk image container
 // ============================================================================
 
+namespace device::storage {
 bool D64Image::load(const char* path) {
     // Use VFS so archive paths ("game.zip!/disk.d64") work transparently.
     size_t size = 0;
@@ -567,3 +568,4 @@ void C1541System<Traits>::ensure_gcr_track() {
 template class C1541System<CBM1541Traits>;
 template class C1541System<CBM1541CTraits>;
 template class C1541System<CBM1541IITraits>;
+} // namespace device::storage

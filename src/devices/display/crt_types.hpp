@@ -16,6 +16,7 @@
 // PHOSPHOR TYPE
 // ============================================================================
 
+namespace device::display {
 /// Standard CRT phosphor designations.
 /// Each type implies a specific color, persistence, and spectral response.
 enum class PhosphorType : uint8_t {
@@ -121,3 +122,4 @@ inline constexpr void phosphor_tint_rgb(PhosphorType p, float& r, float& g, floa
         default: r = 1.0f; g = 1.0f; b = 1.0f; break;
     }
 }
+} // namespace device::display

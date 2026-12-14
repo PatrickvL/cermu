@@ -33,6 +33,7 @@
 // CRT PRESETS
 // ============================================================================
 
+namespace device::display {
 /// Predefined CRT monitor configurations.
 enum class CRTPreset : uint8_t {
     // --- Consumer TVs ---
@@ -100,3 +101,4 @@ private:
     DisplayCharacteristics characteristics_;
     bool                   has_speakers_;
 };
+} // namespace device::display

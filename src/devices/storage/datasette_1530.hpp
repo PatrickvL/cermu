@@ -12,6 +12,7 @@
 #include <vector>
 #include <string>
 
+namespace device::storage {
 class Datasette1530Device : public StorageDevice {
 public:
     Datasette1530Device();
@@ -79,3 +80,4 @@ private:
     /// Read the next pulse length from TAP data (in system cycles).
     uint32_t read_next_pulse();
 };
+} // namespace device::storage

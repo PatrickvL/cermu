@@ -10,6 +10,7 @@
 #include "core/peripherals/pot_input_device.hpp"
 #include <algorithm>
 
+namespace device::input {
 class Commodore1312Paddles : public PotInputDevice {
 public:
     Commodore1312Paddles();
@@ -39,3 +40,4 @@ public:
     void set_fire_x(bool pressed) { set_signal(PortSignals::JOY_FIRE, pressed); }
     void set_fire_y(bool pressed) { set_signal(PortSignals::JOY_UP, pressed); }
 };
+} // namespace device::input

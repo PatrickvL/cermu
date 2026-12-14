@@ -5,6 +5,7 @@
 #include "devices/keyboard/commodore_keyboard_device.hpp"
 #include "core/device_registry.hpp"
 
+namespace device::keyboard {
 CommodoreKeyboardDevice::CommodoreKeyboardDevice(chip::commodore_keyboard_t* keyboard)
     : keyboard_(keyboard)
 {
@@ -31,3 +32,4 @@ static const DeviceDescriptor keyboard_descriptor = {
 REGISTER_DEVICE(keyboard_descriptor, []() {
     return std::make_unique<CommodoreKeyboardDevice>();
 })
+} // namespace device::keyboard

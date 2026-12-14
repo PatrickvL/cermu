@@ -19,6 +19,7 @@
 
 #include <cstdint>
 
+namespace device::input {
 class NesZapper : public InputPeripheralDevice {
 public:
     NesZapper();
@@ -75,3 +76,4 @@ private:
     bool light_detected_ = false;
     uint32_t output_signals_ = 0xFFFFFFFF;  // All released (active-low)
 };
+} // namespace device::input

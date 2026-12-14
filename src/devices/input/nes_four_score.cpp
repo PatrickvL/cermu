@@ -20,6 +20,7 @@
 #include <cstdio>
 #include <SDL_events.h>
 
+namespace device::input {
 using PortSignals::NESControllerBit;
 
 // ============================================================================
@@ -255,3 +256,4 @@ static const DeviceDescriptor nes_four_score_descriptor = {
 REGISTER_DEVICE(nes_four_score_descriptor, []() {
     return std::make_unique<NesFourScore>();
 })
+} // namespace device::input

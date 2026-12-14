@@ -44,7 +44,7 @@ public:
     virtual GLuint render(GLuint input_tex,
                           float input_w, float input_h,
                           float output_w, float output_h,
-                          const DisplayCharacteristics& dc,
+                          const device::display::DisplayCharacteristics& dc,
                           int rotation = 0) = 0;
 
     /// True when create() succeeded.
@@ -76,7 +76,7 @@ public:
     GLuint render(GLuint input_tex,
                   float input_w, float input_h,
                   float output_w, float output_h,
-                  const DisplayCharacteristics& dc,
+                  const device::display::DisplayCharacteristics& dc,
                   int rotation = 0) override {
         if (!state_.shader) return input_tex;
         crt_shader::render(&state_, input_tex,
@@ -117,7 +117,7 @@ public:
     GLuint render(GLuint input_tex,
                   float input_w, float input_h,
                   float output_w, float output_h,
-                  const DisplayCharacteristics& dc,
+                  const device::display::DisplayCharacteristics& dc,
                   int /*rotation*/ = 0) override {
         if (!state_.shader) return input_tex;
         lcd_shader::render(&state_, input_tex,
@@ -150,7 +150,7 @@ public:
     GLuint render(GLuint input_tex,
                   float /*input_w*/, float /*input_h*/,
                   float /*output_w*/, float /*output_h*/,
-                  const DisplayCharacteristics& /*dc*/,
+                  const device::display::DisplayCharacteristics& /*dc*/,
                   int /*rotation*/ = 0) override {
         return input_tex;
     }

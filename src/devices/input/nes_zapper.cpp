@@ -19,6 +19,7 @@
 #include <cstdio>
 #include <SDL_events.h>
 
+namespace device::input {
 using PortSignals::NESControllerBit;
 
 // ============================================================================
@@ -134,3 +135,4 @@ static const DeviceDescriptor nes_zapper_descriptor = {
 REGISTER_DEVICE(nes_zapper_descriptor, []() {
     return std::make_unique<NesZapper>();
 })
+} // namespace device::input

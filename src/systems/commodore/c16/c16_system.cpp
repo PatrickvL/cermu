@@ -1071,7 +1071,7 @@ void Commodore264System<V>::on_port_device_changed(int port_index) {
         if (port) {
             auto* device = port->get_attached_device();
             if (device && strcmp(device->get_id(), "datasette") == 0) {
-                cached_datasette_ = static_cast<Datasette1530Device*>(device);
+                cached_datasette_ = static_cast<device::storage::Datasette1530Device*>(device);
             }
         }
     }

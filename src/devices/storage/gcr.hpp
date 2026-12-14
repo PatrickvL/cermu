@@ -20,6 +20,7 @@
 #include <cstring>
 #include <vector>
 
+namespace device::storage {
 namespace gcr {
 
 // ============================================================================
@@ -239,3 +240,4 @@ inline GCRTrack encode_track(uint8_t track, const uint8_t* const* sector_data,
 }
 
 } // namespace gcr
+} // namespace device::storage

@@ -34,6 +34,7 @@
 
 #include "core/peripherals/control_port_device.hpp"
 
+namespace device::input {
 class NEOSMouse : public ControlPortInputDevice {
 public:
     NEOSMouse();
@@ -99,3 +100,4 @@ private:
     /// Output a 4-bit nibble on the direction/fire lines.
     void output_nibble(uint8_t nibble);
 };
+} // namespace device::input

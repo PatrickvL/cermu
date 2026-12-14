@@ -9,6 +9,7 @@
 
 #include "core/peripherals/pot_input_device.hpp"
 
+namespace device::input {
 class Commodore1351Mouse : public PotInputDevice {
 public:
     Commodore1351Mouse();
@@ -33,3 +34,4 @@ public:
     void set_right_button(bool pressed) { set_signal(PortSignals::JOY_UP, pressed); }
     void move(int dx, int dy);  ///< Relative mouse movement
 };
+} // namespace device::input

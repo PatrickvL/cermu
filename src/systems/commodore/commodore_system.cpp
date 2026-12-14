@@ -57,12 +57,12 @@ void CommodoreSystem::init_drive_subsystem() {
     if (!is_drive_cycle_accurate()) return;
 
     // Attach a default 1541 as device #8
-    drive_subsystem_.attach_drive<CBM1541Traits>(8);
+    drive_subsystem_.attach_drive<device::storage::CBM1541Traits>(8);
 
     // Load drive ROM from the standard data directory
     auto* drive = drive_subsystem_.get_drive(8);
     if (drive) {
-        auto* adapter = dynamic_cast<IECDriveAdapter<CBM1541Traits>*>(drive);
+        auto* adapter = dynamic_cast<device::storage::IECDriveAdapter<device::storage::CBM1541Traits>*>(drive);
         if (adapter) {
             char rom_root[1024];
             if (system_config_discover_rom_root("1541", rom_root, sizeof(rom_root))) {
@@ -92,14 +92,14 @@ void CommodoreSystem::add_drive_mode_option(HardwareTraits& traits) {
     });
 }
 
-Drive1541Device* CommodoreSystem::find_iec_drive(int device_number) {
+device::storage::Drive1541Device* CommodoreSystem::find_iec_drive(int device_number) {
     if (device_number < 4) return nullptr;
     int iec_port = get_iec_port_index();
     if (iec_port < 0) return nullptr;
     auto* port = get_port(iec_port);
     if (!port) return nullptr;
     for (auto* dev : port->get_attached_devices()) {
-        auto* drive = dynamic_cast<Drive1541Device*>(dev);
+        auto* drive = dynamic_cast<device::storage::Drive1541Device*>(dev);
         if (drive && drive->get_device_number() == device_number) return drive;
     }
     return nullptr;
@@ -112,7 +112,7 @@ void CommodoreSystem::update_serial_traps_enabled() {
     auto* port = get_port(iec_port);
     if (!port) return;
     for (auto* dev : port->get_attached_devices()) {
-        if (dynamic_cast<Drive1541Device*>(dev)) {
+        if (dynamic_cast<device::storage::Drive1541Device*>(dev)) {
             serial_traps_enabled_ = true;
             break;
         }
@@ -402,16 +402,16 @@ void CommodoreSystem::apply_pending_load() {
             int iec_port = get_iec_port_index();
             if (iec_port >= 0) {
                 auto* port = get_port(iec_port);
-                Drive1541Device* drive = nullptr;
+                device::storage::Drive1541Device* drive = nullptr;
                 if (port) {
                     for (auto* dev : port->get_attached_devices()) {
-                        drive = dynamic_cast<Drive1541Device*>(dev);
+                        drive = dynamic_cast<device::storage::Drive1541Device*>(dev);
                         if (drive) break;
                     }
                 }
                 if (!drive && port && attach_device_to_port(iec_port, "1541")) {
                     for (auto* dev : port->get_attached_devices()) {
-                        drive = dynamic_cast<Drive1541Device*>(dev);
+                        drive = dynamic_cast<device::storage::Drive1541Device*>(dev);
                         if (drive) break;
                     }
                     if (drive) log_info("%s: Auto-attached 1541 drive #8\n", name);
@@ -440,12 +440,12 @@ void CommodoreSystem::apply_pending_load() {
         log_info("%s: BASIC READY — TAPE_INSERTED load\n", name);
 
         int cass_port = get_cassette_port_index();
-        Datasette1530Device* datasette = nullptr;
+        device::storage::Datasette1530Device* datasette = nullptr;
 
         if (cass_port >= 0) {
             auto* port = get_port(cass_port);
             if (port) {
-                datasette = dynamic_cast<Datasette1530Device*>(
+                datasette = dynamic_cast<device::storage::Datasette1530Device*>(
                     port->get_attached_device());
             }
         }
@@ -705,9 +705,9 @@ bool CommodoreSystem::attach_media(const char* filepath) {
         auto* port = get_port(iec_port);
         if (!port) return false;
 
-        Drive1541Device* drive = nullptr;
+        device::storage::Drive1541Device* drive = nullptr;
         for (auto* dev : port->get_attached_devices()) {
-            drive = dynamic_cast<Drive1541Device*>(dev);
+            drive = dynamic_cast<device::storage::Drive1541Device*>(dev);
             if (drive) break;
         }
 
@@ -715,7 +715,7 @@ bool CommodoreSystem::attach_media(const char* filepath) {
         if (!drive) {
             if (attach_device_to_port(iec_port, "1541")) {
                 for (auto* dev : port->get_attached_devices()) {
-                    drive = dynamic_cast<Drive1541Device*>(dev);
+                    drive = dynamic_cast<device::storage::Drive1541Device*>(dev);
                     if (drive) break;
                 }
                 if (drive) {
@@ -746,12 +746,12 @@ bool CommodoreSystem::attach_media(const char* filepath) {
         auto* port = get_port(cass_port);
         if (!port) return false;
 
-        auto* datasette = dynamic_cast<Datasette1530Device*>(port->get_attached_device());
+        auto* datasette = dynamic_cast<device::storage::Datasette1530Device*>(port->get_attached_device());
 
         // Auto-attach a datasette if none is connected
         if (!datasette) {
             if (attach_device_to_port(cass_port, "datasette")) {
-                datasette = dynamic_cast<Datasette1530Device*>(port->get_attached_device());
+                datasette = dynamic_cast<device::storage::Datasette1530Device*>(port->get_attached_device());
                 if (datasette) {
                     log_info("%s: Auto-attached datasette for tape insert\n", sysname);
                 }

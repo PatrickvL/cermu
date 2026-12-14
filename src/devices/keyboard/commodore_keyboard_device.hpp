@@ -13,6 +13,7 @@
 #include "core/peripherals/input_peripheral_device.hpp"
 #include "chip/input/commodore_keyboard.hpp"
 
+namespace device::keyboard {
 class CommodoreKeyboardDevice : public InputPeripheralDevice {
 public:
     explicit CommodoreKeyboardDevice(chip::commodore_keyboard_t* keyboard = nullptr);
@@ -38,3 +39,4 @@ public:
 private:
     chip::commodore_keyboard_t* keyboard_;
 };
+} // namespace device::keyboard

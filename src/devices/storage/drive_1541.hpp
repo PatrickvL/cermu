@@ -46,6 +46,7 @@
 // IEC PROTOCOL STATES
 // ============================================================================
 
+namespace device::storage {
 /// IEC bus protocol state machine
 enum class IECState {
     IDLE,           ///< Waiting for ATN assertion
@@ -253,3 +254,4 @@ private:
     static constexpr uint8_t  BAM_TRACK = 18;
     static constexpr uint8_t  BAM_SECTOR = 0;
 };
+} // namespace device::storage

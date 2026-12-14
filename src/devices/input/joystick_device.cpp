@@ -12,6 +12,7 @@
 // CONSTRUCTION / RESET
 // ============================================================================
 
+namespace device::input {
 JoystickDevice::JoystickDevice() {
     // Default binding: Keyboard (arrows + right ctrl)
     binding_.type = HostInputType::KEYBOARD;
@@ -212,3 +213,4 @@ static const DeviceDescriptor joystick_descriptor = {
 REGISTER_DEVICE(joystick_descriptor, []() {
     return std::make_unique<JoystickDevice>();
 })
+} // namespace device::input

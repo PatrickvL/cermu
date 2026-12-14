@@ -48,6 +48,7 @@
 #include <string>
 #include <vector>
 
+namespace device::storage {
 // Import only the types we need — avoid `using namespace fam65xx` in a header
 // to prevent namespace pollution (fam65xx::detail conflicts with ::detail).
 using chip::fam65xx::MOS6502;
@@ -378,3 +379,4 @@ extern template class C1541System<CBM1541IITraits>;
 using C1541   = C1541System<CBM1541Traits>;
 using C1541C  = C1541System<CBM1541CTraits>;
 using C1541II = C1541System<CBM1541IITraits>;
+} // namespace device::storage

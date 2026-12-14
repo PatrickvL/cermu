@@ -402,7 +402,7 @@ void System::attach_default_peripherals() {
     bool has_port_display = false;
     for (const auto& port : get_ports()) {
         auto* dev = port->get_attached_device();
-        if (dev && dynamic_cast<DisplayDevice*>(dev)) {
+        if (dev && dynamic_cast<device::display::DisplayDevice*>(dev)) {
             has_port_display = true;
             break;
         }

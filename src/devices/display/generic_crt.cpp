@@ -34,6 +34,7 @@
 // CONSTRUCTION
 // ============================================================================
 
+namespace device::display {
 GenericCRT::GenericCRT(CRTPreset preset)
     : preset_(preset)
 {
@@ -1519,6 +1520,7 @@ static const DeviceDescriptor direct_output_desc{
 REGISTER_DEVICE(direct_output_desc,
     []() { return std::make_unique<GenericCRT>(CRTPreset::DirectOutput); }
 )
+} // namespace device::display
 
 // ============================================================================
 // SYSTEM → MONITOR MAPPING  (reference, not compiled)

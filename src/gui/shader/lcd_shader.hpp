@@ -428,7 +428,7 @@ inline void render(LCDPostProcess* p,
                    GLuint input_tex,
                    float input_w, float input_h,
                    float output_w, float output_h,
-                   const DisplayCharacteristics& dc) {
+                   const device::display::DisplayCharacteristics& dc) {
     if (!p->shader || !p->fbo) return;
 
     const auto& lcd = dc.lcd;

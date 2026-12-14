@@ -13,7 +13,7 @@
 #include "systems/commodore/c16/c264_io_decoder.hpp"
 #include <memory>
 
-class Datasette1530Device;
+namespace device::storage { class Datasette1530Device; }
 
 // C264 series (C16/C116/Plus4) default bus state — derived from CPU.
 // CSG7501 provides: RW, RDY, IRQ, AEC.  (No NMI — NO_NMI_LINE flag.)
@@ -258,7 +258,7 @@ private:
 
     /// Cached pointer to datasette on the cassette port (nullptr if none).
     /// Updated by on_port_device_changed() to avoid per-cycle lookups.
-    Datasette1530Device* cached_datasette_ = nullptr;
+    device::storage::Datasette1530Device* cached_datasette_ = nullptr;
 
     // ---- CommodoreSystem loading hooks ----
     bool is_basic_ready() const override;

@@ -25,6 +25,7 @@
 #include <cstdint>
 #include <memory>
 
+namespace device::input {
 class NesFourScore : public InputPeripheralDevice {
 public:
     /// Signature bytes for Four Score detection by games.
@@ -87,3 +88,4 @@ private:
     bool     clk_was_high_ = false;        // Edge detection for CLK
     uint32_t output_signals_ = 0xFFFFFFFF; // Active-low output (all released)
 };
+} // namespace device::input

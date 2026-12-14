@@ -6,6 +6,7 @@
 #include "core/device_registry.hpp"
 #include <cstdio>
 
+namespace device::input {
 Commodore1351Mouse::Commodore1351Mouse() {
     binding_.type = HostInputType::HOST_MOUSE;
     binding_.label = "Host Mouse";
@@ -71,3 +72,4 @@ static const DeviceDescriptor mouse_1351_descriptor = {
 REGISTER_DEVICE(mouse_1351_descriptor, []() {
     return std::make_unique<Commodore1351Mouse>();
 })
+} // namespace device::input

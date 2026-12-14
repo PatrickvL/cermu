@@ -20,7 +20,7 @@
 #include <memory>
 #include <string>
 
-class Datasette1530Device;
+namespace device::storage { class Datasette1530Device; }
 
 /**
  * VIC-20 System Implementation
@@ -222,7 +222,7 @@ private:
     bool initialized_ = false;
 
     // Cached peripheral pointers
-    Datasette1530Device* cached_datasette_ = nullptr;
+    device::storage::Datasette1530Device* cached_datasette_ = nullptr;
 
 public:
     // Load callback context — two contiguous regions addressable by the

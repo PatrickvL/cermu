@@ -28,6 +28,7 @@
 #include <memory>
 #include <cstdint>
 
+namespace device::storage {
 /// Maximum number of IEC drives attached simultaneously.
 inline constexpr int MAX_IEC_DRIVES = 3;
 
@@ -242,3 +243,4 @@ private:
             if (d) { has_drives_ = true; return; }
     }
 };
+} // namespace device::storage

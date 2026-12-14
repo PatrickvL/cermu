@@ -835,8 +835,8 @@ void NintendoSystem<V>::handle_controller_event(int controller, int button, bool
     if (controller < 0 || controller >= static_cast<int>(get_ports().size())) return;
 
     auto* dev = get_port(controller)->get_attached_device();
-    if (auto* pad = dynamic_cast<NesStandardController*>(dev)) {
-        pad->set_button_state(static_cast<NesStandardController::Button>(button), pressed);
+    if (auto* pad = dynamic_cast<device::input::NesStandardController*>(dev)) {
+        pad->set_button_state(static_cast<device::input::NesStandardController::Button>(button), pressed);
     }
 }
 
@@ -1458,10 +1458,10 @@ void NintendoSystem<V>::set_controller_state(int controller, uint8_t state) {
     if (controller < 0 || controller >= static_cast<int>(get_ports().size())) return;
 
     auto* dev = get_port(controller)->get_attached_device();
-    if (auto* pad = dynamic_cast<NesStandardController*>(dev)) {
+    if (auto* pad = dynamic_cast<device::input::NesStandardController*>(dev)) {
         for (int i = 0; i < 8; i++) {
             pad->set_button_state(
-                static_cast<NesStandardController::Button>(1 << i),
+                static_cast<device::input::NesStandardController::Button>(1 << i),
                 (state >> i) & 1);
         }
     }

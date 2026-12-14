@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <algorithm>
 
+namespace device::input {
 Commodore1312Paddles::Commodore1312Paddles() {
     binding_.type = HostInputType::HOST_MOUSE;
     binding_.label = "Host Mouse";
@@ -105,3 +106,4 @@ static const DeviceDescriptor paddles_1312_descriptor = {
 REGISTER_DEVICE(paddles_1312_descriptor, []() {
     return std::make_unique<Commodore1312Paddles>();
 })
+} // namespace device::input

@@ -13,7 +13,7 @@
 #include <vector>
 
 // Forward declaration — drive device for serial trap finding
-class Drive1541Device;
+namespace device::storage { class Drive1541Device; }
 
 // ── Drive emulation modes ───────────────────────────────────────────────────
 //
@@ -82,7 +82,7 @@ protected:
     // =========================================================================
 
     DriveMode      drive_mode_ = DriveMode::WARP;
-    DriveSubsystem drive_subsystem_;
+    device::storage::DriveSubsystem drive_subsystem_;
 
     /// True when drive_mode_ is WARP or ACCURATE (cycle-accurate drives active).
     bool is_drive_cycle_accurate() const {
@@ -153,7 +153,7 @@ protected:
 
     /// Find a 1541 drive for a given device number on the IEC bus.
     /// Uses get_iec_port_index() to locate the IEC serial port.
-    Drive1541Device* find_iec_drive(int device_number);
+    device::storage::Drive1541Device* find_iec_drive(int device_number);
 
     /// Update serial_traps_enabled_ flag based on attached devices.
     /// Call from on_port_device_changed() when port_index == get_iec_port_index().

@@ -574,7 +574,7 @@ bool C64System::initialize() {
 
     // Attach internal keyboard device (PORT_KEYBOARD is the last manifest port)
     {
-        auto kb_device = std::make_unique<CommodoreKeyboardDevice>(this->keyboard);
+        auto kb_device = std::make_unique<device::keyboard::CommodoreKeyboardDevice>(this->keyboard);
         auto* kb_raw = kb_device.get();
         get_port(PORT_KEYBOARD)->attach_device(kb_raw);
         owned_devices_.push_back(std::move(kb_device));
@@ -1167,7 +1167,7 @@ void C64System::handle_keyboard_event_ex(SDL_Keycode key, SDL_Scancode scancode,
             auto* iec_port = get_port(PORT_IEC_SERIAL);
             if (iec_port) {
                 for (auto* dev : iec_port->get_attached_devices()) {
-                    auto* drive = dynamic_cast<Drive1541Device*>(dev);
+                    auto* drive = dynamic_cast<device::storage::Drive1541Device*>(dev);
                     if (drive && !drive->get_fliplist().empty()) {
                         if (key == SDLK_n) drive->flip_next();
                         else                drive->flip_prev();
@@ -1201,7 +1201,7 @@ void C64System::handle_controller_event(int controller, int button, bool pressed
     auto* port = get_port(port_index);
     if (port) {
         auto* device = port->get_attached_device();
-        auto* joy = dynamic_cast<JoystickDevice*>(device);
+        auto* joy = dynamic_cast<device::input::JoystickDevice*>(device);
         if (joy) {
             // Map SDL controller buttons to joystick directions
             // SDL_CONTROLLER_BUTTON_DPAD_UP = 11, DOWN=12, LEFT=13, RIGHT=14, A=0
@@ -1464,7 +1464,7 @@ void C64System::on_port_device_changed(int port_index) {
         if (port) {
             auto* device = port->get_attached_device();
             if (device && strcmp(device->get_id(), "lightpen") == 0) {
-                cached_lightpen_ = static_cast<LightpenDevice*>(device);
+                cached_lightpen_ = static_cast<device::input::LightpenDevice*>(device);
             }
         }
     }
@@ -1476,7 +1476,7 @@ void C64System::on_port_device_changed(int port_index) {
         if (port) {
             auto* device = port->get_attached_device();
             if (device && strcmp(device->get_id(), "datasette") == 0) {
-                cached_datasette_ = static_cast<Datasette1530Device*>(device);
+                cached_datasette_ = static_cast<device::storage::Datasette1530Device*>(device);
             }
         }
     }

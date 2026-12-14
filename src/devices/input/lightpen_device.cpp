@@ -15,6 +15,7 @@
 #include "core/device_registry.hpp"
 #include <cstdio>
 
+namespace device::input {
 LightpenDevice::LightpenDevice()
 {
     binding_.type = HostInputType::HOST_MOUSE;
@@ -125,3 +126,4 @@ static const DeviceDescriptor lightpen_descriptor = {
 REGISTER_DEVICE(lightpen_descriptor, []() {
     return std::make_unique<LightpenDevice>();
 })
+} // namespace device::input

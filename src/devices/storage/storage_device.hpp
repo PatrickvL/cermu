@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 
+namespace device::storage {
 class StorageDevice : public PeripheralDevice {
 public:
     ~StorageDevice() override = default;
@@ -91,3 +92,4 @@ protected:
     std::vector<std::string> fliplist_;
     int                      fliplist_index_ = -1;
 };
+} // namespace device::storage

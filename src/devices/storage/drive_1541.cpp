@@ -41,6 +41,7 @@
 // IEC COMMAND BYTE MASKS
 // ============================================================================
 
+namespace device::storage {
 static constexpr uint8_t IEC_LISTEN    = 0x20;  // + device number
 static constexpr uint8_t IEC_TALK      = 0x40;  // + device number
 static constexpr uint8_t IEC_UNLISTEN  = 0x3F;
@@ -1048,3 +1049,4 @@ static const DeviceDescriptor drive_1541_descriptor = {
 REGISTER_DEVICE(drive_1541_descriptor, []() {
     return std::make_unique<Drive1541Device>(8);
 })
+} // namespace device::storage

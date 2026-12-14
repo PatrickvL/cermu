@@ -16,6 +16,7 @@
 // LCD PANEL TECHNOLOGY
 // ============================================================================
 
+namespace device::display {
 /// LCD panel technology — determines base optical characteristics.
 enum class LCDPanelType : uint8_t {
     STN,    ///< Super Twisted Nematic (Game Boy DMG/Pocket, Game Gear, Lynx)
@@ -77,3 +78,4 @@ struct LCDParams {
     float reflection_strength   = 0.0f;  ///< Ambient light reflection on panel surface
     float pixel_pitch_mm        = 0.0f;  ///< Physical pixel pitch in mm (0=auto)
 };
+} // namespace device::display

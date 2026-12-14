@@ -17,6 +17,7 @@
 #include <imgui.h>
 #endif
 
+namespace device::storage {
 // TAP file header
 struct TAPHeader {
     char     signature[12];  // "C64-TAPE-RAW"
@@ -271,3 +272,4 @@ static const DeviceDescriptor datasette_descriptor = {
 REGISTER_DEVICE(datasette_descriptor, []() {
     return std::make_unique<Datasette1530Device>();
 })
+} // namespace device::storage
