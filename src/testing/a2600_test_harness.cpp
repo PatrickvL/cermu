@@ -15,6 +15,8 @@
 #include "systems/atari2600/mappers/a2600_mapper_3f.hpp"
 #include "systems/atari2600/mappers/a2600_mapper_e0.hpp"
 #include <cassert>
+using namespace chip::tia_w::reg;
+using namespace chip::tia_r::reg;
 
 namespace a2600_test {
 

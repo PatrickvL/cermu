@@ -45,7 +45,6 @@ namespace chip::inline io {
 namespace pia { namespace reg {
 PIA_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
 } } // namespace pia::reg
-using namespace pia::reg;
 
 DECL_EXTRACT(PIA, PIA_DECL)
 
@@ -97,14 +96,14 @@ struct pia6820_t : public IoChipBase {
     // Register named accessors (backed by ChipBase::regs_)
 
     // Port A registers
-    uint8_t& port_a_data      = regs_.data[PORTA_DATA];   // Data register (output latch)
-    uint8_t& port_a_direction  = regs_.data[PORTA_DDR];    // Data direction register (0=input, 1=output)
-    uint8_t& port_a_control   = regs_.data[PORTA_CTRL];   // Control register
+    uint8_t& port_a_data      = regs_.data[pia::reg::PORTA_DATA];   // Data register (output latch)
+    uint8_t& port_a_direction  = regs_.data[pia::reg::PORTA_DDR];    // Data direction register (0=input, 1=output)
+    uint8_t& port_a_control   = regs_.data[pia::reg::PORTA_CTRL];   // Control register
 
     // Port B registers
-    uint8_t& port_b_data      = regs_.data[PORTB_DATA];   // Data register (output latch)
-    uint8_t& port_b_direction  = regs_.data[PORTB_DDR];    // Data direction register
-    uint8_t& port_b_control   = regs_.data[PORTB_CTRL];   // Control register
+    uint8_t& port_b_data      = regs_.data[pia::reg::PORTB_DATA];   // Data register (output latch)
+    uint8_t& port_b_direction  = regs_.data[pia::reg::PORTB_DDR];    // Data direction register
+    uint8_t& port_b_control   = regs_.data[pia::reg::PORTB_CTRL];   // Control register
     
     // Interrupt flags (read in bits 7-6 of control registers)
     bool irq_a1;                // CA1 interrupt flag (bit 7 of CRA)
@@ -167,8 +166,8 @@ private:
         debug_registry_
             .category("Port A")
             .port("Port A",
-                  RegSource{PORTA_DATA},
-                  RegSource{PORTA_DDR})
+                  RegSource{pia::reg::PORTA_DATA},
+                  RegSource{pia::reg::PORTA_DDR})
             .flag("CA1", +[](const ChipBase* c) -> uint32_t { return static_cast<PI*>(c)->ca1_state; })
             .flag("CA2", +[](const ChipBase* c) -> uint32_t { return static_cast<PI*>(c)->ca2_state; })
             .flag("IRQ A1", +[](const ChipBase* c) -> uint32_t { return static_cast<PI*>(c)->irq_a1; })
@@ -176,8 +175,8 @@ private:
 
             .category("Port B")
             .port("Port B",
-                  RegSource{PORTB_DATA},
-                  RegSource{PORTB_DDR})
+                  RegSource{pia::reg::PORTB_DATA},
+                  RegSource{pia::reg::PORTB_DDR})
             .flag("CB1", +[](const ChipBase* c) -> uint32_t { return static_cast<PI*>(c)->cb1_state; })
             .flag("CB2", +[](const ChipBase* c) -> uint32_t { return static_cast<PI*>(c)->cb2_state; })
             .flag("IRQ B1", +[](const ChipBase* c) -> uint32_t { return static_cast<PI*>(c)->irq_b1; })
@@ -227,4 +226,3 @@ struct mos6520_t : public pia6821_t {
     }
 };
 } // namespace chip::io
-using namespace chip::pia::reg;

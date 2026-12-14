@@ -18,7 +18,7 @@
 namespace chip::inline cpu {
 namespace z80 {
 
-namespace detail {
+inline namespace detail {
 
 // ============================================================================
 // Z80 Core Feature Flags (CPU execution behavior only)
@@ -201,7 +201,6 @@ template <const Z80Traits& Traits> constexpr bool has_index_registers() {
 
 } // namespace detail
 
-using namespace detail;
 
 } // namespace z80
 } // namespace chip::cpu

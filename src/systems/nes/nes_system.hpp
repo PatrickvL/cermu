@@ -75,7 +75,6 @@ namespace nes_constants {
 namespace systems::inline nintendo::nes {
 // The PPU and its register names (chip/video/nes_ppu), as before the chip namespace.
 using PPU = chip::nes_ppu::PPU;
-using namespace chip::nes_ppu::reg;
 
 
 // ============================================================================

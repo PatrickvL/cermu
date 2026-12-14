@@ -114,7 +114,6 @@ TED_DECL(DECL_REG_NOP, TED_X_FLD_NS_, DECL_CMP_NOP)
 
 DECL_EXTRACT(TED, TED_DECL)
 
-using namespace ted::reg;
 
 // Video counter / address masks
 #define TED_VC_MASK              0x3FF    // 10-bit video counter (VC/VCBASE) mask: 0..1023 (40×25 = 1000 char positions)
@@ -619,8 +618,8 @@ struct ted7360_t : public VideoChipBase {
      */
     [[nodiscard]] uint16_t get_cursor_position() const noexcept {
         return static_cast<uint16_t>(
-             regs_[CURSOR_LO]
-           | ((regs_[CURSOR_HI] & 0x03u) << 8));
+             regs_[ted::reg::CURSOR_LO]
+           | ((regs_[ted::reg::CURSOR_HI] & 0x03u) << 8));
     }
 
     // Reverse mode
@@ -670,4 +669,3 @@ private:
 #endif
 };
 } // namespace chip::video
-using namespace chip::ted::reg;

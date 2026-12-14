@@ -18,7 +18,7 @@
 namespace chip::inline cpu {
 namespace m680x0 {
 
-namespace detail {
+inline namespace detail {
 
 // ============================================================================
 // M680x0 Core Feature Flags (CPU execution behavior only)
@@ -169,7 +169,6 @@ template <const M680x0Traits& Traits> constexpr bool has_fpu() {
 
 } // namespace detail
 
-using namespace detail;
 
 } // namespace m680x0
 } // namespace chip::cpu

@@ -88,7 +88,7 @@ NES_PPU_DECL(DECL_REG_NOP, NES_PPU_X_FLD_NS_, DECL_CMP_NOP)
 
 // --- Extract register address constants ---
 namespace nes_ppu {
-namespace reg {
+inline namespace reg {
     NES_PPU_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
     constexpr uint8_t REG_COUNT = 8;
 } // namespace reg
@@ -96,7 +96,6 @@ namespace reg {
 
 namespace nes_ppu {
 
-using namespace nes_ppu::reg;
 
 class PPU : public VideoChipBase {
 public:

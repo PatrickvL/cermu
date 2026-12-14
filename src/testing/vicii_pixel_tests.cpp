@@ -17,6 +17,7 @@
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
+using namespace chip::cpu::reg;
 
 namespace vicii_test {
 

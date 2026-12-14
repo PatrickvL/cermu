@@ -178,12 +178,11 @@ static constexpr uint16_t M68K_DBG_SIZE = 98;
 DECL_EXTRACT(M68K, M68K_DECL)
 
 // ── RegisterFile constants — DECL-generated typed indices ────────
-namespace reg {
+inline namespace reg {
 M68K_DECL(DECL_X_REGIDX_, DECL_FLD_NOP, DECL_CMP_NOP)
 // SR as a single 16-bit register (DECL splits it into SR_CCR + SR_SYS bytes)
 constexpr r16 SR{68};
 } // namespace reg
-using namespace reg;
 
 // ── Pending ALU operation (for memory EA bus cycle handlers) ──────
 

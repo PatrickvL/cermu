@@ -12,6 +12,7 @@
 
 // Include processor-specific headers
 #include "../src/chip/cpu/fam65xx/mos6502.hpp"
+using namespace chip::cpu::reg;
 
 
 // ============================================================================

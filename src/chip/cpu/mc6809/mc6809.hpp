@@ -148,7 +148,7 @@ namespace mc6809 {
 // RegisterFile<20, uint16_t>.  Sub-register aliases derived manually.
 // ============================================================================
 
-namespace reg {
+inline namespace reg {
 MC6809_DECL(DECL_X_REGIDX_, DECL_FLD_NOP, DECL_CMP_NOP)
 
 constexpr r8  A  = hi_b(D);       // A is high byte of D
@@ -156,7 +156,6 @@ constexpr r8  B  = lo_b(D);       // B is low byte of D
 constexpr r8  E  = hi_b(W);       // E is high byte of W
 constexpr r8  F  = lo_b(W);       // F is low byte of W
 } // namespace reg
-using namespace reg;
 
 // ============================================================================
 // MAIN CPU TEMPLATE CLASS

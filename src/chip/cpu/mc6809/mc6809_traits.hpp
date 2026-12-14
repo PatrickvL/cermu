@@ -18,7 +18,7 @@
 namespace chip::inline cpu {
 namespace mc6809 {
 
-namespace detail {
+inline namespace detail {
 
 // ============================================================================
 // MC6809 Core Feature Flags (CPU execution behavior only)
@@ -147,7 +147,6 @@ template <const MC6809Traits& Traits> constexpr bool has_native_mode() {
 
 } // namespace detail
 
-using namespace detail;
 
 } // namespace mc6809
 } // namespace chip::cpu

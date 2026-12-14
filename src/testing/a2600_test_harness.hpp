@@ -38,8 +38,6 @@
 
 namespace a2600_test {
 
-using namespace chip::tia_w::reg;
-using namespace chip::tia_r::reg;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Constants

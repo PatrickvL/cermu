@@ -35,6 +35,7 @@ extern "C" {
 #include "../src/chip/cpu/fam65xx/rockwell65c02.hpp"
 #include "../src/chip/cpu/fam65xx/wdc_w65c02s.hpp"
 #include "../src/chip/cpu/fam65xx/wdc65c816.hpp"
+using namespace chip::cpu::reg;
 
 using namespace chip::fam65xx;
 

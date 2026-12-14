@@ -61,7 +61,6 @@ namespace chip::inline io {
 namespace mos6522 { namespace reg {
 MOS6522_DECL(DECL_X_CONST_, DECL_FLD_NOP, DECL_CMP_NOP)
 } } // namespace mos6522::reg
-using namespace mos6522::reg;
 
 DECL_EXTRACT(MOS6522, MOS6522_DECL)
 
@@ -138,8 +137,8 @@ struct mos6522_t : public IoChipBase {
 
     // I/O Ports — io_port views over DDR/data bytes in regs_[] + separate pin bytes
     // CIA pattern: io_port(ddr_ref, data_ref, pins_ref)
-    io_port<0xFF> port_a{regs_.data[DDRA], regs_.data[PORTA], port_a_pins_};
-    io_port<0xFF> port_b{regs_.data[DDRB], regs_.data[PORTB], port_b_pins_};
+    io_port<0xFF> port_a{regs_.data[mos6522::reg::DDRA], regs_.data[mos6522::reg::PORTA], port_a_pins_};
+    io_port<0xFF> port_b{regs_.data[mos6522::reg::DDRB], regs_.data[mos6522::reg::PORTB], port_b_pins_};
 
     // Callbacks for port input reads (used for keyboard matrix scanning)
     // These callbacks allow external devices (keyboard, joystick) to pull port lines LOW
@@ -164,14 +163,14 @@ struct mos6522_t : public IoChipBase {
     uint16_t timer2_counter = 0xFFFF;
 
     // Shift register
-    uint8_t& shift_register = regs_.data[SR];
+    uint8_t& shift_register = regs_.data[mos6522::reg::SR];
     uint8_t shift_counter = 0;
 
     // Control registers — reference aliases into regs_[]
-    uint8_t& acr = regs_.data[ACR];   // Auxiliary Control Register
-    uint8_t& pcr = regs_.data[PCR];   // Peripheral Control Register
-    uint8_t& ifr = regs_.data[IFR];   // Interrupt Flag Register
-    uint8_t& ier = regs_.data[IER];   // Interrupt Enable Register
+    uint8_t& acr = regs_.data[mos6522::reg::ACR];   // Auxiliary Control Register
+    uint8_t& pcr = regs_.data[mos6522::reg::PCR];   // Peripheral Control Register
+    uint8_t& ifr = regs_.data[mos6522::reg::IFR];   // Interrupt Flag Register
+    uint8_t& ier = regs_.data[mos6522::reg::IER];   // Interrupt Enable Register
 
     // Timer control
     bool timer1_running = false;
@@ -247,11 +246,11 @@ private:
         // --- Data Ports ---
         debug_registry_.category("Data Ports")
             .port("Port A",
-                  RegSource{PORTA},
-                  RegSource{DDRA})
+                  RegSource{mos6522::reg::PORTA},
+                  RegSource{mos6522::reg::DDRA})
             .port("Port B",
-                  RegSource{PORTB},
-                  RegSource{DDRB});
+                  RegSource{mos6522::reg::PORTB},
+                  RegSource{mos6522::reg::DDRB});
 
         // --- Timers (live counters/latches — not in register mirror) ---
         debug_registry_.category("Timers")
@@ -278,6 +277,5 @@ private:
 #endif
 };
 } // namespace chip::io
-using namespace chip::mos6522::reg;
 
 // Function declarations

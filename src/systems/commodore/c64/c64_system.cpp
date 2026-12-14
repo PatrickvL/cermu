@@ -47,6 +47,7 @@
 #include <cctype>
 #include <algorithm>
 #include "systems/commodore/c64/c64_constants.hpp"
+using namespace chip::cpu::reg;
 
 namespace systems::inline commodore::c64 {
 // Forward declarations

@@ -19,6 +19,7 @@
 #endif
 #include <cstdio>
 #include <memory>
+using namespace chip::mos6522::reg;
 
 namespace chip::inline io {
 #ifdef CERMU_HAS_GUI

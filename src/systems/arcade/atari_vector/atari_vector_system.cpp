@@ -37,6 +37,7 @@
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
 #endif
+using namespace chip::cpu::reg;
 
 namespace systems::inline arcade::atari_vector {
 namespace atv = atari_vector_constants;

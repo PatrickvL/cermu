@@ -370,7 +370,7 @@ enum class Operation : uint8_t {
 #include "core/register_file.hpp"
 
 namespace chip::inline cpu {
-namespace reg {
+inline namespace reg {
 
 // --- 16-bit register pairs (byte offsets into the register file) ---
 inline constexpr r16 SP  {0};   // Stack Pointer
@@ -424,11 +424,10 @@ inline constexpr r16 D = D16;   // Direct Page → D16
 enum class WidthMode : uint8_t { ACC, IDX, MEM };
 
 } // namespace reg
-using namespace reg;
 
 #ifdef _WIN32
 // winnt.h defines 'typedef CHAR *PCH;' at global scope, which clashes with
-// reg::PCH (a constexpr r8) when 'using namespace reg;' is applied.
+// reg::PCH (a constexpr r8), which the inline namespace reg exposes.
 // Force unambiguous resolution via a macro redirect.
 #define PCH reg::PCH
 #endif
@@ -514,4 +513,3 @@ struct opcode_info_t {
   constexpr opcode_info_t() : op_index(0), am_index(0), flags(0) {}
 };
 } // namespace chip::cpu
-using namespace chip::reg;

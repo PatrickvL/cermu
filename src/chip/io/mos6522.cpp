@@ -4,6 +4,7 @@
 #include <cstring>
 #include <cstdlib>
 #include <cstdio>
+using namespace chip::mos6522::reg;
 
 namespace chip::inline io {
 #ifdef CERMU_HAS_GUI

@@ -35,6 +35,7 @@ using namespace chip::ted::reg;
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
 #endif
+using namespace chip::cpu::reg;
 
 // ============================================================================
 // Hardware Traits Definition

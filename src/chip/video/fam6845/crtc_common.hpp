@@ -119,7 +119,6 @@ FAM6845_DECL(DECL_REG_NOP, FAM6845_X_FLD_NS_, DECL_CMP_NOP)
 } } // namespace fam6845::fld
 
 // Import register constants into file scope for convenient access
-using namespace fam6845::reg;
 
 // ============================================================================
 // crtc_base_t — non-template base for all CRTC / VDC variants
@@ -370,37 +369,37 @@ struct crtc_base_t : public VideoChipBase {
 
     // ── Derived state queries ────────────────────────────────────────
 
-    inline uint8_t  chars_per_line()    const { return regs_[R0_HTOTAL] + 1; }
-    inline uint8_t  visible_chars()     const { return regs_[R1_HDISPLAYED]; }
-    inline uint8_t  rows_per_frame()    const { return regs_[R4_VTOTAL] + 1; }
-    inline uint8_t  visible_rows()      const { return regs_[R6_VDISPLAYED]; }
-    inline uint8_t  scanlines_per_row() const { return regs_[R9_MAX_SCANLINE] + 1; }
+    inline uint8_t  chars_per_line()    const { return regs_[fam6845::reg::R0_HTOTAL] + 1; }
+    inline uint8_t  visible_chars()     const { return regs_[fam6845::reg::R1_HDISPLAYED]; }
+    inline uint8_t  rows_per_frame()    const { return regs_[fam6845::reg::R4_VTOTAL] + 1; }
+    inline uint8_t  visible_rows()      const { return regs_[fam6845::reg::R6_VDISPLAYED]; }
+    inline uint8_t  scanlines_per_row() const { return regs_[fam6845::reg::R9_MAX_SCANLINE] + 1; }
 
     inline uint16_t start_address() const {
-        return (static_cast<uint16_t>(regs_[R12_START_ADDR_HI]) << 8) |
-               regs_[R13_START_ADDR_LO];
+        return (static_cast<uint16_t>(regs_[fam6845::reg::R12_START_ADDR_HI]) << 8) |
+               regs_[fam6845::reg::R13_START_ADDR_LO];
     }
     inline uint16_t cursor_address() const {
-        return (static_cast<uint16_t>(regs_[R14_CURSOR_HI]) << 8) |
-               regs_[R15_CURSOR_LO];
+        return (static_cast<uint16_t>(regs_[fam6845::reg::R14_CURSOR_HI]) << 8) |
+               regs_[fam6845::reg::R15_CURSOR_LO];
     }
     inline uint16_t update_address() const {
-        return (static_cast<uint16_t>(regs_[R18_UPDATE_ADDR_HI]) << 8) |
-               regs_[R19_UPDATE_ADDR_LO];
+        return (static_cast<uint16_t>(regs_[fam6845::reg::R18_UPDATE_ADDR_HI]) << 8) |
+               regs_[fam6845::reg::R19_UPDATE_ADDR_LO];
     }
     inline uint16_t attribute_address() const {
-        return (static_cast<uint16_t>(regs_[R20_ATTR_ADDR_HI]) << 8) |
-               regs_[R21_ATTR_ADDR_LO];
+        return (static_cast<uint16_t>(regs_[fam6845::reg::R20_ATTR_ADDR_HI]) << 8) |
+               regs_[fam6845::reg::R21_ATTR_ADDR_LO];
     }
     inline uint16_t block_source_address() const {
-        return (static_cast<uint16_t>(regs_[R32_BLOCK_SRC_HI]) << 8) |
-               regs_[R33_BLOCK_SRC_LO];
+        return (static_cast<uint16_t>(regs_[fam6845::reg::R32_BLOCK_SRC_HI]) << 8) |
+               regs_[fam6845::reg::R33_BLOCK_SRC_LO];
     }
     inline bool is_display_active() const {
         return h_display_active && v_display_active;
     }
     inline uint16_t charset_base() const {
-        return static_cast<uint16_t>((regs_[R28_CHARSET_BASE] >> 4) & 0x0F) << 12;
+        return static_cast<uint16_t>((regs_[fam6845::reg::R28_CHARSET_BASE] >> 4) & 0x0F) << 12;
     }
 
 private:
@@ -464,4 +463,3 @@ struct crtc_t : public crtc_base_t {
     }
 };
 } // namespace chip::video
-using namespace chip::fam6845::reg;

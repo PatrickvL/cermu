@@ -16,8 +16,8 @@ namespace chip::inline cpu {
 namespace fam65xx {
 
 // All trait-related types live in detail:: to keep them out of the public API.
-// Internal fam65xx code pulls them in via `using namespace detail;`.
-namespace detail {
+// The namespace is inline, so internal fam65xx code names them unqualified.
+inline namespace detail {
 
 // ============================================================================
 // CPU Core Feature Flags (only CPU execution behavior)
@@ -276,7 +276,6 @@ template <const CPUTraits &Traits> constexpr bool has_apu() {
 
 // Pull detail:: types into fam65xx scope so internal headers can use
 // CPUTraits, CPUCoreFlags, CoreFlags, etc. unqualified.
-using namespace detail;
 
 } // namespace fam65xx
 } // namespace chip::cpu

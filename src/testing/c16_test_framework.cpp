@@ -30,6 +30,7 @@ using namespace chip::ted::reg;
 #include <algorithm>
 #include <chrono>
 #include <fstream>
+using namespace chip::cpu::reg;
 
 namespace c16_test {
 

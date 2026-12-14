@@ -28,7 +28,7 @@
 
 namespace chip::inline sound {
 namespace pokey {
-namespace detail {
+inline namespace detail {
 
 // ============================================================================
 // POKEY Feature Flags
@@ -124,7 +124,6 @@ struct POKEYTraits {
 
 } // namespace detail
 
-using namespace detail;
 
 } // namespace pokey
 } // namespace chip::sound

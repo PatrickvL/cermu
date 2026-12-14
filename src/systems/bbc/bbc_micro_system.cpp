@@ -465,7 +465,7 @@ void BBCMicroSystem::sys_via_port_b_write(void* context, uint8_t data) {
     // SN76489 /WE falling edge: old bit 0 was HIGH, now LOW
     if (latch_addr == 0 && (old_latch & 0x01) && !latch_data) {
         if (sys->psg_adapter_) {
-            uint8_t psg_data = sys->board_.sys_via.regs_[PORTA];
+            uint8_t psg_data = sys->board_.sys_via.regs_[chip::mos6522::reg::PORTA];
             sys->psg_adapter_->cmd_queue().push_write(sys->total_cycles_, 0, psg_data);
         }
     }

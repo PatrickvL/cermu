@@ -23,6 +23,7 @@
 #include <chrono>
 #include <fstream>
 #include <sstream>
+using namespace chip::cpu::reg;
 
 namespace c64_test {
 

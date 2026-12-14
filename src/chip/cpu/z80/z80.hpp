@@ -152,7 +152,7 @@ namespace z80 {
 // RegisterFile<28, uint16_t>.  Sub-register aliases derived manually.
 // ============================================================================
 
-namespace reg {
+inline namespace reg {
 Z80_DECL(DECL_X_REGIDX_, DECL_FLD_NOP, DECL_CMP_NOP)
 
 // Shadow register aliases — code uses AF_/BC_/DE_/HL_ (trailing underscore)
@@ -173,7 +173,6 @@ constexpr r8  L  = lo_b(HL);
 constexpr r8  W  = hi_b(WZ);
 constexpr r8  Z  = lo_b(WZ);
 } // namespace reg
-using namespace reg;
 
 // ============================================================================
 // MAIN CPU TEMPLATE CLASS

@@ -11,6 +11,7 @@
 #include "chip/cpu/fam65xx/asm6510.hpp"
 #include <cstdio>
 #include <cstring>
+using namespace chip::cpu::reg;
 
 // =============================================================================
 // SID Info Page — Full-screen display of SID header information

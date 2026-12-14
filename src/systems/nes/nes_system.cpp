@@ -41,6 +41,8 @@ NesProfileCounters g_nes_profile;
 #include <SDL.h>
 #include "gui/palette_selector.hpp"
 #endif
+using namespace chip::cpu::reg;
+using namespace chip::nes_ppu::reg;
 
 
 // PPU implementation is now in ppu/nes_ppu.cpp
