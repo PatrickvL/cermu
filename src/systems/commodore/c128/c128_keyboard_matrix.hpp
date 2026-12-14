@@ -21,5 +21,7 @@
 #define C128_KEYBOARD_ROWS 8
 #define C128_KEYBOARD_COLS 11
 
+namespace systems::inline commodore::c128 {
 // Pre-built configuration struct for commodore_keyboard_t::init()
 extern const chip::keyboard_matrix_config_t c128_keyboard_config;
+} // namespace systems::c128

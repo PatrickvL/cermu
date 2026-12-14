@@ -169,7 +169,7 @@ int main(int argc, char** argv) {
             region_index = 1;  // NTSC
         }
         
-        C64System* c64 = new C64System();
+        systems::c64::C64System* c64 = new systems::c64::C64System();
         auto cfg = c64->get_configuration();
         cfg.region_option_index = region_index;
         c64->set_configuration(cfg);

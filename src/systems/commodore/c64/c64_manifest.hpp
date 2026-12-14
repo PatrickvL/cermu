@@ -47,6 +47,7 @@
 #include "chip/memory/mos2114.hpp"
 #include "chip/io/mos6526.hpp"
 
+namespace systems::inline commodore::c64 {
 // =============================================================================
 // §0  C64 Bus Spec — manual spec (not ManifestBusSpec)
 // =============================================================================
@@ -244,3 +245,4 @@ static_assert(size_t(kC64PlaChipTable[size_t(C64PlaChipId::ram)].base_id)     ==
 
 // Number of PLA banking modes (5-bit: LORAM, HIRAM, CHAREN, EXROM, GAME)
 inline constexpr size_t kC64NumPlaModes = 32;
+} // namespace systems::c64

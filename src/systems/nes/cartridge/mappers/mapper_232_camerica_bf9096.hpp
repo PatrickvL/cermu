@@ -14,8 +14,8 @@
 
 #include "systems/nes/cartridge/nes_mapper.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper232 : public Mapper {
 private:
     uint8_t outer_block_ = 3;    // 2-bit block select (0-3), starts at last block
@@ -76,5 +76,5 @@ public:
         return false;
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

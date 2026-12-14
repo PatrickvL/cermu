@@ -40,6 +40,7 @@
  * @param subtune    0-based subtune index being played
  * @param use_cia    true if using CIA timer rate, false for VBI
  */
+namespace systems::inline commodore::c64 {
 void c64_write_sid_info_page(uint8_t* screen, uint8_t* color,
                              const sid_header_t* sid,
                              uint16_t subtune, bool use_cia);
@@ -86,3 +87,4 @@ void c64_apply_sid_load(C64System* c64, const sid_header_t* sid,
 void c64_sid_switch_subtune(C64System* c64, const sid_header_t* sid,
                              const uint8_t* payload, size_t payload_size,
                              uint16_t subtune);
+} // namespace systems::c64

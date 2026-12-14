@@ -39,6 +39,7 @@
 #include <memory>
 #include <vector>
 
+namespace systems::inline nintendo::gameboy {
 enum class GameBoyVariant { DMG, GBC };
 
 namespace gb_constants {
@@ -224,3 +225,4 @@ private:
     bus_state_t io_tick(bus_state_t pins);
     bool load_roms();
 };
+} // namespace systems::gameboy

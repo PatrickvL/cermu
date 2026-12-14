@@ -100,7 +100,7 @@ bool commodore_d64_t::read_directory(commodore_d64_directory_t* out_dir) const {
     const uint8_t* bam = data + bam_off;
     memcpy(out_dir->disk_name, bam + 0x90, 16);
     out_dir->disk_name[16] = '\0';
-    petscii_trim_padding(out_dir->disk_name, 16);
+    systems::commodore::petscii_trim_padding(out_dir->disk_name, 16);
 
     memcpy(out_dir->disk_id, bam + 0xA2, 5);
     out_dir->disk_id[5] = '\0';
@@ -133,7 +133,7 @@ bool commodore_d64_t::read_directory(commodore_d64_directory_t* out_dir) const {
 
             memcpy(de->filename, entry + 5, 16);
             de->filename[16] = '\0';
-            petscii_trim_padding(de->filename, 16);
+            systems::commodore::petscii_trim_padding(de->filename, 16);
 
             entry_count++;
         }
@@ -315,7 +315,7 @@ static int d64_list_entries(const uint8_t* data, size_t size,
         char name_buf[17]{};
         memcpy(name_buf, de.filename, 16);
         for (int j = 0; j < 16 && name_buf[j]; ++j)
-            name_buf[j] = petscii_to_ascii(static_cast<uint8_t>(name_buf[j]));
+            name_buf[j] = systems::commodore::petscii_to_ascii(static_cast<uint8_t>(name_buf[j]));
 
         auto& entry = entries[count];
         snprintf(entry.display_name, sizeof(entry.display_name),

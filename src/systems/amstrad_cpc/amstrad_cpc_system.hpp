@@ -41,6 +41,7 @@
 // CPC Model Variant
 // ============================================================================
 
+namespace systems::inline amstrad::amstrad_cpc {
 enum class CPCModel { CPC464, CPC664, CPC6128 };
 
 template<CPCModel M> struct CPCModelTraits;
@@ -278,3 +279,4 @@ private:
     static constexpr size_t kNumOverlayModes = BT::kManifest.overlay_mode_count();
     std::array<std::array<typename Bus::Snapshot, kNumOverlayModes>, 1> snapshots_;
 };
+} // namespace systems::amstrad_cpc

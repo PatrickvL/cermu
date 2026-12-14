@@ -28,7 +28,7 @@
 #include "../src/systems/nes/nes_system.hpp"
 #include "../src/systems/nes/nes_profiling.hpp"
 
-using NES = nes_system::NESSystem;
+using NES = systems::nes::NESSystem;
 
 // ============================================================================
 // Test result tracking

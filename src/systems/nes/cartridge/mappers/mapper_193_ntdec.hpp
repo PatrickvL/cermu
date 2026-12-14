@@ -18,8 +18,8 @@
 #include "systems/nes/cartridge/nes_mapper.hpp"
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper193 : public Mapper {
 private:
 
@@ -80,5 +80,5 @@ public:
         return false;
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

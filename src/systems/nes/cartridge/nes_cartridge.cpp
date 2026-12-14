@@ -15,12 +15,12 @@
 #include <iostream>
 #include <cstring>
 
-namespace nes_system {
 
 // ============================================================================
 // Phase 2: Page-pointer bank map interface
 // ============================================================================
 
+namespace systems::inline nintendo::nes {
 void Cartridge::update_bank_map(nes_bus::nes_bus_t* bus, uint8_t* ciram) {
     if (!mapper || !bus) return;
 
@@ -410,5 +410,5 @@ void Cartridge::register_debug_fields() {
         });
 }
 #endif // CERMU_HAS_CHIP_DEBUG
+} // namespace systems::nes
 
-} // namespace nes_system

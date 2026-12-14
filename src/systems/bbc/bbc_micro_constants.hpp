@@ -37,6 +37,7 @@
 //   $FEC0-$FEDF  ADC (uPD7002 — analog input)
 //   $FEE0-$FEFF  Tube ULA (second processor interface — optional)
 
+namespace systems::inline acorn::bbc {
 namespace bbc_constants {
 
     // CPU / timing
@@ -150,3 +151,4 @@ namespace bbc_constants {
     };
 
 } // namespace bbc_constants
+} // namespace systems::bbc

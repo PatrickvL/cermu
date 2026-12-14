@@ -18,6 +18,7 @@
 #include <cstring>
 #include <cstdio>
 
+namespace systems::inline amstrad::amstrad_cpc {
 using namespace chip::fam6845::reg;
 
 // ============================================================================
@@ -593,3 +594,4 @@ template class AmstradCPCSystem<CPCModel::CPC6128>;
 REGISTER_SYSTEM(cpc464_descriptor, [] { return std::make_unique<AmstradCPCSystem<CPCModel::CPC464>>(); });
 REGISTER_SYSTEM(cpc664_descriptor, [] { return std::make_unique<AmstradCPCSystem<CPCModel::CPC664>>(); });
 REGISTER_SYSTEM(cpc6128_descriptor, [] { return std::make_unique<AmstradCPCSystem<CPCModel::CPC6128>>(); });
+} // namespace systems::amstrad_cpc

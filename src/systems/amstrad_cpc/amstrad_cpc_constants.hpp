@@ -10,6 +10,7 @@
 #include <cstdint>
 #include "core/signal/sync_types.hpp"
 
+namespace systems::inline amstrad::amstrad_cpc {
 namespace amstrad_cpc_constants {
 
     // ========================================================================
@@ -94,3 +95,4 @@ namespace amstrad_cpc_constants {
     };
 
 } // namespace amstrad_cpc_constants
+} // namespace systems::amstrad_cpc

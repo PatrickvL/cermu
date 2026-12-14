@@ -6,6 +6,7 @@
 // C16 / PLUS/4 (TED) SYSTEM CONSTANTS
 // ============================================================================
 
+namespace systems::inline commodore::c16 {
 namespace c16_constants {
     // CPU / timing — PAL
     inline constexpr uint32_t CPU_FREQ_PAL           = 886724;    // PAL TED clock ÷ 2
@@ -40,3 +41,4 @@ namespace c16_constants {
     inline constexpr uint8_t  BASIC_WARMSTART_LO     = 0x12;        // Low byte of $8712
     inline constexpr uint8_t  BASIC_WARMSTART_HI     = 0x87;        // High byte of $8712
 }
+} // namespace systems::c16

@@ -29,6 +29,7 @@
 
 #define SMS_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
+namespace systems::inline sega::sms {
 // =============================================================================
 // SMS chip manifest
 // =============================================================================
@@ -138,3 +139,4 @@ private:
     bus_state_t io_tick(bus_state_t pins);
     void update_mapper();
 };
+} // namespace systems::sms

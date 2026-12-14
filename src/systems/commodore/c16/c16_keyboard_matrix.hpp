@@ -20,7 +20,9 @@
 #define C16_KEYBOARD_ROWS 8
 #define C16_KEYBOARD_COLS 8
 
+namespace systems::inline commodore::c16 {
 // Pre-built configuration struct for commodore_keyboard_t::init()
 // Contains keys[] (SDL_Keycode values) and decode tables.
 extern const chip::keyboard_matrix_config_t c16_keyboard_config;
+} // namespace systems::c16
 

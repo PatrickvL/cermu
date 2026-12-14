@@ -50,6 +50,7 @@
 // row 8: *      £(\)   +      >      ?      SPACE  [      —
 // row 9: (REPEAT key — not in matrix, wired to PIA1 CA1)
 
+namespace systems::inline commodore::pet {
 static const KeyMatrixEntry pet_matrix[] = {
     // row 0: !, #, %, &, (, ←, HOME, DEL
     // Keys "1","3","5","7","9" — unshifted = symbol, shifted = digit
@@ -185,3 +186,4 @@ const chip::keyboard_matrix_config_t pet_keyboard_config = {
     .host_bindings = pet_host_bindings,
     .num_host_bindings = sizeof(pet_host_bindings) / sizeof(pet_host_bindings[0]),
 };
+} // namespace systems::pet

@@ -17,6 +17,7 @@
 #include "systems/atari2600/mappers/a2600_mapper.hpp"
 #include <cstring>
 
+namespace systems::inline atari::atari2600 {
 struct A2600MapperCV : public A2600Mapper {
     uint8_t read(uint16_t offset) override {
         if (offset >= 0x0800) {
@@ -44,3 +45,4 @@ struct A2600MapperCV : public A2600Mapper {
 private:
     uint8_t ram_[1024] = {};
 };
+} // namespace systems::atari2600

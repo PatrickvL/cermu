@@ -16,6 +16,7 @@
 // SYSTEM DESCRIPTORS
 // ============================================================================
 
+namespace systems::inline ddr::z1013 {
 static SystemDescriptor z1013_01_descriptor = {
     "Robotron Z1013.01", "Z1013.01",
     "Robotron Z1013.01 — U880 @ 2MHz, 16KB RAM, 32×32 text (1985)",
@@ -345,3 +346,4 @@ template class Z1013System<Z1013Variant::Z1013_64>;
 REGISTER_SYSTEM(z1013_01_descriptor, [] { return std::make_unique<Z1013System<Z1013Variant::Z1013_01>>(); });
 REGISTER_SYSTEM(z1013_16_descriptor, [] { return std::make_unique<Z1013System<Z1013Variant::Z1013_16>>(); });
 REGISTER_SYSTEM(z1013_64_descriptor, [] { return std::make_unique<Z1013System<Z1013Variant::Z1013_64>>(); });
+} // namespace systems::z1013

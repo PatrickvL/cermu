@@ -55,6 +55,7 @@
 // C128 system variant (compile-time template parameter)
 // ============================================================================
 
+namespace systems::inline commodore::c128 {
 enum class C128Variant { C128, C128DCR };
 
 // Default bus state — CSG 8502 (same pinout as MOS 6510)
@@ -342,3 +343,4 @@ public:
     const SystemDescriptor& get_descriptor() const override;
     bool initialize() override;
 };
+} // namespace systems::c128

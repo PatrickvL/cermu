@@ -47,6 +47,7 @@
 // Oric Variant Template
 // ============================================================================
 
+namespace systems::inline tangerine::oric {
 enum class OricVariant { ORIC_1, ORIC_ATMOS };
 
 template<OricVariant V> struct OricVariantTraits;
@@ -214,3 +215,4 @@ private:
     static void via_port_a_write(void* context, uint8_t data);
     static uint8_t via_port_b_read(void* context, uint8_t output);
 };
+} // namespace systems::oric

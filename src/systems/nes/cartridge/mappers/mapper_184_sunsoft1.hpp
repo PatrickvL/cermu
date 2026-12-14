@@ -15,8 +15,8 @@
 #include "systems/nes/cartridge/nes_mapper.hpp"
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper184 : public Mapper {
 private:
     uint8_t chr_lo_ = 0;  // 4KB bank for $0000-$0FFF
@@ -68,5 +68,5 @@ public:
         return false;
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

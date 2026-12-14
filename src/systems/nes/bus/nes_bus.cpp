@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cstring>
 
+namespace systems::inline nintendo::nes {
 namespace nes_bus {
 
 // ============================================================================
@@ -139,7 +140,7 @@ void nes_bus_t::init_flat_mem(const uint8_t* prg_rom_data, size_t prg_rom_sz,
 // CPU Bank Map Update
 // ============================================================================
 
-void nes_bus_t::update_cpu_banks(const nes_system::MapperBankConfig& config) {
+void nes_bus_t::update_cpu_banks(const systems::nes::MapperBankConfig& config) {
     // Pages 0-4 are hardware-invariant (set once in init()).
 
     // Page 5 ($5000-$5FFF): Expansion (mapper-dependent)
@@ -184,7 +185,7 @@ void nes_bus_t::update_cpu_banks(const nes_system::MapperBankConfig& config) {
 // PPU Bank Map Update
 // ============================================================================
 
-void nes_bus_t::update_ppu_banks(const nes_system::MapperChrConfig& config,
+void nes_bus_t::update_ppu_banks(const systems::nes::MapperChrConfig& config,
                                   uint8_t* ciram_ptr) {
     // Pages 0-7 ($0000-$1FFF): CHR-ROM/RAM banks
     for (int i = 0; i < 8; i++) {
@@ -214,3 +215,4 @@ void nes_bus_t::update_ppu_banks(const nes_system::MapperChrConfig& config,
 }
 
 } // namespace nes_bus
+} // namespace systems::nes

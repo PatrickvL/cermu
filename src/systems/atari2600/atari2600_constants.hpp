@@ -11,6 +11,7 @@
 
 #include <cstdint>
 
+namespace systems::inline atari::atari2600 {
 namespace atari2600_constants {
 
     // ========================================================================
@@ -82,3 +83,4 @@ namespace atari2600_constants {
     inline constexpr uint8_t SWCHB_P1_DIFF           = 0x80;   // Player 1 difficulty (A=1, B=0)
 
 } // namespace atari2600_constants
+} // namespace systems::atari2600

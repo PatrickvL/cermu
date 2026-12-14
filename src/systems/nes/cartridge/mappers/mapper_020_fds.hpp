@@ -28,8 +28,8 @@
 #include <cstdio>
 #include <cstring>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class MapperFDS : public Mapper {
 private:
     // ---- Disk data ----
@@ -335,5 +335,5 @@ public:
         }
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

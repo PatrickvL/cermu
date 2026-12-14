@@ -32,6 +32,7 @@
 
 #define KC85_BUS_DEFAULT_STATE (chip::U880::default_bus_state())
 
+namespace systems::inline ddr::kc85 {
 // ── Variants ─────────────────────────────────────────────────────────────
 enum class KC85Variant { KC85_2, KC85_3, KC85_4 };
 
@@ -372,3 +373,4 @@ private:
     static constexpr size_t kNumOverlayModes = BT::kManifest.overlay_mode_count();
     std::array<std::array<typename Bus::Snapshot, kNumOverlayModes>, 1> snapshots_;
 };
+} // namespace systems::kc85

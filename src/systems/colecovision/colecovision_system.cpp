@@ -27,6 +27,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline coleco::colecovision {
 static HardwareTraits create_coleco_hardware_traits() {
     HardwareTraits traits = {};
 
@@ -365,3 +366,4 @@ bool ColecoVisionSystem::load_roms() {
 REGISTER_SYSTEM(coleco_descriptor, [] {
     return std::make_unique<ColecoVisionSystem>();
 });
+} // namespace systems::colecovision

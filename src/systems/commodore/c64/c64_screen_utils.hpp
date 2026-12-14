@@ -22,6 +22,7 @@
  *   A–Z → $01–$1A,  a–z → $01–$1A (same — uppercase mode),
  *   ' '–'?' → $20–$3F,  '@' → $00,  unmapped → $2E ('.')
  */
+namespace systems::inline commodore::c64 {
 uint8_t c64_ascii_to_screencode(char c);
 
 /**
@@ -79,3 +80,4 @@ void c64_fill_screen_row(uint8_t* screen, uint8_t* color,
  */
 int c64_write_hex16(uint8_t* screen, uint8_t* color,
                     int row, int col, uint16_t val, uint8_t col_val);
+} // namespace systems::c64

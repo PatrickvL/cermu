@@ -23,6 +23,7 @@
 
 #include <cstdint>
 
+namespace systems::inline nintendo::nes {
 namespace nes_bus {
 
 // ============================================================================
@@ -62,3 +63,4 @@ inline constexpr uint16_t BLOCK_APU_IO       = 0xFFFE;  // APU + controller I/O 
 inline constexpr uint16_t BLOCK_OPEN_BUS     = 0xFFFF;  // Unmapped / open bus
 
 } // namespace nes_bus
+} // namespace systems::nes

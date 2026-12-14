@@ -39,7 +39,9 @@
 #include <cstring>
 #include <cstdio>
 
+namespace systems::inline sinclair::spectrum {
 using namespace chip::z80::reg;  // PC, AF, BC, etc.
+} // namespace systems::spectrum
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -50,6 +52,7 @@ using namespace chip::z80::reg;  // PC, AF, BC, etc.
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline sinclair::spectrum {
 template<SpectrumVariant V>
 static HardwareTraits create_spectrum_hardware_traits() {
     using Traits = SpectrumVariantTraits<V>;
@@ -848,3 +851,4 @@ REGISTER_SYSTEM(spectrum48k_descriptor, [] {
 REGISTER_SYSTEM(spectrum128k_descriptor, [] {
     return std::make_unique<SpectrumSystem<SpectrumVariant::ZX128K>>();
 });
+} // namespace systems::spectrum

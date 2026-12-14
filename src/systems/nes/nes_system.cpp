@@ -30,9 +30,11 @@
 
 #include "systems/nes/nes_profiling.hpp"
 
+namespace systems::inline nintendo::nes {
 #ifdef NES_PROFILING
 NesProfileCounters g_nes_profile;
 #endif
+} // namespace systems::nes
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -40,7 +42,6 @@ NesProfileCounters g_nes_profile;
 #include "gui/palette_selector.hpp"
 #endif
 
-namespace nes_system {
 
 // PPU implementation is now in ppu/nes_ppu.cpp
 // Palette LUT is in chip/video/nes_ppu/nes_palette.h (shared header)
@@ -52,6 +53,7 @@ namespace nes_system {
 // MAIN NES SYSTEM IMPLEMENTATION
 // ============================================================================
 
+namespace systems::inline nintendo::nes {
 // Hardware traits definition
 static HardwareTraits create_nes_hardware_traits() {
     HardwareTraits traits = {};
@@ -1639,23 +1641,23 @@ void NintendoSystem<V>::set_cpu_pc(uint16_t addr) {
     board_.cpu.set(PC, addr);
 }
 
-} // namespace nes_system
 
 // ============================================================================
 // Explicit Template Instantiations
 // ============================================================================
 
-template class nes_system::NintendoSystem<nes_system::NintendoVariant::NES>;
-template class nes_system::NintendoSystem<nes_system::NintendoVariant::FAMICOM>;
+template class systems::nes::NintendoSystem<systems::nes::NintendoVariant::NES>;
+template class systems::nes::NintendoSystem<systems::nes::NintendoVariant::FAMICOM>;
 
 // ============================================================================
 // SYSTEM REGISTRATION
 // ============================================================================
 
-REGISTER_SYSTEM(nes_system::NESSystem::static_descriptor(), []() {
-    return std::make_unique<nes_system::NESSystem>();
+REGISTER_SYSTEM(systems::nes::NESSystem::static_descriptor(), []() {
+    return std::make_unique<systems::nes::NESSystem>();
 })
 
-REGISTER_SYSTEM(nes_system::FamicomSystem::static_descriptor(), []() {
-    return std::make_unique<nes_system::FamicomSystem>();
+REGISTER_SYSTEM(systems::nes::FamicomSystem::static_descriptor(), []() {
+    return std::make_unique<systems::nes::FamicomSystem>();
 })
+} // namespace systems::nes

@@ -4,6 +4,7 @@
 
 #include "systems/commodore/petscii.hpp"
 
+namespace systems::inline commodore {
 void petscii_trim_padding(char* str, int maxlen) {
     int end = maxlen - 1;
     while (end >= 0 && ((uint8_t)str[end] == 0xA0 || str[end] == ' ' || str[end] == '\0')) {
@@ -19,3 +20,4 @@ char petscii_to_ascii(uint8_t petscii) {
     if (petscii >= 0x20 && petscii <= 0x7E) return (char)petscii;           /* printable ASCII range */
     return '.';
 }
+} // namespace systems::commodore

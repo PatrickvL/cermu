@@ -28,6 +28,7 @@
 // Game variant enum
 // ============================================================================
 
+namespace systems::inline arcade::atari_vector {
 enum class AtariVectorVariant : uint8_t {
     // DVG-based
     ASTEROIDS,
@@ -151,3 +152,4 @@ namespace atari_vector_constants {
     inline constexpr uint8_t GBW_IN0_CLOCK           = 0x80;  // bit 7: 3 KHz clock
 
 }  // namespace atari_vector_constants
+} // namespace systems::atari_vector

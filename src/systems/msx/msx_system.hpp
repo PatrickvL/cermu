@@ -41,6 +41,7 @@
 // MSX Variant Template
 // ============================================================================
 
+namespace systems::inline ascii::msx {
 enum class MSXVariant { MSX1, MSX2, MSX2P };
 
 template<MSXVariant V> struct MSXVariantTraits;
@@ -345,3 +346,4 @@ private:
     bus_state_t io_tick(bus_state_t pins);
     bool load_roms();
 };
+} // namespace systems::msx

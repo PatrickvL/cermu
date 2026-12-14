@@ -40,6 +40,7 @@
 #include <memory>
 #include <cstdio>
 
+namespace systems::inline atari::atari2600 {
 namespace a2600_mapper_factory {
 
 // ========================================================================
@@ -375,3 +376,4 @@ inline std::unique_ptr<A2600Mapper> create(const uint8_t* rom, uint32_t size) {
 }
 
 } // namespace a2600_mapper_factory
+} // namespace systems::atari2600

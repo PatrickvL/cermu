@@ -31,6 +31,7 @@
 
 #include <cstdint>
 
+namespace systems::inline tangerine::oric {
 namespace oric_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -94,3 +95,4 @@ inline constexpr int KEYBOARD_ROWS               = 8;
 inline constexpr int KEYBOARD_COLS               = 8;
 
 } // namespace oric_constants
+} // namespace systems::oric

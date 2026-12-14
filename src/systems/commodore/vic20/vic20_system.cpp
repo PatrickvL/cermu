@@ -11,8 +11,10 @@
 #include <cctype>
 #include <algorithm>
 
+namespace systems::inline commodore::vic20 {
 // Forward declarations
 static KeyboardMapper* create_vic20_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
+} // namespace systems::vic20
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -49,6 +51,7 @@ static KeyboardMapper* create_vic20_keyboard_mapper(chip::commodore_keyboard_t* 
 // Hardware Traits Definition
 // ============================================================================
 
+namespace systems::inline commodore::vic20 {
 static HardwareTraits create_vic20_hardware_traits() {
     HardwareTraits traits = {};
     
@@ -1365,3 +1368,4 @@ static KeyboardMapper* create_vic20_keyboard_mapper(chip::commodore_keyboard_t* 
 REGISTER_SYSTEM(vic20_descriptor, []() {
     return std::make_unique<VIC20System>();
 })
+} // namespace systems::vic20

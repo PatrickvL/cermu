@@ -17,6 +17,7 @@
 
 #include <cstdint>
 
+namespace systems::inline apple::apple_ii {
 namespace apple_ii_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -105,3 +106,4 @@ inline constexpr uint32_t PALETTE[16] = {
 inline constexpr int KEYBOARD_BUFFER_SIZE       = 16;
 
 } // namespace apple_ii_constants
+} // namespace systems::apple_ii

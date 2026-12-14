@@ -30,6 +30,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline sega::sms {
 static HardwareTraits create_sms_hardware_traits() {
     HardwareTraits traits = {};
 
@@ -391,3 +392,4 @@ void SegaSMSSystem::handle_keyboard_event(SDL_Keycode key, bool pressed) {
 REGISTER_SYSTEM(sms_descriptor, [] {
     return std::make_unique<SegaSMSSystem>();
 });
+} // namespace systems::sms

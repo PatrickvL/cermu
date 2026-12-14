@@ -20,6 +20,7 @@
 
 #include <cstdint>
 
+namespace systems::inline ddr::kc85 {
 namespace kc85_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -99,3 +100,4 @@ inline constexpr uint32_t TSTATES_PER_FRAME    = CPU_FREQ_HZ / 50;  // ≈ 35469
 inline constexpr int DEFAULT_SAMPLE_RATE       = 44100;
 
 } // namespace kc85_constants
+} // namespace systems::kc85

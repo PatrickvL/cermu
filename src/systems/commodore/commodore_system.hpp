@@ -13,13 +13,15 @@
 #include <vector>
 
 // Forward declaration — drive device for serial trap finding
-namespace device::storage { class Drive1541Device; }
 
 // ── Drive emulation modes ───────────────────────────────────────────────────
 //
 // Controls how the IEC serial bus and attached drives are emulated.
 // Applies to all Commodore systems with an IEC port.
 
+namespace device::storage { class Drive1541Device; }
+
+namespace systems::inline commodore {
 enum class DriveMode : uint8_t {
     WARP,       ///< Cycle-accurate drive CPU, auto-warp when motor on (default)
     ACCURATE,   ///< Cycle-accurate drive CPU, no warp (real-time)
@@ -437,6 +439,7 @@ public:
     // and C16/Plus4 keyboards.
     int get_guest_keyboard_scancodes(const SDL_Scancode** out) const override;
 };
+} // namespace systems::commodore
 
 // Template definitions for serial_trap_attention/send/receive/ready live in
 // commodore_serial_traps.inl — include that file from .cpp files that call

@@ -16,8 +16,8 @@
 #include <cstdint>
 #include <cstddef>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 // Nametable mirroring modes — select how the 2KB CIRAM is mapped
 // across the four nametable slots ($2000/$2400/$2800/$2C00).
 enum class Mirror : uint8_t {
@@ -236,5 +236,5 @@ protected:
     Mirror header_mirror_ = Mirror::HORIZONTAL;
     uint8_t submapper_ = 0;
 };
+} // namespace systems::nes
 
-} // namespace nes_system

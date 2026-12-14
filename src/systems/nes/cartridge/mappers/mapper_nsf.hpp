@@ -22,8 +22,8 @@
 #include <cstdio>
 #include <cstring>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class MapperNsf : public Mapper {
 private:
     bool bankswitched_;
@@ -153,5 +153,5 @@ public:
     /// Public accessor for mapper ID logging.
     static constexpr uint8_t NSF_MAPPER_ID = 255;
 };
+} // namespace systems::nes
 
-} // namespace nes_system

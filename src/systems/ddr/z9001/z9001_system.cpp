@@ -16,6 +16,7 @@
 // SYSTEM DESCRIPTORS
 // ============================================================================
 
+namespace systems::inline ddr::z9001 {
 static SystemDescriptor z9001_descriptor = {
     "Robotron Z9001", "Z9001",
     "Robotron Z9001 — U880 @ 2.4576MHz, 16KB RAM, 40×24 text (1984)",
@@ -393,3 +394,4 @@ template class Z9001System<Z9001Variant::KC87>;
 
 REGISTER_SYSTEM(z9001_descriptor, [] { return std::make_unique<Z9001System<Z9001Variant::Z9001>>(); });
 REGISTER_SYSTEM(kc87_descriptor,  [] { return std::make_unique<Z9001System<Z9001Variant::KC87>>(); });
+} // namespace systems::z9001

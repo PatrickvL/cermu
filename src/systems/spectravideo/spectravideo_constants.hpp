@@ -33,6 +33,7 @@
 
 #include <cstdint>
 
+namespace systems::inline spectravideo::svi {
 namespace svi_constants {
 
     // ── CPU ─────────────────────────────────────────────────────────────
@@ -70,3 +71,4 @@ namespace svi_constants {
     inline constexpr int KEYBOARD_COLS               = 8;
 
 } // namespace svi_constants
+} // namespace systems::svi

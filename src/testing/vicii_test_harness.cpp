@@ -26,7 +26,7 @@ namespace vicii_test {
 //   we can't override it via RAM writes since ROM is banked in at that point.
 // ============================================================================
 
-void patch_kernal_for_test(C64System* c64) {
+void patch_kernal_for_test(systems::c64::C64System* c64) {
     if (!c64 || !c64->board_.kernal.data()) {
         log_info("VICII-TEST: WARNING — cannot patch KERNAL (ROM not loaded)\n");
         return;
@@ -405,7 +405,7 @@ static size_t build_test_program(uint8_t* buffer, size_t buffer_size) {
 // 3. INJECT TEST PROGRAM INTO RAM
 // ============================================================================
 
-void inject_test_program(C64System* c64) {
+void inject_test_program(systems::c64::C64System* c64) {
     if (!c64) return;
 
     uint8_t program[4096];
@@ -435,7 +435,7 @@ void harness_init(vicii_test_state_t* state) {
     state->max_frames = 600;  // ~10 seconds at 50/60fps
 }
 
-bool harness_poll(vicii_test_state_t* state, C64System* c64) {
+bool harness_poll(vicii_test_state_t* state, systems::c64::C64System* c64) {
     if (!state->active || !c64) return false;
 
     uint8_t* ram = c64->board_.ram.data();
@@ -459,7 +459,7 @@ bool harness_poll(vicii_test_state_t* state, C64System* c64) {
     return true;
 }
 
-void harness_read_results(vicii_test_state_t* state, C64System* c64) {
+void harness_read_results(vicii_test_state_t* state, systems::c64::C64System* c64) {
     if (!c64) return;
 
     const uint8_t* ram = c64->board_.ram.data();

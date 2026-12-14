@@ -29,6 +29,7 @@
 //   - Function keys: F1 (0,4), F2 (0,5), F3 (0,6), HELP/F7 (0,3)
 //   - No separate RESTORE key in matrix (wired directly to NMI)
 
+namespace systems::inline commodore::c16 {
 static const KeyMatrixEntry c16_matrix[] = {
     // row 0: DEL, RETURN, £, HELP/F7, F1, F2, F3, @
     { 0, 0, UKEY_CBM_DEL,       0  },
@@ -155,3 +156,4 @@ const chip::keyboard_matrix_config_t c16_keyboard_config = {
     .host_bindings = c16_host_bindings,
     .num_host_bindings = sizeof(c16_host_bindings) / sizeof(c16_host_bindings[0]),
 };
+} // namespace systems::c16

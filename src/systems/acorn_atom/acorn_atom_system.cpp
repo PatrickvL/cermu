@@ -15,6 +15,7 @@
 // SYSTEM DESCRIPTOR
 // ============================================================================
 
+namespace systems::inline acorn::acorn_atom {
 static SystemDescriptor atom_descriptor = {
     "Acorn Atom", "Atom",
     "Acorn Atom — MOS 6502 @ 1MHz, MC6847 VDG, 2KB–12KB RAM (1980)",
@@ -277,3 +278,4 @@ bool AcornAtomSystem::load_roms() {
 }
 
 REGISTER_SYSTEM(atom_descriptor, [] { return std::make_unique<AcornAtomSystem>(); });
+} // namespace systems::acorn_atom

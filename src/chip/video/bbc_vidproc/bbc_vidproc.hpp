@@ -59,7 +59,7 @@ public:
 
     // === Palette ===
 
-    static const uint32_t* get_palette()     { return bbc_constants::PALETTE; }
+    static const uint32_t* get_palette()     { return systems::bbc::bbc_constants::PALETTE; }
     static int             get_palette_size() { return 8; }
 
     // === Memory pointer — set by system during init ===
@@ -182,10 +182,10 @@ public:
     void vsync() {
         if (video_out_) {
             const uint8_t* idx = frame_indices_;
-            for (uint32_t y = 0; y < bbc_constants::DISPLAY_HEIGHT; y++) {
-                const uint8_t* line = idx + y * bbc_constants::DISPLAY_WIDTH;
+            for (uint32_t y = 0; y < systems::bbc::bbc_constants::DISPLAY_HEIGHT; y++) {
+                const uint8_t* line = idx + y * systems::bbc::bbc_constants::DISPLAY_WIDTH;
                 video_out_->drive({0, SyncFlag::HSync});
-                for (uint32_t x = 0; x < bbc_constants::DISPLAY_WIDTH; x++) {
+                for (uint32_t x = 0; x < systems::bbc::bbc_constants::DISPLAY_WIDTH; x++) {
                     video_out_->drive({line[x], SyncFlag::BeamOn});
                 }
             }
@@ -358,7 +358,7 @@ private:
         if (screen_offset >= 1000) return;
 
         // Reset held attributes at the start of each row
-        if ((screen_offset % bbc_constants::MODE7_COLS) == 0) {
+        if ((screen_offset % systems::bbc::bbc_constants::MODE7_COLS) == 0) {
             teletext_fg_   = 7;     // White
             teletext_bg_   = 0;     // Black
             teletext_gfx_  = false;
@@ -400,18 +400,18 @@ private:
         int row_idx = ra / 2;
 
         // Framebuffer position
-        uint32_t char_col = screen_offset % bbc_constants::MODE7_COLS;
-        uint32_t char_row = screen_offset / bbc_constants::MODE7_COLS;
-        if (char_row >= bbc_constants::MODE7_ROWS) return;
+        uint32_t char_col = screen_offset % systems::bbc::bbc_constants::MODE7_COLS;
+        uint32_t char_row = screen_offset / systems::bbc::bbc_constants::MODE7_COLS;
+        if (char_row >= systems::bbc::bbc_constants::MODE7_ROWS) return;
 
         uint32_t pixel_x = char_col * 16;
         uint32_t pixel_y = char_row * 10 + row_idx;
-        if (pixel_y >= bbc_constants::DISPLAY_HEIGHT) return;
-        if (pixel_x + 16 > bbc_constants::DISPLAY_WIDTH) return;
+        if (pixel_y >= systems::bbc::bbc_constants::DISPLAY_HEIGHT) return;
+        if (pixel_x + 16 > systems::bbc::bbc_constants::DISPLAY_WIDTH) return;
 
         uint8_t fg = teletext_fg_;
         uint8_t bg = teletext_bg_;
-        uint8_t* row_ptr = frame_indices_ + pixel_y * bbc_constants::DISPLAY_WIDTH;
+        uint8_t* row_ptr = frame_indices_ + pixel_y * systems::bbc::bbc_constants::DISPLAY_WIDTH;
 
         // Graphics mode: 2×3 mosaic blocks
         bool is_graphic = teletext_gfx_ && !is_control && (char_code & 0x20);
@@ -477,7 +477,7 @@ private:
 
     void render_bitmap_pixels(uint16_t ma, uint8_t ra, bool cursor, int mode) {
         uint16_t byte_addr = (ma * 8) + ra;
-        if (byte_addr >= bbc_constants::RAM_SIZE) return;
+        if (byte_addr >= systems::bbc::bbc_constants::RAM_SIZE) return;
 
         uint8_t screen_byte = memory_[byte_addr];
 
@@ -487,7 +487,7 @@ private:
         int colors = get_colors_per_mode(mode);
 
         // Determine pixel width (how many framebuffer pixels per source pixel)
-        int pixel_width = bbc_constants::DISPLAY_WIDTH / (ppb * 40);
+        int pixel_width = systems::bbc::bbc_constants::DISPLAY_WIDTH / (ppb * 40);
         if (pixel_width < 1) pixel_width = 1;
 
         // Calculate screen position from CRTC counters
@@ -497,9 +497,9 @@ private:
         uint32_t pixel_x = col * ppb * pixel_width;
         uint32_t pixel_y = row * 8 + ra;
 
-        if (pixel_y >= bbc_constants::DISPLAY_HEIGHT) return;
+        if (pixel_y >= systems::bbc::bbc_constants::DISPLAY_HEIGHT) return;
 
-        uint8_t* row_ptr = frame_indices_ + pixel_y * bbc_constants::DISPLAY_WIDTH;
+        uint8_t* row_ptr = frame_indices_ + pixel_y * systems::bbc::bbc_constants::DISPLAY_WIDTH;
 
         // Unpack screen byte into pixels based on bits-per-pixel
         for (int p = 0; p < ppb; p++) {
@@ -535,7 +535,7 @@ private:
             // Write pixel(s) as palette index to index buffer
             for (int w = 0; w < pixel_width; w++) {
                 uint32_t px = pixel_x + p * pixel_width + w;
-                if (px < bbc_constants::DISPLAY_WIDTH) {
+                if (px < systems::bbc::bbc_constants::DISPLAY_WIDTH) {
                     row_ptr[px] = physical;
                 }
             }
@@ -550,6 +550,6 @@ private:
     const uint8_t* memory_ = nullptr;  // Pointer to system RAM (set by system)
 
     // Internal pixel buffer — replaces the former IndexedFrameBuffer dependency.
-    uint8_t frame_indices_[bbc_constants::DISPLAY_WIDTH * bbc_constants::DISPLAY_HEIGHT] = {};
+    uint8_t frame_indices_[systems::bbc::bbc_constants::DISPLAY_WIDTH * systems::bbc::bbc_constants::DISPLAY_HEIGHT] = {};
 };
 } // namespace chip::video

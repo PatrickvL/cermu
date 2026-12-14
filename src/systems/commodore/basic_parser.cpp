@@ -15,6 +15,7 @@
 // BASIC V2 Parameters — Pre-defined for Common Systems
 // ============================================================================
 
+namespace systems::inline commodore {
 const commodore_basic_params_t COMMODORE_BASIC_C64 = {
     0x0801,  /* basic_start */
     0x9E,    /* sys_token */
@@ -183,3 +184,4 @@ bool commodore_basic_parse_sys(commodore_mem_read_fn mem_read, void* mem_ctx,
     }
     return false;
 }
+} // namespace systems::commodore

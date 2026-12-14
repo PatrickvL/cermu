@@ -16,6 +16,7 @@
 // CommodoreSystem — shared Commodore 8-bit base class implementation
 // ============================================================================
 
+namespace systems::inline commodore {
 bool CommodoreSystem::set_configuration(const SystemConfiguration& config) {
     config_ = config;
 
@@ -838,3 +839,4 @@ void CommodoreSystem::set_unmapped_toggle_state(SDL_Keycode key, bool pressed) {
         }
     }
 }
+} // namespace systems::commodore

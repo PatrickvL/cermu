@@ -32,6 +32,7 @@
 // CONSTRUCTOR / DESTRUCTOR
 // ============================================================================
 
+namespace systems::inline motorola::mc6809_vdg {
 template<MC6809VDGVariant V>
 MC6809VDGSystem<V>::MC6809VDGSystem()
     : System()
@@ -371,3 +372,4 @@ template class MC6809VDGSystem<MC6809VDGVariant::COCO1>;
 template class MC6809VDGSystem<MC6809VDGVariant::COCO2>;
 template class MC6809VDGSystem<MC6809VDGVariant::DRAGON32>;
 template class MC6809VDGSystem<MC6809VDGVariant::DRAGON64>;
+} // namespace systems::mc6809_vdg

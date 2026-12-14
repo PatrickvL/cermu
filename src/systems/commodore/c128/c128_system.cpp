@@ -17,10 +17,14 @@
 #include <cstring>
 #include <cstdio>
 
+namespace systems::inline commodore::c128 {
 // Forward declarations
 static KeyboardMapper* create_c128_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
+} // namespace systems::c128
+namespace systems::inline commodore::c64 {
 // C64 mapper factory — defined in c64_system.cpp, used for C64 compatibility mode
 extern KeyboardMapper* create_c64_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
+} // namespace systems::c64
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
 #endif
@@ -33,6 +37,7 @@ extern KeyboardMapper* create_c64_keyboard_mapper(chip::commodore_keyboard_t* ke
 // Addresses from VICE c128.c c128_serial_traps[].
 // ============================================================================
 
+namespace systems::inline commodore::c128 {
 // C128-mode KERNAL serial routine addresses
 static constexpr uint16_t C128_TRAP_SERIAL_LISTEN      = 0xE355;
 static constexpr uint16_t C128_TRAP_SERIAL_SA_LISTEN    = 0xE37C;
@@ -1293,7 +1298,7 @@ void C128System::enter_c64_mode() {
     // mappings would produce "dead" keys.  Using the C64 mapper ensures
     // character→matrix-position assignments stay within columns 0-7.
     if (keyboard_)
-        keyboard_mapper_.reset(create_c64_keyboard_mapper(keyboard_));
+        keyboard_mapper_.reset(c64::create_c64_keyboard_mapper(keyboard_));
 
     // Force 40-col display — VDC is inaccessible in C64 mode.
     // Setting the latch triggers the GUI signal-pipeline rebuild on the
@@ -1689,3 +1694,4 @@ bool C128DCRSystem::initialize() {
 REGISTER_SYSTEM(c128dcr_descriptor, [] {
     return std::make_unique<C128DCRSystem>();
 });
+} // namespace systems::c128

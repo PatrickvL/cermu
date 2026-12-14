@@ -40,6 +40,7 @@
 // Default bus state for the Atom — inherited from MOS 6502 defaults.
 #define ATOM_BUS_DEFAULT_STATE (chip::MOS6502::default_bus_state())
 
+namespace systems::inline acorn::acorn_atom {
 inline constexpr auto kAtomManifest = make_manifest(
     // Chips
     Slot<chip::MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
@@ -138,3 +139,4 @@ private:
     // PPI keyboard matrix callback — called before every PPI register read
     static uint8_t ppi_keyboard_scan(void* context, uint8_t port_a_output);
 };
+} // namespace systems::acorn_atom

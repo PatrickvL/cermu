@@ -15,6 +15,7 @@
 
 #include <cstdint>
 
+namespace systems::inline ddr::lc80 {
 namespace lc80_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -44,3 +45,4 @@ inline constexpr uint32_t CYCLES_PER_UPDATE    = CPU_FREQ_HZ / UPDATE_RATE_HZ;  
 inline constexpr int DEFAULT_SAMPLE_RATE       = 44100;
 
 } // namespace lc80_constants
+} // namespace systems::lc80

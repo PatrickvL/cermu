@@ -27,6 +27,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline nec::pce {
 template<PCEVariant V>
 static HardwareTraits create_pce_hardware_traits() {
     HardwareTraits traits = {};
@@ -455,3 +456,4 @@ REGISTER_SYSTEM(tg16_descriptor, [] {
 REGISTER_SYSTEM(sgx_descriptor, [] {
     return std::make_unique<PCEngineSystem<PCEVariant::SGX>>();
 });
+} // namespace systems::pce

@@ -31,6 +31,7 @@
 // VZ Variant Template
 // ============================================================================
 
+namespace systems::inline vtech::vtech_vz {
 enum class VZVariant { VZ200, VZ300 };
 
 template<VZVariant V> struct VZVariantTraits;
@@ -190,3 +191,4 @@ private:
     bool load_roms();
     void io_tick(bus_state_t& bus);   // Z80 port I/O dispatch
 };
+} // namespace systems::vtech_vz

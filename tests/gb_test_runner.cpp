@@ -55,13 +55,13 @@ static const char* verdict_str(Verdict v) {
 // Run a single ROM test
 // ============================================================================
 
-template<GameBoyVariant V>
+template<systems::gameboy::GameBoyVariant V>
 static TestResult run_one(const char* path, int max_frames, bool verbose) {
     TestResult result;
     result.path = path;
 
     // Create and initialize the system
-    GameBoySystem<V> gb;
+    systems::gameboy::GameBoySystem<V> gb;
     if (!gb.initialize()) {
         result.detail = "Failed to initialize system";
         return result;
@@ -143,27 +143,27 @@ static TestResult run_one(const char* path, int max_frames, bool verbose) {
 // Detect variant from ROM data
 // ============================================================================
 
-static GameBoyVariant detect_variant(const char* path) {
+static systems::gameboy::GameBoyVariant detect_variant(const char* path) {
     size_t size = 0;
     uint8_t* data = vfs_read_file(path, &size);
     if (!data || size < 0x150) {
         free(data);
-        return GameBoyVariant::DMG;
+        return systems::gameboy::GameBoyVariant::DMG;
     }
     uint8_t cgb_flag = data[0x143];
     free(data);
-    return (cgb_flag == 0x80 || cgb_flag == 0xC0) ? GameBoyVariant::GBC : GameBoyVariant::DMG;
+    return (cgb_flag == 0x80 || cgb_flag == 0xC0) ? systems::gameboy::GameBoyVariant::GBC : systems::gameboy::GameBoyVariant::DMG;
 }
 
 static TestResult run_auto(const char* path, int max_frames, bool verbose) {
-    GameBoyVariant v = detect_variant(path);
+    systems::gameboy::GameBoyVariant v = detect_variant(path);
     if (verbose) {
-        printf("  Variant: %s\n", v == GameBoyVariant::GBC ? "GBC" : "DMG");
+        printf("  Variant: %s\n", v == systems::gameboy::GameBoyVariant::GBC ? "GBC" : "DMG");
     }
-    if (v == GameBoyVariant::GBC)
-        return run_one<GameBoyVariant::GBC>(path, max_frames, verbose);
+    if (v == systems::gameboy::GameBoyVariant::GBC)
+        return run_one<systems::gameboy::GameBoyVariant::GBC>(path, max_frames, verbose);
     else
-        return run_one<GameBoyVariant::DMG>(path, max_frames, verbose);
+        return run_one<systems::gameboy::GameBoyVariant::DMG>(path, max_frames, verbose);
 }
 
 // ============================================================================

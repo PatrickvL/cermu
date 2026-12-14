@@ -23,12 +23,12 @@
 
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 
-namespace nes_system {
 
 // ============================================================================
 // VRC2 / VRC4 Traits
 // ============================================================================
 
+namespace systems::inline nintendo::nes {
 /// Mapper 021 — Konami VRC4a / VRC4c
 /// Games: Wai Wai World 2, Ganbare Goemon Gaiden 2.
 struct VRC4aTraits {
@@ -242,5 +242,5 @@ public:
         }
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

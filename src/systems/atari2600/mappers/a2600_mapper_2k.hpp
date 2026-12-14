@@ -8,6 +8,7 @@
 
 #include "systems/atari2600/mappers/a2600_mapper.hpp"
 
+namespace systems::inline atari::atari2600 {
 struct A2600Mapper2K : public A2600Mapper {
     uint8_t read(uint16_t offset) override {
         return rom_[offset & 0x07FF];
@@ -16,3 +17,4 @@ struct A2600Mapper2K : public A2600Mapper {
     const char* name() const override { return "2K"; }
     void reset() override {}
 };
+} // namespace systems::atari2600

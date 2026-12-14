@@ -10,6 +10,7 @@
 
 #include <cstdint>
 
+namespace systems::inline motorola::mc6809_vdg {
 namespace mc6809_vdg {
 
     // ── CPU ─────────────────────────────────────────────────────────────
@@ -40,3 +41,4 @@ namespace mc6809_vdg {
     inline constexpr int DEFAULT_SAMPLE_RATE           = 44100;
 
 } // namespace mc6809_vdg
+} // namespace systems::mc6809_vdg

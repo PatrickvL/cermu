@@ -28,6 +28,7 @@
 
 #define COLECO_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
+namespace systems::inline coleco::colecovision {
 inline constexpr auto kColecoManifest = make_manifest(
     // Chips
     Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Z80A"},
@@ -126,3 +127,4 @@ private:
     bus_state_t io_tick(bus_state_t pins);
     bool load_roms();
 };
+} // namespace systems::colecovision

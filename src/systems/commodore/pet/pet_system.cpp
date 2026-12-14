@@ -35,7 +35,9 @@
 #include "chip/video/fam6845/mc6845.hpp"
 #include "core/chip.hpp"
 
+namespace systems::inline commodore::pet {
 using namespace chip::fam6845::reg;
+} // namespace systems::pet
 
 // Include ROM loader
 #include "core/storage/rom_loader.hpp"
@@ -59,6 +61,7 @@ using namespace chip::fam6845::reg;
 // Hardware Traits Definition
 // ============================================================================
 
+namespace systems::inline commodore::pet {
 static HardwareTraits create_pet_hardware_traits() {
     HardwareTraits traits = {};
 
@@ -831,3 +834,4 @@ void PETSystem::configure_memory_map() {
 REGISTER_SYSTEM(pet_descriptor, []() {
     return std::make_unique<PETSystem>();
 })
+} // namespace systems::pet

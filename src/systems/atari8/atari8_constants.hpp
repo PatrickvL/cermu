@@ -25,6 +25,7 @@
 
 #include <cstdint>
 
+namespace systems::inline atari::atari8 {
 namespace atari8_constants {
 
     inline constexpr uint32_t CPU_FREQ_NTSC            = 1789772;
@@ -50,3 +51,4 @@ namespace atari8_constants {
     inline constexpr int DEFAULT_SAMPLE_RATE           = 44100;
 
 } // namespace atari8_constants
+} // namespace systems::atari8

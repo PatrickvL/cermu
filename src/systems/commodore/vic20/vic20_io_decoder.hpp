@@ -31,6 +31,7 @@
 #include "chip/video/vic/vic_common.hpp"
 #include "chip/io/mos6522.hpp"
 
+namespace systems::inline commodore::vic20 {
 class vic20_io_decoder_t : public ChipBase {
 public:
     vic20_io_decoder_t()
@@ -136,3 +137,4 @@ private:
     chip::mos6522_t*  via1_ = nullptr;  // VIA 1 (non-owning)
     chip::mos6522_t*  via2_ = nullptr;  // VIA 2 (non-owning)
 };
+} // namespace systems::vic20

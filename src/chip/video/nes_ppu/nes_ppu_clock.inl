@@ -185,7 +185,7 @@ inline void PPU::sprite_eval_step() {
 // PPU — Main clock (one PPU dot)
 // ============================================================================
 
-inline ppu_bus_state_t PPU::clock(ppu_bus_state_t ppu_bus) {
+inline systems::nes::ppu_bus_state_t PPU::clock(systems::nes::ppu_bus_state_t ppu_bus) {
     // PPU timing constants (duplicated from nes_constants to avoid
     // system header dependency in the chip header).
     constexpr int32_t  VBLANK_SCANLINE  = 241;

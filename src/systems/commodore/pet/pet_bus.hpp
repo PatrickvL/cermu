@@ -17,8 +17,10 @@
 #define PET_BUS_DEFAULT_STATE \
     (chip::MOS6502::default_bus_state() | BUS_DATA_MASK)
 
+namespace systems::inline commodore::pet {
 // PET bus structure
 struct pet_bus_t {
     bus_state_t state;
     bus_state_t default_state;
 };
+} // namespace systems::pet

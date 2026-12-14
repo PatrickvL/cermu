@@ -23,8 +23,8 @@
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 #include <cstring>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper210 : public Mapper {
 private:
 
@@ -130,5 +130,5 @@ public:
         }
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

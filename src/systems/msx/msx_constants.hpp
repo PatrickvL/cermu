@@ -37,6 +37,7 @@
 
 #include <cstdint>
 
+namespace systems::inline ascii::msx {
 namespace msx_constants {
 
     // ── CPU ─────────────────────────────────────────────────────────────
@@ -83,3 +84,4 @@ namespace msx_constants {
     inline constexpr int KEYBOARD_COLS                = 8;
 
 } // namespace msx_constants
+} // namespace systems::msx

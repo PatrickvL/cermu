@@ -2,6 +2,7 @@
 
 #include "chip/logic/pla.hpp"
 
+namespace systems::inline commodore::c64 {
 // Forward declare C64System
 class C64System;
 
@@ -17,3 +18,4 @@ class C64System;
 void c64_pla_render_debug(void* ctx, chip::PLA906114& pla);
 void c64_pla_render_settings(void* ctx, chip::PLA906114& pla);
 #endif
+} // namespace systems::c64

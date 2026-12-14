@@ -19,8 +19,8 @@
 #include "systems/nes/cartridge/nes_mapper.hpp"
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 template<bool Is8kPRG>
 class MapperMMC24 : public Mapper {
 private:
@@ -154,5 +154,5 @@ using Mapper009 = MapperMMC24<true>;
 
 // Mapper 010 — MMC4 (FxROM): 16KB switchable PRG
 using Mapper010 = MapperMMC24<false>;
+} // namespace systems::nes
 
-} // namespace nes_system

@@ -314,7 +314,7 @@ static int lnx_list_entries(const uint8_t* data, size_t size,
         char name_buf[17]{};
         memcpy(name_buf, le.filename, 16);
         for (int j = 0; j < 16 && name_buf[j]; ++j)
-            name_buf[j] = petscii_to_ascii(static_cast<uint8_t>(name_buf[j]));
+            name_buf[j] = systems::commodore::petscii_to_ascii(static_cast<uint8_t>(name_buf[j]));
 
         auto& entry = entries[count];
         snprintf(entry.display_name, sizeof(entry.display_name),

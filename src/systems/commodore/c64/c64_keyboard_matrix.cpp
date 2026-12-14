@@ -27,6 +27,7 @@
 // PB6:     F5       E       T      U      O      @      ↑        Q
 // PB7:     CRSR↓    LSHIFT  X      V      N      ,      /        RUNSTOP
 
+namespace systems::inline commodore::c64 {
 static const KeyMatrixEntry c64_matrix[] = {
     // row 0 (PB0): DEL, 3, 5, 7, 9, +, £, 1
     //              PA0  PA1  PA2  PA3  PA4  PA5  PA6  PA7
@@ -170,3 +171,4 @@ const chip::keyboard_matrix_config_t c64_keyboard_config = {
     .host_bindings = c64_host_bindings,
     .num_host_bindings = sizeof(c64_host_bindings) / sizeof(c64_host_bindings[0]),
 };
+} // namespace systems::c64

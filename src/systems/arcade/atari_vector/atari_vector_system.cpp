@@ -38,6 +38,7 @@
 #include <imgui.h>
 #endif
 
+namespace systems::inline arcade::atari_vector {
 namespace atv = atari_vector_constants;
 
 // ============================================================================
@@ -2737,3 +2738,4 @@ REGISTER_SYSTEM(descriptor_instance<AtariVectorVariant::GRAVITAR>(), [] { return
 REGISTER_SYSTEM(descriptor_instance<AtariVectorVariant::SPACE_DUEL>(), [] { return std::make_unique<SpaceDuelSystem>(); });
 REGISTER_SYSTEM(descriptor_instance<AtariVectorVariant::BLACK_WIDOW>(), [] { return std::make_unique<BlackWidowSystem>(); });
 REGISTER_SYSTEM(descriptor_instance<AtariVectorVariant::MAJOR_HAVOC>(), [] { return std::make_unique<MajorHavocSystem>(); });
+} // namespace systems::atari_vector

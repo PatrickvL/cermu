@@ -37,6 +37,7 @@
 #include <cstdint>
 #include <memory>
 
+namespace systems::inline sega::genesis {
 enum class GenesisVariant { GENESIS, MEGADRIVE };
 
 namespace genesis_constants {
@@ -179,3 +180,4 @@ private:
     bus_state_t m68k_bus_dispatch(bus_state_t pins);
     bool load_roms();
 };
+} // namespace systems::genesis

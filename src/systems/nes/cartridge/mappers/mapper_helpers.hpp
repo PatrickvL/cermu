@@ -29,7 +29,7 @@
 
 #include "systems/nes/cartridge/nes_mapper.hpp"
 
-namespace nes_system {
+namespace systems::inline nintendo::nes {
 namespace mapper_helpers {
 
 // ============================================================================
@@ -442,4 +442,4 @@ struct VRCIRQ {
 };
 
 } // namespace mapper_helpers
-} // namespace nes_system
+} // namespace systems::nes

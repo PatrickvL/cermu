@@ -29,4 +29,6 @@
  * @param c64  Initialized C64 system with KERNAL ROM loaded.
  * @return     true if patch was applied, false otherwise.
  */
+namespace systems::inline commodore::c64 {
 bool c64_patch_skip_memtest(C64System* c64);
+} // namespace systems::c64

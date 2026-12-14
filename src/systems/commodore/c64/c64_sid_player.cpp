@@ -16,6 +16,7 @@
 // SID Info Page — Full-screen display of SID header information
 // =============================================================================
 
+namespace systems::inline commodore::c64 {
 void c64_write_sid_info_page(uint8_t* screen, uint8_t* color,
                              const sid_header_t* sid,
                              uint16_t subtune, bool use_cia) {
@@ -628,3 +629,4 @@ void c64_sid_switch_subtune(C64System* c64, const sid_header_t* sid,
 
     log_info("C64: Switched to subtune %u/%u\n", subtune + 1, sid->num_songs);
 }
+} // namespace systems::c64

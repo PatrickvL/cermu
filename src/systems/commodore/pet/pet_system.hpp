@@ -46,6 +46,7 @@
  * $F000–$FFFF  4KB   KERNAL ROM
  */
 
+namespace systems::inline commodore::pet {
 inline constexpr auto kPETManifest = make_manifest(
     // Chips
     Slot<chip::MOS6502>{.label = "MOS 6502"},
@@ -215,3 +216,4 @@ private:
     // Keyboard row select state (written by PIA1 Port A output)
     uint8_t keyboard_row_select_ = 0;
 };
+} // namespace systems::pet

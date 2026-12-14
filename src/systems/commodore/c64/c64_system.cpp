@@ -48,6 +48,7 @@
 #include <algorithm>
 #include "systems/commodore/c64/c64_constants.hpp"
 
+namespace systems::inline commodore::c64 {
 // Forward declarations
 KeyboardMapper* create_c64_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
 
@@ -1865,3 +1866,4 @@ KeyboardMapper* create_c64_keyboard_mapper(chip::commodore_keyboard_t* keyboard)
 REGISTER_SYSTEM(c64_descriptor, []() {
     return std::make_unique<C64System>();
 })
+} // namespace systems::c64

@@ -10,6 +10,7 @@
 #include "systems/commodore/commodore_system.hpp"
 #include "devices/storage/drive_1541.hpp"
 
+namespace systems::inline commodore {
 template <typename CPU>
 bool CommodoreSystem::serial_trap_attention(CPU& cpu, uint8_t* ram, uint16_t resume_pc) {
     uint8_t iecdata = ram[IEC::ZP_BSOUR];
@@ -126,3 +127,4 @@ bool CommodoreSystem::serial_trap_ready(CPU& cpu, uint16_t resume_pc) {
     cpu.transition_to_fetch();
     return true;
 }
+} // namespace systems::commodore

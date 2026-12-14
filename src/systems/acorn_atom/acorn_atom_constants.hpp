@@ -15,6 +15,7 @@
 
 #include <cstdint>
 
+namespace systems::inline acorn::acorn_atom {
 namespace acorn_atom_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -48,3 +49,4 @@ inline constexpr int DEFAULT_SAMPLE_RATE       = 44100;
 inline constexpr int KEYBOARD_ROWS             = 10;
 
 } // namespace acorn_atom_constants
+} // namespace systems::acorn_atom

@@ -48,6 +48,7 @@
 #include "systems/atari2600/mappers/a2600_mapper.hpp"
 #include <cstring>
 
+namespace systems::inline atari::atari2600 {
 struct A2600MapperAR : public A2600Mapper {
     static constexpr uint32_t BANK_SIZE  = 2048;
     static constexpr uint32_t RAM_SIZE   = 3 * BANK_SIZE;             // 6KB
@@ -292,3 +293,4 @@ private:
         bios[0x7FE] = 0x00; bios[0x7FF] = 0xF8;  // IRQ   → $F800
     }
 };
+} // namespace systems::atari2600

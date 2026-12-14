@@ -21,6 +21,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline tangerine::oric {
 template<OricVariant V>
 static HardwareTraits create_oric_hardware_traits() {
     using Traits = OricVariantTraits<V>;
@@ -380,3 +381,4 @@ REGISTER_SYSTEM(oric1_descriptor, [] {
 REGISTER_SYSTEM(oric_atmos_descriptor, [] {
     return std::make_unique<OricSystem<OricVariant::ORIC_ATMOS>>();
 });
+} // namespace systems::oric

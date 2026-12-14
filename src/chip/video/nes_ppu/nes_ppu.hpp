@@ -30,7 +30,7 @@
 #include "chip/video/nes_ppu/nes_palette.hpp"
 
 // Forward declarations
-namespace nes_system {
+namespace systems::inline nintendo::nes {
     class Cartridge;
 }
 
@@ -107,7 +107,7 @@ public:
     //
     // CIRAM (2KB nametable VRAM) now lives in the flat mem (nes_bus_t).
     // ciram_ is a non-owning pointer set by connect_bus().
-    static constexpr size_t CIRAM_SIZE = nes_bus::CIRAM_SIZE;
+    static constexpr size_t CIRAM_SIZE = systems::nes::nes_bus::CIRAM_SIZE;
     uint8_t* ciram_ = nullptr;
 
     // OAM entry — 4-byte POD mapping directly to NES hardware layout.
@@ -384,8 +384,8 @@ public:
     // Service a CPU bus cycle targeting the PPU register window ($2000-$2007).
     // Receives: cpu_bus (current CPU bus), ppu_bus (for NMI output updates).
     // Returns: {cpu_bus, ppu_bus} — caller stores both snapshots.
-    std::pair<bus_state_t, ppu_bus_state_t> service_cpu_bus(
-        bus_state_t cpu_bus, ppu_bus_state_t ppu_bus);
+    std::pair<bus_state_t, systems::nes::ppu_bus_state_t> service_cpu_bus(
+        bus_state_t cpu_bus, systems::nes::ppu_bus_state_t ppu_bus);
 
     // Read-only peek for debug/GUI (no side-effects on PPU state).
     uint8_t cpu_peek(uint16_t addr) const;
@@ -398,13 +398,13 @@ public:
     // Main PPU tick — one dot.  Receives the PPU bus state (snapshot
     // from end of previous tick), returns the updated PPU bus state.
     // The caller stores the returned value as the new PPU bus snapshot.
-    ppu_bus_state_t clock(ppu_bus_state_t ppu_bus);
+    systems::nes::ppu_bus_state_t clock(systems::nes::ppu_bus_state_t ppu_bus);
 
     // Connect cartridge for CHR data access and mapper interaction
-    void connect_cartridge(nes_system::Cartridge* cartridge);
+    void connect_cartridge(systems::nes::Cartridge* cartridge);
 
     // Connect bus for page-pointer VRAM access and CIRAM pointer
-    void connect_bus(nes_bus::nes_bus_t* bus) {
+    void connect_bus(systems::nes::nes_bus::nes_bus_t* bus) {
         bus_ptr_ = bus;
         if (bus) ciram_ = bus->ciram;
     }
@@ -415,13 +415,13 @@ public:
     // NMI output level — true when /NMI is asserted (active LOW).
     // Reads from the caller-provided ppu_bus; the system passes the
     // current PPU bus state after clock() returns.
-    static bool nmi_output(ppu_bus_state_t ppu_bus) {
+    static bool nmi_output(systems::nes::ppu_bus_state_t ppu_bus) {
         return !PPU_BUS_GET_BIT(ppu_bus, BUS_NMI_BIT);
     }
 
 private:
-    nes_system::Cartridge* cart_ = nullptr;
-    nes_bus::nes_bus_t* bus_ptr_ = nullptr;   // Page-pointer bus for VRAM reads
+    systems::nes::Cartridge* cart_ = nullptr;
+    systems::nes::nes_bus::nes_bus_t* bus_ptr_ = nullptr;   // Page-pointer bus for VRAM reads
 
     // CPU data bus helpers — model the capacitive retention on the
     // PPU's CPU-side data pins (io_latch_).  On real silicon every
@@ -552,7 +552,7 @@ private:
     //
     // Uses vbl_flag_internal_ (set at dot 1) rather than regs_[PPUSTATUS] bit 7
     // (visible at dot 2) so NMI asserts at the correct PPU clock.
-    inline void update_nmi_output(ppu_bus_state_t& ppu_bus) {
+    inline void update_nmi_output(systems::nes::ppu_bus_state_t& ppu_bus) {
         if (vbl_flag_internal_ && (regs_[PPUCTRL] & 0x80)) {
             PPU_BUS_CLR_BIT(ppu_bus, BUS_NMI_BIT);  // active low = asserted
         } else {

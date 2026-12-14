@@ -19,6 +19,7 @@
 // Font Data
 // ============================================================================
 
+namespace systems::inline rca::chip8 {
 // Standard CHIP-8 font — 5 bytes per glyph, 16 glyphs (0–F)
 static const uint8_t chip8_font[80] = {
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
@@ -1248,3 +1249,4 @@ int Chip8System::map_sdl_key_to_chip8(int sdl_key) {
 REGISTER_SYSTEM(chip8_descriptor, []() {
     return std::make_unique<Chip8System>();
 })
+} // namespace systems::chip8

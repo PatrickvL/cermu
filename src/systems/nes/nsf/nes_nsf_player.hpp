@@ -22,10 +22,11 @@
 #include <cstdint>
 #include <memory>
 
+
+
 namespace chip::inline video::nes_ppu { class PPU; }
 
-namespace nes_system {
-
+namespace systems::inline nintendo::nes {
 using PPU = chip::nes_ppu::PPU;
 class Mapper;
 
@@ -105,5 +106,5 @@ private:
         uint16_t load_addr,
         size_t prg_rom_size);
 };
+} // namespace systems::nes
 
-} // namespace nes_system

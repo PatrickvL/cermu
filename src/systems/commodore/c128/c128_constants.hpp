@@ -20,6 +20,7 @@
 
 #include <cstdint>
 
+namespace systems::inline commodore::c128 {
 namespace c128_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -92,3 +93,4 @@ inline constexpr int KEYBOARD_COLS              = 11;
 inline constexpr int KEYBOARD_ROWS              = 8;
 
 } // namespace c128_constants
+} // namespace systems::c128

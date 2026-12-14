@@ -22,6 +22,7 @@
  * Write a contiguous block of bytes using the context's callbacks.
  * Uses write_block if available, otherwise falls back to write_byte loop.
  */
+namespace systems::inline commodore {
 static void ctx_write_block(const commodore_load_context_t* ctx,
                             uint16_t addr, const uint8_t* data, size_t len)
 {
@@ -367,3 +368,4 @@ bool commodore_apply_load_result(const commodore_load_context_t* ctx,
             return false;
     }
 }
+} // namespace systems::commodore

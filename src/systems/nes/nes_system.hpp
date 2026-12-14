@@ -33,6 +33,7 @@
 // NES SYSTEM CONSTANTS
 // ============================================================================
 
+namespace systems::inline nintendo::nes {
 namespace nes_constants {
     // Timing constants
     constexpr uint32_t CPU_FREQ_NTSC = 1789773;  // Hz
@@ -53,6 +54,7 @@ namespace nes_constants {
     constexpr uint32_t INES_CHR_BANK_SIZE = 8192;         // 8KB CHR-ROM/RAM bank
     constexpr uint32_t INES_PRG_RAM_DEFAULT = 8192;       // default 8KB PRG-RAM
 }
+} // namespace systems::nes
 
 #include "chip/cpu/fam65xx/ricoh_2a03.hpp"
 #include "core/chip.hpp"
@@ -69,8 +71,8 @@ namespace nes_constants {
 #define NES_BUS_DEFAULT_STATE \
     (chip::RICOH_2A03::default_bus_state())
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 // The PPU and its register names (chip/video/nes_ppu), as before the chip namespace.
 using PPU = chip::nes_ppu::PPU;
 using namespace chip::nes_ppu::reg;
@@ -309,5 +311,5 @@ private:
 // Convenience type aliases
 using NESSystem     = NintendoSystem<NintendoVariant::NES>;
 using FamicomSystem = NintendoSystem<NintendoVariant::FAMICOM>;
+} // namespace systems::nes
 
-} // namespace nes_system

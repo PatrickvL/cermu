@@ -29,6 +29,7 @@
 
 #include <cstdint>
 
+namespace systems::inline memotech::memotech_mtx {
 namespace mtx_constants {
 
     // ── CPU ─────────────────────────────────────────────────────────────
@@ -63,3 +64,4 @@ namespace mtx_constants {
     inline constexpr int KEYBOARD_COLS               = 8;
 
 } // namespace mtx_constants
+} // namespace systems::memotech_mtx

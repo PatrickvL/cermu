@@ -33,6 +33,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline atari::atari_st {
 template<AtariSTVariant V>
 static HardwareTraits create_atari_st_hardware_traits() {
     HardwareTraits traits = {};
@@ -556,3 +557,4 @@ REGISTER_SYSTEM(atari_ste_descriptor, [] {
 REGISTER_SYSTEM(atari_mega_st_descriptor, [] {
     return std::make_unique<AtariSTSystem<AtariSTVariant::MEGA_ST>>();
 });
+} // namespace systems::atari_st

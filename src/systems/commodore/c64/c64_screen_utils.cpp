@@ -4,6 +4,7 @@
 
 #include "systems/commodore/c64/c64_screen_utils.hpp"
 
+namespace systems::inline commodore::c64 {
 uint8_t c64_ascii_to_screencode(char c) {
     // Used for labels — always uppercase.  In upper/lower charset mode,
     // uppercase glyphs are at screen codes $41–$5A.
@@ -105,3 +106,4 @@ int c64_write_hex16(uint8_t* screen, uint8_t* color,
     }
     return 5;
 }
+} // namespace systems::c64

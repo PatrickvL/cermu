@@ -21,7 +21,9 @@
 #include <cstring>
 #include <cstdio>
 
+namespace systems::inline acorn::bbc {
 using namespace chip::fam6845::reg;
+} // namespace systems::bbc
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -31,6 +33,7 @@ using namespace chip::fam6845::reg;
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline acorn::bbc {
 template<BBCMasterVariant V>
 static HardwareTraits create_bbc_master_hardware_traits() {
     using Traits = BBCMasterVariantTraits<V>;
@@ -579,3 +582,4 @@ REGISTER_SYSTEM(bbc_bplus_descriptor, [] {
 REGISTER_SYSTEM(bbc_master_descriptor, [] {
     return std::make_unique<BBCMasterSystem<BBCMasterVariant::MASTER_128>>();
 });
+} // namespace systems::bbc

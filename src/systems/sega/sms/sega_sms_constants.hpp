@@ -27,6 +27,7 @@
 
 #include <cstdint>
 
+namespace systems::inline sega::sms {
 namespace sms_constants {
 
     // ── CPU ─────────────────────────────────────────────────────────────
@@ -67,3 +68,4 @@ namespace sms_constants {
     inline constexpr uint16_t MAPPER_BANK2             = 0xFFFF;
 
 } // namespace sms_constants
+} // namespace systems::sms

@@ -31,7 +31,7 @@ namespace c64_test {
 // =============================================================================
 
 // Install the $D7FF debug register interceptor via debug cart mechanism
-void TestFramework::install_debug_intercept(C64System* c64) {
+void TestFramework::install_debug_intercept(systems::c64::C64System* c64) {
     if (debug_intercept_installed_) return;
 
     c64->enable_debug_cart(true);
@@ -42,14 +42,14 @@ void TestFramework::install_debug_intercept(C64System* c64) {
 }
 
 // Uninstall the interceptor
-void TestFramework::uninstall_debug_intercept(C64System* c64) {
+void TestFramework::uninstall_debug_intercept(systems::c64::C64System* c64) {
     if (!debug_intercept_installed_) return;
 
     c64->enable_debug_cart(false);
     debug_intercept_installed_ = false;
 }
 
-void TestFramework::sync_debug_cart(C64System* c64) {
+void TestFramework::sync_debug_cart(systems::c64::C64System* c64) {
     if (c64->debug_cart_written()) {
         debug_intercept_.value = c64->debug_cart_value();
         debug_intercept_.written = true;
@@ -399,7 +399,7 @@ struct TickLoopResult {
     uint8_t border_color;
 };
 
-static TickLoopResult tick_loop_protected(C64System* c64, uint32_t max_cycles, io_write_intercept_t* intercept) {
+static TickLoopResult tick_loop_protected(systems::c64::C64System* c64, uint32_t max_cycles, io_write_intercept_t* intercept) {
     TickLoopResult r = {};
     r.reason = 1; // timeout by default
     
@@ -483,7 +483,7 @@ static int seh_call(void(*func)(void*), void* arg) {
 struct RunTestArgs {
     TestFramework* fw;
     const TestDescriptor* test;
-    C64System* c64;
+    systems::c64::C64System* c64;
     TestResult result;
 };
 
@@ -493,7 +493,7 @@ static void run_test_thunk(void* arg) {
 }
 #endif // CERMU_HAS_SEH
 
-TestResult TestFramework::run_test_safe(const TestDescriptor& test, C64System* c64) {
+TestResult TestFramework::run_test_safe(const TestDescriptor& test, systems::c64::C64System* c64) {
 #ifdef CERMU_HAS_SEH
     RunTestArgs args;
     args.fw = this;
@@ -517,7 +517,7 @@ TestResult TestFramework::run_test_safe(const TestDescriptor& test, C64System* c
 #endif
 }
 
-TestResult TestFramework::run_test(const TestDescriptor& test, C64System* c64) {
+TestResult TestFramework::run_test(const TestDescriptor& test, systems::c64::C64System* c64) {
     TestResult result;
     result.test = test;
     
@@ -623,7 +623,7 @@ TestEnvironment TestFramework::detect_test_environment(const TestDescriptor& tes
 }
 
 // Execute KERNAL boot sequence
-bool TestFramework::execute_kernal_boot(C64System* c64) {
+bool TestFramework::execute_kernal_boot(systems::c64::C64System* c64) {
     auto& cpu = c64->board_.cpu;
     
     // Read KERNAL reset vector from ROM via the new MemoryBus
@@ -673,7 +673,7 @@ bool TestFramework::execute_kernal_boot(C64System* c64) {
 }
 
 // Execute BASIC boot sequence (KERNAL + BASIC initialization)
-bool TestFramework::execute_basic_boot(C64System* c64, const TestDescriptor& test, uint16_t sys_addr) {
+bool TestFramework::execute_basic_boot(systems::c64::C64System* c64, const TestDescriptor& test, uint16_t sys_addr) {
     auto& cpu = c64->board_.cpu;
     
     if (verbose_) {
@@ -770,7 +770,7 @@ bool TestFramework::execute_basic_boot(C64System* c64, const TestDescriptor& tes
     return true;
 }
 
-bool TestFramework::load_test_program(const TestDescriptor& test, C64System* c64) {
+bool TestFramework::load_test_program(const TestDescriptor& test, systems::c64::C64System* c64) {
     std::string full_path = vice_testprogs_path_ + "/" + test.path;
     
     // Reset C64 system (reset all components)
@@ -866,7 +866,7 @@ bool TestFramework::load_test_program(const TestDescriptor& test, C64System* c64
 
     
 // Detect test protocol based on test characteristics
-TestProtocol TestFramework::detect_test_protocol(const TestDescriptor& test, C64System* c64) {
+TestProtocol TestFramework::detect_test_protocol(const TestDescriptor& test, systems::c64::C64System* c64) {
     // If protocol is already specified, use it
     if (test.protocol != TestProtocol::AUTO_DETECT) {
         return test.protocol;
@@ -939,7 +939,7 @@ uint16_t TestFramework::calculate_basic_entry_point(chip::RAMChip* ram, uint16_t
     return addr;
 }
 // Detect if CPU is stuck in infinite loop and check border color
-bool TestFramework::detect_infinite_loop(C64System* c64, uint16_t& loop_pc, uint32_t check_cycles) {
+bool TestFramework::detect_infinite_loop(systems::c64::C64System* c64, uint16_t& loop_pc, uint32_t check_cycles) {
     auto& cpu = c64->board_.cpu;
     uint16_t pc = cpu.get(PC);
     
@@ -967,7 +967,7 @@ bool TestFramework::detect_infinite_loop(C64System* c64, uint16_t& loop_pc, uint
 }
 
 // Get current VIC-II border color
-uint8_t TestFramework::get_border_color(C64System* c64) {
+uint8_t TestFramework::get_border_color(systems::c64::C64System* c64) {
     if (!c64) {
         return 0;
     }
@@ -978,7 +978,7 @@ uint8_t TestFramework::get_border_color(C64System* c64) {
 }
 
 // Enhanced exitcode test with multi-protocol support
-TestResult TestFramework::run_exitcode_test_enhanced(const TestDescriptor& test, C64System* c64) {
+TestResult TestFramework::run_exitcode_test_enhanced(const TestDescriptor& test, systems::c64::C64System* c64) {
     TestResult result;
     result.test = test;
     result.status = TestStatus::TIMEOUT;
@@ -1226,7 +1226,7 @@ TestResult TestFramework::run_exitcode_test_enhanced(const TestDescriptor& test,
     return result;
 }
 
-TestResult TestFramework::run_exitcode_test(const TestDescriptor& test, C64System* c64) {
+TestResult TestFramework::run_exitcode_test(const TestDescriptor& test, systems::c64::C64System* c64) {
     TestResult result;
     result.test = test;
     result.status = TestStatus::TIMEOUT;
@@ -1358,7 +1358,7 @@ TestResult TestFramework::run_exitcode_test(const TestDescriptor& test, C64Syste
     return result;
 }
 
-TestResult TestFramework::run_screenshot_test(const TestDescriptor& test, C64System* c64) {
+TestResult TestFramework::run_screenshot_test(const TestDescriptor& test, systems::c64::C64System* c64) {
     TestResult result;
     result.test = test;
     result.status = TestStatus::TIMEOUT;
@@ -1527,7 +1527,7 @@ TestResult TestFramework::run_screenshot_test(const TestDescriptor& test, C64Sys
     return result;
 }
 
-std::vector<TestResult> TestFramework::run_tests(const std::vector<TestDescriptor>& tests, C64System* c64) {
+std::vector<TestResult> TestFramework::run_tests(const std::vector<TestDescriptor>& tests, systems::c64::C64System* c64) {
     std::vector<TestResult> results;
     
     log_info("\n=== Running %zu tests ===\n", tests.size());
@@ -1553,7 +1553,7 @@ std::vector<TestResult> TestFramework::run_tests(const std::vector<TestDescripto
     return results;
 }
 
-std::vector<TestResult> TestFramework::run_all_tests(C64System* c64, const TestFilter& filter) {
+std::vector<TestResult> TestFramework::run_all_tests(systems::c64::C64System* c64, const TestFilter& filter) {
     std::vector<TestDescriptor> tests = get_filtered_tests(filter);
     return run_tests(tests, c64);
 }
@@ -1727,7 +1727,7 @@ bool TestFramework::requires_reconfiguration(const TestDescriptor& test) const {
 }
 
 // Create a C64 system configured for the specific test
-C64System* TestFramework::create_system_for_test(const TestDescriptor& test) {
+systems::c64::C64System* TestFramework::create_system_for_test(const TestDescriptor& test) {
     // Determine required video standard
     bool needs_pal = static_cast<int>(test.required_hw & HardwareConfig::VICII_PAL) != 0;
     bool needs_ntsc = (static_cast<int>(test.required_hw & HardwareConfig::VICII_NTSC) != 0) ||
@@ -1751,7 +1751,7 @@ C64System* TestFramework::create_system_for_test(const TestDescriptor& test) {
     }
     
     // Create the system
-    C64System* c64 = new C64System();
+    systems::c64::C64System* c64 = new systems::c64::C64System();
     auto cfg = c64->get_configuration();
     cfg.region_option_index = region_index;
     c64->set_configuration(cfg);
@@ -1794,7 +1794,7 @@ C64System* TestFramework::create_system_for_test(const TestDescriptor& test) {
 // Run a single test with automatic system creation
 TestResult TestFramework::run_test_with_config(const TestDescriptor& test) {
     // Create system configured for this test
-    C64System* c64 = create_system_for_test(test);
+    systems::c64::C64System* c64 = create_system_for_test(test);
     if (!c64) {
         TestResult result;
         result.test = test;
@@ -1818,7 +1818,7 @@ std::vector<TestResult> TestFramework::run_tests_with_auto_config(const std::vec
     
     log_info("\n=== Running %zu tests with automatic hardware configuration ===\n", tests.size());
     
-    C64System* current_c64 = nullptr;
+    systems::c64::C64System* current_c64 = nullptr;
     uint32_t* current_framebuffer = nullptr;  // Track framebuffer for cleanup
     
     for (size_t i = 0; i < tests.size(); i++) {

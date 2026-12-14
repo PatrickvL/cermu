@@ -46,6 +46,7 @@
 // The shared region [32..34] enables zero-cost bitmixing between bus words.
 // ============================================================================
 
+namespace systems::inline nintendo::nes {
 using ppu_bus_state_t = uint64_t;
 
 // ============================================================================
@@ -150,3 +151,4 @@ using ppu_bus_state_t = uint64_t;
 static_assert(BUS_RES_BIT == 32, "BUS_RES_BIT must be at position 32 for PPU bitmix");
 static_assert(BUS_IRQ_BIT == 33, "BUS_IRQ_BIT must be at position 33 for PPU bitmix");
 static_assert(BUS_NMI_BIT == 34, "BUS_NMI_BIT must be at position 34 for PPU bitmix");
+} // namespace systems::nes

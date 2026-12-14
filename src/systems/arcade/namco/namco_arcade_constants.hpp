@@ -20,6 +20,7 @@
 
 #include <cstdint>
 
+namespace systems::inline arcade::namco_arcade {
 namespace namco_arcade_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -52,3 +53,4 @@ inline constexpr int COLORTABLE_PROM_SIZE      = 0x0100;    // 256 bytes color t
 inline constexpr int WAVEFORM_ROM_SIZE         = 0x0100;    // 256 bytes (8 waveforms × 32 samples)
 
 } // namespace namco_arcade_constants
+} // namespace systems::namco_arcade

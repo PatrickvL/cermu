@@ -23,8 +23,8 @@
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 #include <cstring>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper030 : public Mapper {
 private:
     uint8_t prg_bank_select_ = 0;
@@ -74,5 +74,5 @@ public:
         return false;
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

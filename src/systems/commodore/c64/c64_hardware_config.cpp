@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <cstring>
 
+namespace systems::inline commodore::c64 {
 void c64_hardware_config_t::init_defaults() {
     // C64C defaults (most common modern C64)
     vicii_model = VICII_MODEL_6569_R3;  // PAL new
@@ -155,3 +156,4 @@ const char* c64_hardware_config_t::description() const {
     
     return desc;
 }
+} // namespace systems::c64

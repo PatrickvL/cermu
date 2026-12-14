@@ -15,6 +15,7 @@
 // SYSTEM DESCRIPTORS
 // ============================================================================
 
+namespace systems::inline arcade::namco_arcade {
 static SystemDescriptor pacman_descriptor = {
     "Pac-Man", "PacMan",
     "Namco Pac-Man — Z80A @ 3.072MHz, WSG3 sound, 224×288 (1980)",
@@ -360,3 +361,4 @@ template class NamcoArcadeSystem<NamcoGame::Pengo>;
 
 REGISTER_SYSTEM(pacman_descriptor, [] { return std::make_unique<NamcoArcadeSystem<NamcoGame::PacMan>>(); });
 REGISTER_SYSTEM(pengo_descriptor,  [] { return std::make_unique<NamcoArcadeSystem<NamcoGame::Pengo>>(); });
+} // namespace systems::namco_arcade

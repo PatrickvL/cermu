@@ -34,6 +34,7 @@
 //
 
 
+namespace systems::inline acorn::bbc {
 inline constexpr auto kBBCMicroManifest = make_manifest(
     // Chips
     Slot<chip::MOS6502>{.label = "MOS 6502"},
@@ -200,3 +201,4 @@ private:
     void update_key_matrix(SDL_Keycode key, bool pressed);
     uint8_t scan_keyboard(uint8_t column) const;
 };
+} // namespace systems::bbc

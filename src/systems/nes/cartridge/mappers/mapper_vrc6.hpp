@@ -29,8 +29,8 @@
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 #include <cmath>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 // VRC6a: A0=A0, A1=A1; VRC6b: A0↔A1 swapped
 struct VRC6aTraits {
     static uint16_t remap(uint16_t addr) { return addr; }
@@ -276,5 +276,5 @@ public:
 // Type aliases
 using Mapper024 = MapperVRC6<VRC6aTraits>;
 using Mapper026 = MapperVRC6<VRC6bTraits>;
+} // namespace systems::nes
 
-} // namespace nes_system

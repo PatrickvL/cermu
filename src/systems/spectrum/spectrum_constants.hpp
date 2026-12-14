@@ -8,6 +8,7 @@
 
 #include <cstdint>
 
+namespace systems::inline sinclair::spectrum {
 namespace spectrum_constants {
 
     // ── Timing (PAL only — the Spectrum was never NTSC) ─────────────────
@@ -23,3 +24,4 @@ namespace spectrum_constants {
     inline constexpr int DEFAULT_SAMPLE_RATE      = 44100;
 
 } // namespace spectrum_constants
+} // namespace systems::spectrum

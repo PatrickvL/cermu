@@ -23,7 +23,6 @@
 #include <cstring>
 #include <type_traits>
 
-namespace nes_system {
 
 // ============================================================================
 // I2C EEPROM — 24C01 (128B) / 24C02 (256B) serial EEPROM
@@ -31,6 +30,7 @@ namespace nes_system {
 // Minimal I2C protocol: START/STOP detection, byte clocking on SCL edges,
 // device address decode, sequential read/write with auto-increment.
 
+namespace systems::inline nintendo::nes {
 template <uint16_t Size>  // 128 for 24C01, 256 for 24C02
 struct I2C_EEPROM {
     static_assert(Size == 128 || Size == 256);
@@ -375,5 +375,5 @@ using Mapper016 = MapperBandaiFCG<BandaiFCGVariant::FCG>;
 using Mapper153 = MapperBandaiFCG<BandaiFCGVariant::SRAM>;
 using Mapper157 = MapperBandaiFCG<BandaiFCGVariant::Datach>;
 using Mapper159 = MapperBandaiFCG<BandaiFCGVariant::LZ93D50>;
+} // namespace systems::nes
 
-} // namespace nes_system

@@ -46,13 +46,13 @@ public:
 
     // === Palette ===
 
-    static const uint32_t* get_palette()     { return amstrad_cpc_constants::HARDWARE_PALETTE; }
-    static int             get_palette_size() { return amstrad_cpc_constants::GA_INK_VALUES; }
+    static const uint32_t* get_palette()     { return systems::amstrad_cpc::amstrad_cpc_constants::HARDWARE_PALETTE; }
+    static int             get_palette_size() { return systems::amstrad_cpc::amstrad_cpc_constants::GA_INK_VALUES; }
 
     // === Gate Array registers ===
 
     uint8_t  pen_select = 0;                                      // Selected pen (0-16, 16=border)
-    uint8_t  ink[amstrad_cpc_constants::GA_PEN_COUNT]{};          // Pen→hardware color mapping
+    uint8_t  ink[systems::amstrad_cpc::amstrad_cpc_constants::GA_PEN_COUNT]{};          // Pen→hardware color mapping
     uint8_t  screen_mode = 1;                                     // 0, 1, or 2
     bool     lower_rom_enabled = true;                            // BIOS ROM at $0000-$3FFF
     bool     upper_rom_enabled = true;                            // BASIC ROM at $C000-$FFFF
@@ -76,10 +76,10 @@ public:
         // Gate Array maps CRTC address bits [13:12] → 16 KB bank
         uint32_t screen_base = (crtc_start & 0x3000) << 2;
 
-        constexpr int FB_W = amstrad_cpc_constants::FB_WIDTH;
+        constexpr int FB_W = systems::amstrad_cpc::amstrad_cpc_constants::FB_WIDTH;
 
         uint8_t* fb = frame_indices_;
-        std::memset(fb, 0, FB_W * amstrad_cpc_constants::FB_HEIGHT);
+        std::memset(fb, 0, FB_W * systems::amstrad_cpc::amstrad_cpc_constants::FB_HEIGHT);
 
         for (int y = 0; y < 200; y++) {
             // Interleaved address: scan lines within character row spaced 2048 bytes apart
@@ -174,6 +174,6 @@ public:
 private:
     // Internal pixel buffer — replaces the former IndexedFrameBuffer dependency.
     // 640×400 = 256,000 bytes.
-    uint8_t frame_indices_[amstrad_cpc_constants::FB_WIDTH * amstrad_cpc_constants::FB_HEIGHT] = {};
+    uint8_t frame_indices_[systems::amstrad_cpc::amstrad_cpc_constants::FB_WIDTH * systems::amstrad_cpc::amstrad_cpc_constants::FB_HEIGHT] = {};
 };
 } // namespace chip::video

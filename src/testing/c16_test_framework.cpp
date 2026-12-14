@@ -315,7 +315,7 @@ TestResult TestFramework::run_test(const TestDescriptor& test) {
     }
 
     // ---- Create a fresh Plus4 system (64KB, PAL by default) ----
-    Plus4System sys;
+    systems::c16::Plus4System sys;
     {
         auto cfg = sys.get_configuration();
         // Region: 0=PAL, 1=NTSC
@@ -361,7 +361,7 @@ TestResult TestFramework::run_test(const TestDescriptor& test) {
     // ---- Determine execution strategy ----
     // Programs loading at $1001 (BASIC start) with a SYS command need
     // BASIC boot.  Others can be direct-executed after KERNAL boot.
-    bool needs_basic_boot = (load_addr == c16_constants::BASIC_START && sys_addr != 0);
+    bool needs_basic_boot = (load_addr == systems::c16::c16_constants::BASIC_START && sys_addr != 0);
 
     auto& cpu = sys.cpu();
 
@@ -376,9 +376,9 @@ TestResult TestFramework::run_test(const TestDescriptor& test) {
 
             // Check BASIC warm-start vector at $0302/$0303
             if ((i & 0x3FF) == 0) { // every 1024 cycles
-                if (ram.data()[0x0302] == c16_constants::BASIC_WARMSTART_LO &&
-                    ram.data()[0x0303] == c16_constants::BASIC_WARMSTART_HI &&
-                    ram.data()[c16_constants::KBD_BUFFER_COUNT] == 0) {
+                if (ram.data()[0x0302] == systems::c16::c16_constants::BASIC_WARMSTART_LO &&
+                    ram.data()[0x0303] == systems::c16::c16_constants::BASIC_WARMSTART_HI &&
+                    ram.data()[systems::c16::c16_constants::KBD_BUFFER_COUNT] == 0) {
                     if (verbose_) log_info("  BASIC ready at cycle %u\n", i);
                     break;
                 }

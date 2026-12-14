@@ -27,6 +27,7 @@
 
 #define Z9001_BUS_DEFAULT_STATE (chip::U880::default_bus_state())
 
+namespace systems::inline ddr::z9001 {
 // ── Variants ─────────────────────────────────────────────────────────────
 enum class Z9001Variant { Z9001, KC87 };
 
@@ -233,3 +234,4 @@ private:
     void        render_frame();   // Render one complete video frame to framebuffer_
     bool        load_roms();
 };
+} // namespace systems::z9001

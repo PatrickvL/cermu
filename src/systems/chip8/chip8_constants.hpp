@@ -6,6 +6,7 @@
 // CHIP-8 SYSTEM CONSTANTS
 // ============================================================================
 
+namespace systems::inline rca::chip8 {
 namespace chip8_constants {
     // Display dimensions (hi-res)
     inline constexpr uint32_t HIRES_WIDTH            = 128;
@@ -31,3 +32,4 @@ namespace chip8_constants {
         0xFFFFFFFF,  // 3: Both planes (white)
     };
 }
+} // namespace systems::chip8

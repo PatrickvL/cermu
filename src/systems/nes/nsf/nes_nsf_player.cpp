@@ -26,12 +26,12 @@
 #include <cstdio>
 #include <cstring>
 
-namespace nes_system {
 
 // ============================================================================
 // INFO PAGE — NES-native display of NSF metadata
 // ============================================================================
 
+namespace systems::inline nintendo::nes {
 void NsfPlayer::write_info_page(PPU* ppu,
                               const nsf_header_t* nsf,
                               uint16_t subtune) {
@@ -375,5 +375,5 @@ void NsfPlayer::switch_subtune(
     log_info("NES NSF: Switched to subtune %d/%d\n",
            subtune + 1, nsf->num_songs);
 }
+} // namespace systems::nes
 
-} // namespace nes_system

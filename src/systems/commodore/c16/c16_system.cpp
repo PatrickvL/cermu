@@ -18,15 +18,19 @@
 #include "devices/storage/datasette_1530.hpp"
 #include "systems/commodore/prg_content_analysis.hpp"
 
+namespace systems::inline commodore::c16 {
 // Forward declarations
 static KeyboardMapper* create_c16_keyboard_mapper(chip::commodore_keyboard_t* keyboard);
+} // namespace systems::c16
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
 #include <cctype>
 #include <algorithm>
 
+namespace systems::inline commodore::c16 {
 using namespace chip::ted::reg;
+} // namespace systems::c16
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -36,6 +40,7 @@ using namespace chip::ted::reg;
 // Hardware Traits Definition
 // ============================================================================
 
+namespace systems::inline commodore::c16 {
 template<C264SeriesVariant V>
 HardwareTraits Commodore264System<V>::create_hardware_traits() {
     HardwareTraits traits = {};
@@ -1191,3 +1196,4 @@ REGISTER_SYSTEM(C16System::static_descriptor(), []() {
 REGISTER_SYSTEM(Plus4System::static_descriptor(), []() {
     return std::make_unique<Plus4System>();
 })
+} // namespace systems::c16

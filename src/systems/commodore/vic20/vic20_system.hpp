@@ -20,7 +20,6 @@
 #include <memory>
 #include <string>
 
-namespace device::storage { class Datasette1530Device; }
 
 /**
  * VIC-20 System Implementation
@@ -89,6 +88,9 @@ namespace device::storage { class Datasette1530Device; }
 // ── Chip count, manifest, BusTraits ──────────────────────────────────────
 
 
+namespace device::storage { class Datasette1530Device; }
+
+namespace systems::inline commodore::vic20 {
 inline constexpr auto kVIC20Manifest = make_manifest(
     // Chips
     Slot<chip::MOS6502>{.base_addr = 0x0000, .label = "MOS 6502"},
@@ -263,3 +265,4 @@ private:
     
     // Connector port setup (registers VIC-20 connector ports with base class)
 };
+} // namespace systems::vic20

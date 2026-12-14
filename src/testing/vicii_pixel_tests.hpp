@@ -43,7 +43,7 @@ struct pixel_test_results_t {
 // screen/color/sprite data in RAM, runs frames, and checks framebuffer pixels.
 // ---------------------------------------------------------------------------
 pixel_test_results_t run_pixel_verification_tests(
-    C64System* c64,
+    systems::c64::C64System* c64,
     System* system,
     uint32_t* framebuffer,
     int fb_width,

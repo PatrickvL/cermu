@@ -20,6 +20,7 @@
 
 #include "systems/atari2600/mappers/a2600_mapper.hpp"
 
+namespace systems::inline atari::atari2600 {
 struct A2600MapperFE : public A2600Mapper {
     uint8_t read(uint16_t offset) override {
         return rom_[static_cast<uint32_t>(bank_) * 0x1000 + offset];
@@ -43,3 +44,4 @@ struct A2600MapperFE : public A2600Mapper {
 private:
     uint8_t bank_ = 0;
 };
+} // namespace systems::atari2600

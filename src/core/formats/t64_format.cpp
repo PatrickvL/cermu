@@ -54,7 +54,7 @@ bool commodore_t64_t::read_directory(commodore_t64_directory_t* out_dir) const {
 
     memcpy(out_dir->tape_name, hdr + 0x28, 24);
     out_dir->tape_name[24] = '\0';
-    petscii_trim_padding(out_dir->tape_name, 24);
+    systems::commodore::petscii_trim_padding(out_dir->tape_name, 24);
 
     int count = 0;
     int max = out_dir->max_entries;
@@ -84,7 +84,7 @@ bool commodore_t64_t::read_directory(commodore_t64_directory_t* out_dir) const {
 
         memcpy(te->filename, e + 16, 16);
         te->filename[16] = '\0';
-        petscii_trim_padding(te->filename, 16);
+        systems::commodore::petscii_trim_padding(te->filename, 16);
 
         count++;
     }
@@ -201,7 +201,7 @@ static int t64_list_entries(const uint8_t* data, size_t size,
         char name_buf[17]{};
         memcpy(name_buf, te.filename, 16);
         for (int j = 0; j < 16 && name_buf[j]; ++j)
-            name_buf[j] = petscii_to_ascii(static_cast<uint8_t>(name_buf[j]));
+            name_buf[j] = systems::commodore::petscii_to_ascii(static_cast<uint8_t>(name_buf[j]));
 
         auto& entry = entries[count];
         snprintf(entry.display_name, sizeof(entry.display_name), "%s.prg", name_buf);

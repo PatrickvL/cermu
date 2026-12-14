@@ -12,7 +12,6 @@
 #include <cstring>
 #include <cstdio>
 
-namespace nes_system {
 
 // ============================================================================
 // BUILT-IN 8×8 ASCII FONT
@@ -26,6 +25,7 @@ namespace nes_system {
 // Font covers ASCII 0x20 (space) through 0x7E (~) = 95 characters.
 // ============================================================================
 
+namespace systems::inline nintendo::nes {
 static const uint8_t ascii_font_8x8[96][8] = {
     // 0x20 ' ' (space)
     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
@@ -457,5 +457,5 @@ void NesScreenUtils::enable_display(PPU* ppu) {
     ppu_reg_write(0x2005, 0x00);  // X scroll = 0
     ppu_reg_write(0x2005, 0x00);  // Y scroll = 0
 }
+} // namespace systems::nes
 
-} // namespace nes_system

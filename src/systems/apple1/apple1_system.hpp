@@ -39,6 +39,7 @@
 // Page $D0 uses an auto-created MaskedSubTable for PIA ($D010–$D013).
 //
 
+namespace systems::inline apple::apple1 {
 // Condition tag for optional BASIC ROM (slot 3).
 inline constexpr uint16_t kApple1HasBasic = 1;
 
@@ -188,3 +189,4 @@ private:
     std::string paste_queue_;           // Pending characters to inject
     uint32_t paste_delay_cycles_ = 0;   // Countdown between injected keystrokes
 };
+} // namespace systems::apple1

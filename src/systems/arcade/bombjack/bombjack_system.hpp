@@ -51,6 +51,7 @@
 // Both cabinet connectors (video + speaker) are on the top board.
 //
 
+namespace systems::inline arcade::bombjack {
 inline constexpr auto kBombJackMainManifest = make_manifest(
     // ── Chips ──────────────────────────────────────────────────────────
     Slot<chip::ZilogZ80A>{.base_addr = 0x0000, .label = "Main CPU"},                      // [0]
@@ -222,3 +223,4 @@ private:
     void decode_palette();                         // Rebuild palette from palette RAM
     void render_frame();                           // Decode FG tilemap into indexed framebuffer
 };
+} // namespace systems::bombjack

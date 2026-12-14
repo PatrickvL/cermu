@@ -13,6 +13,7 @@
 #include <cstdio>
 #include <x86intrin.h>
 
+namespace systems::inline nintendo::nes {
 struct NesProfileCounters {
     uint64_t ppu_clock_cycles = 0;       // PPU clock() total
     uint64_t cpu_phi2_cycles = 0;        // CPU PHI2 tick
@@ -60,6 +61,7 @@ struct NesProfileCounters {
 };
 
 extern NesProfileCounters g_nes_profile;
+} // namespace systems::nes
 
 #define NES_PROF_START(var)       uint64_t var##_t0 = __rdtsc()
 #define NES_PROF_END(counter, var) g_nes_profile.counter += __rdtsc() - var##_t0

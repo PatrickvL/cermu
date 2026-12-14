@@ -38,6 +38,7 @@
 // cartridge address window.  The actual mapper is set after load_file().
 // =============================================================================
 
+namespace systems::inline atari::atari2600 {
 class Atari2600CartChip : public ChipBase {
 public:
     Atari2600CartChip() : ChipBase(ChipInfo{"Cartridge", "Various", {}}) {}
@@ -242,3 +243,4 @@ private:
 
 
 };
+} // namespace systems::atari2600

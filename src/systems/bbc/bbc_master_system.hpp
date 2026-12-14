@@ -61,6 +61,7 @@
 // BBC B+ / Master Variant Template
 // ============================================================================
 
+namespace systems::inline acorn::bbc {
 enum class BBCMasterVariant { MODEL_B_PLUS, MASTER_128 };
 
 template<BBCMasterVariant V> struct BBCMasterVariantTraits;
@@ -278,3 +279,4 @@ private:
     static uint8_t sys_via_port_b_read(void* ctx, uint8_t output);
     static void sys_via_port_b_write(void* ctx, uint8_t data);
 };
+} // namespace systems::bbc

@@ -12,6 +12,7 @@
     (chip::MOS6502::default_bus_state() | BUS_BIT(BUS_BA_BIT) | \
      BUS_BIT(BUS_AEC_BIT) | BUS_DATA_MASK)
 
+namespace systems::inline commodore::vic20 {
 // VIC-20 bus structure
 struct vic20_bus_t {
     void* vic20; // Pointer to VIC-20 system
@@ -32,3 +33,4 @@ bus_state_t vic20_bus_tick(void* chip, bus_state_t bus_state);
 void vic20_bus_attach(void* chip, void* bus);
 void vic20_bus_init_adapters(vic20_bus_t* bus);
 void vic20_bus_system_attach(vic20_bus_t* bus, void* system);
+} // namespace systems::vic20

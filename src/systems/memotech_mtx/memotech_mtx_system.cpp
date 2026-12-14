@@ -31,6 +31,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline memotech::memotech_mtx {
 template<MTXVariant V>
 static HardwareTraits create_mtx_hardware_traits() {
     HardwareTraits traits = {};
@@ -494,3 +495,4 @@ REGISTER_SYSTEM(mtx500_descriptor, [] {
 REGISTER_SYSTEM(mtx512_descriptor, [] {
     return std::make_unique<MemotechMTXSystem<MTXVariant::MTX512>>();
 });
+} // namespace systems::memotech_mtx

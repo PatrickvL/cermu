@@ -39,6 +39,7 @@
 #include "chip/logic/ls175.hpp"
 #include "chip/io/mos6529.hpp"
 
+namespace systems::inline commodore::c16 {
 // Callback type for ROM bank changes (fired when LS175 Q outputs change).
 using c264_rom_bank_change_fn = void (*)(void* user_data);
 
@@ -193,3 +194,4 @@ private:
     c264_rom_bank_change_fn on_bank_change_     = nullptr;
     void*                   on_bank_change_ctx_ = nullptr;
 };
+} // namespace systems::c16

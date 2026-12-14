@@ -9,8 +9,8 @@
 
 #include "systems/nes/cartridge/nes_mapper.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper000 : public Mapper {
 private:
     uint8_t prg_banks;
@@ -52,5 +52,5 @@ public:
         return false;  // NROM has no mapper registers
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

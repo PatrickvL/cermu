@@ -9,6 +9,7 @@
 
 #include <cstdint>
 
+namespace systems::inline commodore::pet {
 namespace pet_constants {
 
 // ============================================================================
@@ -80,3 +81,4 @@ enum class PetModel : uint8_t {
 };
 
 } // namespace pet_constants
+} // namespace systems::pet

@@ -6,6 +6,7 @@
 // C64 SYSTEM CONSTANTS
 // ============================================================================
 
+namespace systems::inline commodore::c64 {
 namespace c64_constants {
     // CPU / timing
     inline constexpr uint32_t CPU_FREQ_PAL        = 985248;     // ~0.985 MHz
@@ -36,3 +37,4 @@ namespace c64_constants {
     inline constexpr uint16_t CIA1_ICR            = 0xDC0D;
     inline constexpr uint16_t CIA2_ICR            = 0xDD0D;
 }
+} // namespace systems::c64

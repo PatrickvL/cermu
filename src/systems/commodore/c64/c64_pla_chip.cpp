@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <cstring>
 
+namespace systems::inline commodore::c64 {
 #ifdef CERMU_HAS_GUI
 
 // Helper function to get PLA mode description
@@ -542,3 +543,4 @@ void c64_pla_render_settings(void* ctx, chip::PLA906114& pla) {
     ImGui::Text("GAME: %s", (current_mode & 0x10) ? "High" : "Low");
 }
 #endif // CERMU_HAS_GUI
+} // namespace systems::c64

@@ -34,6 +34,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline nintendo::gameboy {
 template<GameBoyVariant V>
 static HardwareTraits create_gb_hardware_traits() {
     HardwareTraits traits = {};
@@ -920,3 +921,4 @@ REGISTER_SYSTEM(dmg_descriptor, [] {
 REGISTER_SYSTEM(gbc_descriptor, [] {
     return std::make_unique<GameBoySystem<GameBoyVariant::GBC>>();
 });
+} // namespace systems::gameboy

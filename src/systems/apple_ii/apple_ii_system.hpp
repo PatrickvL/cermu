@@ -48,6 +48,7 @@
 // Apple II Variant Template
 // ============================================================================
 
+namespace systems::inline apple::apple_ii {
 enum class AppleIIVariant { APPLE_II, APPLE_IIE, APPLE_IIC };
 
 template<AppleIIVariant V> struct AppleIIVariantTraits;
@@ -332,3 +333,4 @@ private:
     uint8_t soft_switch_read(uint16_t addr);
     void    soft_switch_write(uint16_t addr, uint8_t data);
 };
+} // namespace systems::apple_ii

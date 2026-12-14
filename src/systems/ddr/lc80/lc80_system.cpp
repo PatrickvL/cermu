@@ -12,6 +12,7 @@
 // SYSTEM DESCRIPTOR
 // ============================================================================
 
+namespace systems::inline ddr::lc80 {
 static SystemDescriptor lc80_descriptor = {
     "LC 80", "LC80",
     "VEB Mikroelektronik LC 80 — U880 @ 900kHz, 1KB RAM, 7-segment LED display (1984)",
@@ -203,3 +204,4 @@ bus_state_t LC80System::io_tick(bus_state_t pins) {
 bool LC80System::load_roms() { return false; }
 
 REGISTER_SYSTEM(lc80_descriptor, [] { return std::make_unique<LC80System>(); });
+} // namespace systems::lc80

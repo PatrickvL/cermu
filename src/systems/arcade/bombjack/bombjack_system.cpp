@@ -14,6 +14,7 @@
 // SYSTEM DESCRIPTOR
 // ============================================================================
 
+namespace systems::inline arcade::bombjack {
 static SystemDescriptor bombjack_descriptor = {
     "Bomb Jack", "BombJack",
     "Tehkan Bomb Jack — dual Z80A, 3× AY-3-8910, 256×224 sprites+tiles (1984)",
@@ -690,3 +691,4 @@ bool BombJackSystem::load_rom_set(const RomSetMatch& match) {
 // ============================================================================
 
 REGISTER_SYSTEM(bombjack_descriptor, [] { return std::make_unique<BombJackSystem>(); });
+} // namespace systems::bombjack

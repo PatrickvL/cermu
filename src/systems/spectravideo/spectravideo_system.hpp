@@ -28,6 +28,7 @@
 // SVI Variant Template
 // ============================================================================
 
+namespace systems::inline spectravideo::svi {
 enum class SVIVariant { SVI318, SVI328 };
 
 template<SVIVariant V> struct SVIVariantTraits;
@@ -195,3 +196,4 @@ private:
     bus_state_t io_tick(bus_state_t pins);
     bool load_roms();
 };
+} // namespace systems::svi

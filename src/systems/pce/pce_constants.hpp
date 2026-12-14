@@ -23,6 +23,7 @@
 
 #include <cstdint>
 
+namespace systems::inline nec::pce {
 namespace pce_constants {
 
     // ── Clock ────────────────────────────────────────────────────────────
@@ -56,3 +57,4 @@ namespace pce_constants {
     inline constexpr int DEFAULT_SAMPLE_RATE       = 44100;
 
 }  // namespace pce_constants
+} // namespace systems::pce

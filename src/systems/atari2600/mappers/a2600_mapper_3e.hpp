@@ -25,6 +25,7 @@
 #include "systems/atari2600/mappers/a2600_mapper.hpp"
 #include <cstring>
 
+namespace systems::inline atari::atari2600 {
 struct A2600Mapper3E : public A2600Mapper {
     uint8_t read(uint16_t offset) override {
         if (offset >= 0x0800) {
@@ -90,3 +91,4 @@ private:
     bool ram_selected_ = false;
     uint8_t ram_[32768] = {};  // 32KB maximum RAM
 };
+} // namespace systems::atari2600

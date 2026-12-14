@@ -27,8 +27,8 @@
 #include "systems/nes/cartridge/nes_mapper.hpp"
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper156 : public Mapper {
 private:
     // 9-bit CHR bank registers: low 8 bits + high 1 bit
@@ -116,5 +116,5 @@ public:
         }
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

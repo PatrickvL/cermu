@@ -25,6 +25,7 @@
 
 #include <cstdint>
 
+namespace systems::inline sega::sg1000 {
 namespace sg1000_constants {
 
     // ── CPU ─────────────────────────────────────────────────────────────
@@ -58,3 +59,4 @@ namespace sg1000_constants {
     inline constexpr int DEFAULT_SAMPLE_RATE         = 44100;
 
 } // namespace sg1000_constants
+} // namespace systems::sg1000

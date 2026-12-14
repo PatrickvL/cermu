@@ -27,6 +27,7 @@
 // MTX Variant Template
 // ============================================================================
 
+namespace systems::inline memotech::memotech_mtx {
 enum class MTXVariant { MTX500, MTX512 };
 
 template<MTXVariant V> struct MTXVariantTraits;
@@ -189,3 +190,4 @@ private:
     bus_state_t io_tick(bus_state_t pins);
     bool load_roms();
 };
+} // namespace systems::memotech_mtx

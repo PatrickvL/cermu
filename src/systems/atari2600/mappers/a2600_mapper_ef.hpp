@@ -17,6 +17,7 @@
 
 #include "systems/atari2600/mappers/a2600_mapper.hpp"
 
+namespace systems::inline atari::atari2600 {
 struct A2600MapperEF : public A2600Mapper {
     uint8_t read(uint16_t offset) override {
         check_hotspot(offset);
@@ -41,3 +42,4 @@ private:
             bank_ = static_cast<uint8_t>(offset - 0x0FE0);
     }
 };
+} // namespace systems::atari2600

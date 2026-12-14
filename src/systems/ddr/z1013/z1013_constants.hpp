@@ -15,6 +15,7 @@
 
 #include <cstdint>
 
+namespace systems::inline ddr::z1013 {
 namespace z1013_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -52,3 +53,4 @@ inline constexpr uint32_t TSTATES_PER_FRAME    = 312 * 128; // 39936 (312 PAL li
 inline constexpr int DEFAULT_SAMPLE_RATE       = 44100;
 
 } // namespace z1013_constants
+} // namespace systems::z1013

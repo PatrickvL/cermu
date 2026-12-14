@@ -23,6 +23,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline vtech::vtech_vz {
 template<VZVariant V>
 static HardwareTraits create_vz_hardware_traits() {
     using Traits = VZVariantTraits<V>;
@@ -385,3 +386,4 @@ REGISTER_SYSTEM(vz200_descriptor, [] {
 REGISTER_SYSTEM(vz300_descriptor, [] {
     return std::make_unique<VTechVZSystem<VZVariant::VZ300>>();
 });
+} // namespace systems::vtech_vz

@@ -10,7 +10,9 @@
 #include <cstring>
 #include <cstdio>
 
+namespace systems::inline acorn::bbc {
 using namespace chip::fam6845::reg;
+} // namespace systems::bbc
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -20,6 +22,7 @@ using namespace chip::fam6845::reg;
 // Hardware Traits
 // ============================================================================
 
+namespace systems::inline acorn::bbc {
 static HardwareTraits create_bbc_hardware_traits() {
     HardwareTraits traits = {};
 
@@ -737,3 +740,4 @@ bool BBCMicroSystem::load_roms() {
 
     return os_ok;  // System won't boot without OS ROM
 }
+} // namespace systems::bbc

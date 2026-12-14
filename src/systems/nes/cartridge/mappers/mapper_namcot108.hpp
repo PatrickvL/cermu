@@ -19,8 +19,8 @@
 #include "systems/nes/cartridge/nes_mapper.hpp"
 #include <cstring>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 enum class Namcot108Variant : uint8_t {
     DxROM,       // 206: Namcot 108 / DxROM / MIMIC-1 — standard, full bank value
                  //      Games: Babel no Tou, Dragon Buster, Family Jockey, Mappy-Land.
@@ -151,5 +151,5 @@ public:
         return true;
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

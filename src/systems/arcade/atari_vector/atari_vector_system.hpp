@@ -48,6 +48,7 @@
 #include <tuple>
 #include <vector>
 
+namespace systems::inline arcade::atari_vector {
 namespace atv = atari_vector_constants;
 
 // ============================================================================
@@ -825,3 +826,4 @@ using GravitarSystem        = AtariVectorSystem<AtariVectorVariant::GRAVITAR>;
 using SpaceDuelSystem       = AtariVectorSystem<AtariVectorVariant::SPACE_DUEL>;
 using BlackWidowSystem      = AtariVectorSystem<AtariVectorVariant::BLACK_WIDOW>;
 using MajorHavocSystem      = AtariVectorSystem<AtariVectorVariant::MAJOR_HAVOC>;
+} // namespace systems::atari_vector

@@ -19,6 +19,7 @@
 // ============================================================================
 
 /** Memory read callback — reads a byte from the system's address space */
+namespace systems::inline commodore {
 typedef uint8_t (*commodore_mem_read_fn)(void* ctx, uint16_t addr);
 
 /**
@@ -68,4 +69,5 @@ bool commodore_basic_parse_sys(commodore_mem_read_fn mem_read, void* mem_ctx,
                                const commodore_basic_params_t* params,
                                int max_lines,
                                commodore_basic_sys_t* out_sys);
+} // namespace systems::commodore
 

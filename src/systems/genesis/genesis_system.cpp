@@ -32,6 +32,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline sega::genesis {
 template<GenesisVariant V>
 static HardwareTraits create_genesis_hardware_traits() {
     HardwareTraits traits = {};
@@ -405,3 +406,4 @@ REGISTER_SYSTEM(genesis_descriptor, [] {
 REGISTER_SYSTEM(megadrive_descriptor, [] {
     return std::make_unique<GenesisSystem<GenesisVariant::MEGADRIVE>>();
 });
+} // namespace systems::genesis

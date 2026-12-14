@@ -41,6 +41,7 @@
 // Spectrum Variant Template
 // ============================================================================
 
+namespace systems::inline sinclair::spectrum {
 enum class SpectrumVariant { ZX48K, ZX128K };
 
 template<SpectrumVariant V> struct SpectrumVariantTraits;
@@ -263,3 +264,4 @@ private:
     bus_state_t io_tick(bus_state_t pins);
     bool load_roms();
 };
+} // namespace systems::spectrum

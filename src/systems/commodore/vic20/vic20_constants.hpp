@@ -6,6 +6,7 @@
 // VIC-20 SYSTEM CONSTANTS
 // ============================================================================
 
+namespace systems::inline commodore::vic20 {
 namespace vic20_constants {
     // CPU / timing — PAL
     inline constexpr uint32_t CPU_FREQ_PAL           = 1108405;   // PAL crystal: 4.433619 MHz / 4
@@ -35,3 +36,4 @@ namespace vic20_constants {
     inline constexpr uint16_t KBD_BUFFER_BASE        = 0x0277;     // 10-byte keyboard buffer
     inline constexpr uint8_t  KBD_BUFFER_COUNT       = 0xC6;       // Keyboard buffer count (ZP)
 }
+} // namespace systems::vic20

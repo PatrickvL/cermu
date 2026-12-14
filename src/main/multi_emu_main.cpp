@@ -982,7 +982,7 @@ int main(int argc, char** argv) {
     // (SID files) already applies this automatically via ensure_compatible_for_sid.
     // =========================================================================
     if (skip_memtest && system) {
-        auto* c64_sys = dynamic_cast<C64System*>(system.get());
+        auto* c64_sys = dynamic_cast<systems::c64::C64System*>(system.get());
         if (c64_sys) {
             c64_sys->patch_skip_memtest();
         } else {
@@ -994,7 +994,7 @@ int main(int argc, char** argv) {
     // SID LOG CAPTURE MODE — headless register write recording
     // =========================================================================
     if (sid_log_path && system) {
-        C64System* c64 = dynamic_cast<C64System*>(system.get());
+        systems::c64::C64System* c64 = dynamic_cast<systems::c64::C64System*>(system.get());
         if (!c64) { printf("ERROR: --sid-log requires C64\n"); return 1; }
         if (!file_path) { printf("ERROR: --sid-log requires a PRG/SID file\n"); system->shutdown(); return 1; }
 
@@ -1060,7 +1060,7 @@ int main(int argc, char** argv) {
     // VIC-II DUMP MODE — normal boot + framebuffer pixel dump
     // =========================================================================
     if (vicii_dump_mode && system) {
-        C64System* c64 = dynamic_cast<C64System*>(system.get());
+        systems::c64::C64System* c64 = dynamic_cast<systems::c64::C64System*>(system.get());
         if (!c64) { log_error("ERROR: --vicii-dump requires C64\n"); return 1; }
 
         // Allocate headless framebuffer (no GUI)
@@ -1279,7 +1279,7 @@ int main(int argc, char** argv) {
     // VIC-II TEST MODE — headless test suite
     // =========================================================================
     if (vicii_test_mode && system) {
-        C64System* c64 = dynamic_cast<C64System*>(system.get());
+        systems::c64::C64System* c64 = dynamic_cast<systems::c64::C64System*>(system.get());
         if (!c64) {
             printf("ERROR: --vicii-test requires C64 system\n");
             return 1;

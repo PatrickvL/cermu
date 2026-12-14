@@ -27,6 +27,7 @@
 
 #include <cstdint>
 
+namespace systems::inline coleco::colecovision {
 namespace coleco_constants {
 
     // ── CPU ─────────────────────────────────────────────────────────────
@@ -57,3 +58,4 @@ namespace coleco_constants {
     inline constexpr int DEFAULT_SAMPLE_RATE         = 44100;
 
 } // namespace coleco_constants
+} // namespace systems::colecovision

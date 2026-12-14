@@ -96,8 +96,8 @@
 #include <memory>
 #include <iostream>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 /// Factory for creating mapper instances by iNES mapper ID.
 struct MapperFactory {
     /// Create a mapper instance for the given iNES mapper ID.
@@ -238,5 +238,5 @@ struct MapperFactory {
         }
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

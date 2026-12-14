@@ -84,8 +84,8 @@ namespace nes_ppu {
 // PPU — CPU BUS INTERFACE
 // ============================================================================
 
-std::pair<bus_state_t, ppu_bus_state_t> PPU::service_cpu_bus(
-        bus_state_t bus, ppu_bus_state_t ppu_bus) {
+std::pair<bus_state_t, systems::nes::ppu_bus_state_t> PPU::service_cpu_bus(
+        bus_state_t bus, systems::nes::ppu_bus_state_t ppu_bus) {
     const uint16_t addr = BUS_GET_ADDR(bus) & 0x2007;   // PPU mirrors every 8 bytes
     const bool is_read  = BUS_GET_BIT(bus, BUS_RW_BIT);
 
@@ -256,8 +256,8 @@ uint8_t PPU::ppu_read_byte(uint16_t addr) const {
 
     // ---- CHR + nametable via block dispatch ----
     if (bus_ptr_) {
-        uint16_t block = bus_ptr_->ppu_read_block[addr >> nes_bus::PPU_PAGE_SHIFT];
-        if (likely(block < nes_bus::BLOCK_SENTINEL_MIN)) {
+        uint16_t block = bus_ptr_->ppu_read_block[addr >> systems::nes::nes_bus::PPU_PAGE_SHIFT];
+        if (likely(block < systems::nes::nes_bus::BLOCK_SENTINEL_MIN)) {
             return bus_ptr_->ppu_block_read(block, addr);
         }
     }
@@ -276,8 +276,8 @@ void PPU::ppu_write_byte(uint16_t addr, uint8_t data) {
 
     // ---- CHR + nametable via block dispatch ----
     if (bus_ptr_) {
-        uint16_t block = bus_ptr_->ppu_write_block[addr >> nes_bus::PPU_PAGE_SHIFT];
-        if (likely(block < nes_bus::BLOCK_SENTINEL_MIN)) {
+        uint16_t block = bus_ptr_->ppu_write_block[addr >> systems::nes::nes_bus::PPU_PAGE_SHIFT];
+        if (likely(block < systems::nes::nes_bus::BLOCK_SENTINEL_MIN)) {
             bus_ptr_->ppu_block_write(block, addr, data);
         }
     }
@@ -292,7 +292,7 @@ void PPU::ppu_write_byte(uint16_t addr, uint8_t data) {
 // PPU — Cartridge connection
 // ============================================================================
 
-void PPU::connect_cartridge(nes_system::Cartridge* cartridge) {
+void PPU::connect_cartridge(systems::nes::Cartridge* cartridge) {
     cart_ = cartridge;
 }
 
@@ -322,7 +322,7 @@ void PPU::register_debug_fields() {
         +[](const ChipBase* c) -> uint32_t {
             return static_cast<uint32_t>(static_cast<P*>(c)->total_scanlines_minus_one_ + 1);
         },
-        uint32_t(nes_constants::DOTS_PER_SCANLINE));
+        uint32_t(systems::nes::nes_constants::DOTS_PER_SCANLINE));
     r.value("Frame", +[](const ChipBase* c) -> uint32_t {
         return static_cast<uint32_t>(static_cast<P*>(c)->frame_count);
     }, 32);

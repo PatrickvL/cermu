@@ -10,7 +10,9 @@
 #include <cstring>
 #include <cstdio>
 
+namespace systems::inline ddr::kc85 {
 using namespace chip::z80::reg;  // PC, IX, etc.
+} // namespace systems::kc85
 
 #ifdef CERMU_HAS_GUI
 #include <imgui.h>
@@ -20,6 +22,7 @@ using namespace chip::z80::reg;  // PC, IX, etc.
 // SYSTEM DESCRIPTORS
 // ============================================================================
 
+namespace systems::inline ddr::kc85 {
 static SystemDescriptor kc85_2_descriptor = {
     "KC 85/2", "KC85-2",
     "VEB Mühlhausen KC 85/2 (HC 900) — U880 @ 1.77MHz, 16KB RAM, CAOS 2.2 (1984)",
@@ -810,3 +813,4 @@ template class KC85System<KC85Variant::KC85_4>;
 REGISTER_SYSTEM(kc85_2_descriptor, [] { return std::make_unique<KC85System<KC85Variant::KC85_2>>(); });
 REGISTER_SYSTEM(kc85_3_descriptor, [] { return std::make_unique<KC85System<KC85Variant::KC85_3>>(); });
 REGISTER_SYSTEM(kc85_4_descriptor, [] { return std::make_unique<KC85System<KC85Variant::KC85_4>>(); });
+} // namespace systems::kc85

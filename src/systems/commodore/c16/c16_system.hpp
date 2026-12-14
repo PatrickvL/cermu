@@ -13,7 +13,6 @@
 #include "systems/commodore/c16/c264_io_decoder.hpp"
 #include <memory>
 
-namespace device::storage { class Datasette1530Device; }
 
 // C264 series (C16/C116/Plus4) default bus state — derived from CPU.
 // CSG7501 provides: RW, RDY, IRQ, AEC.  (No NMI — NO_NMI_LINE flag.)
@@ -27,6 +26,9 @@ namespace device::storage { class Datasette1530Device; }
 // TED-based system variant (compile-time template parameter)
 // ============================================================================
 
+namespace device::storage { class Datasette1530Device; }
+
+namespace systems::inline commodore::c16 {
 enum class C264SeriesVariant { C16, C116, PLUS4 };
 
 // ============================================================================
@@ -295,3 +297,4 @@ private:
 using C16System   = Commodore264System<C264SeriesVariant::C16>;
 using C116System  = Commodore264System<C264SeriesVariant::C116>;
 using Plus4System = Commodore264System<C264SeriesVariant::PLUS4>;
+} // namespace systems::c16

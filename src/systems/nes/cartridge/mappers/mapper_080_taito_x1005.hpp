@@ -28,8 +28,8 @@
 
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 template<bool NtFromChr>  // false = mapper 080, true = mapper 207
 class MapperTaitoX1005 : public Mapper {
 private:
@@ -173,5 +173,5 @@ public:
 using Mapper080 = MapperTaitoX1005<false>;
 // Mapper 207: nametable-from-CHR variant
 using Mapper207 = MapperTaitoX1005<true>;
+} // namespace systems::nes
 
-} // namespace nes_system

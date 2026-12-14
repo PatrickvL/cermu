@@ -19,6 +19,7 @@
 #include <cstdint>
 #include <cstring>
 
+namespace systems::inline atari::atari2600 {
 struct A2600Mapper {
     virtual ~A2600Mapper() = default;
 
@@ -62,3 +63,4 @@ protected:
     const uint8_t* rom_ = nullptr;
     uint32_t rom_size_ = 0;
 };
+} // namespace systems::atari2600

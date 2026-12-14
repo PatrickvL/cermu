@@ -26,6 +26,7 @@
 //
 // Used by: F8SC, F6SC, F4SC, EFSC (and any future SC-family variant).
 
+namespace systems::inline atari::atari2600 {
 struct SuperchipRAM {
     uint8_t data[128] = {};
 
@@ -63,3 +64,4 @@ struct SuperchipRAM {
         return false;
     }
 };
+} // namespace systems::atari2600

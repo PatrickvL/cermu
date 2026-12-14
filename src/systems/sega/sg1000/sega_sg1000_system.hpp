@@ -27,6 +27,7 @@
 // SG-1000 Variant Template
 // ============================================================================
 
+namespace systems::inline sega::sg1000 {
 enum class SG1000Variant { SG1000, SC3000 };
 
 template<SG1000Variant V> struct SG1000VariantTraits;
@@ -156,3 +157,4 @@ private:
     void configure_bus_memory_map();
     bus_state_t io_tick(bus_state_t pins);
 };
+} // namespace systems::sg1000

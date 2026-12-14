@@ -1296,7 +1296,7 @@ int test_mapper_2k(harness_t* h) {
     uint8_t rom[2048];
     for (int i = 0; i < 2048; i++) rom[i] = static_cast<uint8_t>(i & 0xFF);
 
-    auto mapper = a2600_mapper_factory::create(rom, 2048);
+    auto mapper = systems::atari2600::a2600_mapper_factory::create(rom, 2048);
     A26_ASSERT_TRUE(h, "MAP_2K", strcmp(mapper->name(), "2K") == 0,
                     "Factory creates 2K mapper for 2048 bytes");
 
@@ -1320,7 +1320,7 @@ int test_mapper_4k(harness_t* h) {
     uint8_t rom[4096];
     for (int i = 0; i < 4096; i++) rom[i] = static_cast<uint8_t>(i & 0xFF);
 
-    auto mapper = a2600_mapper_factory::create(rom, 4096);
+    auto mapper = systems::atari2600::a2600_mapper_factory::create(rom, 4096);
     A26_ASSERT_TRUE(h, "MAP_4K", strcmp(mapper->name(), "4K") == 0,
                     "Factory creates 4K mapper for 4096 bytes");
 
@@ -1347,7 +1347,7 @@ int test_mapper_f8_bank_switching(harness_t* h) {
     memset(rom, 0xA0, 4096);
     memset(rom + 4096, 0xB1, 4096);
 
-    auto mapper = a2600_mapper_factory::create(rom, 8192);
+    auto mapper = systems::atari2600::a2600_mapper_factory::create(rom, 8192);
     A26_ASSERT_TRUE(h, "MAP_F8", strcmp(mapper->name(), "F8") == 0,
                     "Factory creates F8 mapper for 8192 bytes");
 
@@ -1379,7 +1379,7 @@ int test_mapper_f6_bank_switching(harness_t* h) {
     for (int bank = 0; bank < 4; bank++)
         memset(rom + bank * 4096, static_cast<uint8_t>(0xA0 + bank), 4096);
 
-    auto mapper = a2600_mapper_factory::create(rom, 16384);
+    auto mapper = systems::atari2600::a2600_mapper_factory::create(rom, 16384);
     A26_ASSERT_TRUE(h, "MAP_F6", strcmp(mapper->name(), "F6") == 0,
                     "Factory creates F6 mapper for 16384 bytes");
     A26_ASSERT_EQ(h, "MAP_F6", mapper->bank_count(), 4, "F6 has 4 banks");
@@ -1417,7 +1417,7 @@ int test_mapper_f4_bank_switching(harness_t* h) {
     for (int bank = 0; bank < 8; bank++)
         memset(rom + bank * 4096, static_cast<uint8_t>(0xA0 + bank), 4096);
 
-    auto mapper = a2600_mapper_factory::create(rom, 32768);
+    auto mapper = systems::atari2600::a2600_mapper_factory::create(rom, 32768);
     // Could be F4 or 3F depending on detection — for clean test data, F4 is expected
     A26_ASSERT_EQ(h, "MAP_F4", mapper->bank_count(), 8, "F4 has 8 banks");
 
@@ -1450,7 +1450,7 @@ int test_mapper_e0_segment_switching(harness_t* h) {
     // Create E0 mapper directly (factory detection of E0 requires many
     // absolute-addressing opcodes targeting $1FE0-$1FF7 in the ROM;
     // cleaner to test the mapper behavior in isolation).
-    auto mapper = std::make_unique<A2600MapperE0>();
+    auto mapper = std::make_unique<systems::atari2600::A2600MapperE0>();
     mapper->set_rom(rom, 8192);
     mapper->reset();
 
@@ -1493,7 +1493,7 @@ int test_mapper_3f_tigervision(harness_t* h) {
 
     // Factory might not detect this as 3F at 8KB (defaults to F8).
     // Create mapper directly for this test.
-    auto mapper = std::make_unique<A2600Mapper3F>();
+    auto mapper = std::make_unique<systems::atari2600::A2600Mapper3F>();
     mapper->set_rom(rom, 8192);
     mapper->reset();
 
@@ -1529,7 +1529,7 @@ int test_mapper_fa_cbs_ram_plus(harness_t* h) {
     for (int bank = 0; bank < 3; bank++)
         memset(rom + bank * 4096, static_cast<uint8_t>(0xA0 + bank), 4096);
 
-    auto mapper = a2600_mapper_factory::create(rom, 12288);
+    auto mapper = systems::atari2600::a2600_mapper_factory::create(rom, 12288);
     A26_ASSERT_TRUE(h, "MAP_FA", strcmp(mapper->name(), "FA") == 0,
                     "Factory creates FA mapper for 12288 bytes");
     A26_ASSERT_EQ(h, "MAP_FA", mapper->bank_count(), 3, "FA has 3 banks");
@@ -1567,7 +1567,7 @@ int test_mapper_factory_detection(harness_t* h) {
     // 2K ROM
     {
         uint8_t rom[2048] = {};
-        auto m = a2600_mapper_factory::create(rom, 2048);
+        auto m = systems::atari2600::a2600_mapper_factory::create(rom, 2048);
         A26_ASSERT_TRUE(h, "FACTORY", strcmp(m->name(), "2K") == 0,
                         "2048 bytes → 2K");
     }
@@ -1575,7 +1575,7 @@ int test_mapper_factory_detection(harness_t* h) {
     // 4K ROM
     {
         uint8_t rom[4096] = {};
-        auto m = a2600_mapper_factory::create(rom, 4096);
+        auto m = systems::atari2600::a2600_mapper_factory::create(rom, 4096);
         A26_ASSERT_TRUE(h, "FACTORY", strcmp(m->name(), "4K") == 0,
                         "4096 bytes → 4K");
     }
@@ -1583,7 +1583,7 @@ int test_mapper_factory_detection(harness_t* h) {
     // 8K ROM (no E0/FE signature → F8)
     {
         uint8_t rom[8192] = {};
-        auto m = a2600_mapper_factory::create(rom, 8192);
+        auto m = systems::atari2600::a2600_mapper_factory::create(rom, 8192);
         A26_ASSERT_TRUE(h, "FACTORY", strcmp(m->name(), "F8") == 0,
                         "8192 bytes (clean) → F8");
     }
@@ -1591,7 +1591,7 @@ int test_mapper_factory_detection(harness_t* h) {
     // 16K ROM → F6
     {
         uint8_t rom[16384] = {};
-        auto m = a2600_mapper_factory::create(rom, 16384);
+        auto m = systems::atari2600::a2600_mapper_factory::create(rom, 16384);
         A26_ASSERT_TRUE(h, "FACTORY", strcmp(m->name(), "F6") == 0,
                         "16384 bytes → F6");
     }
@@ -1599,7 +1599,7 @@ int test_mapper_factory_detection(harness_t* h) {
     // 12K ROM → FA
     {
         uint8_t rom[12288] = {};
-        auto m = a2600_mapper_factory::create(rom, 12288);
+        auto m = systems::atari2600::a2600_mapper_factory::create(rom, 12288);
         A26_ASSERT_TRUE(h, "FACTORY", strcmp(m->name(), "FA") == 0,
                         "12288 bytes → FA");
     }
@@ -1681,11 +1681,11 @@ int test_frame_cycle_count(harness_t* h) {
 
     // Verify the constant
     A26_ASSERT_EQ32(h, "FRAME",
-                    atari2600_constants::CYCLES_PER_FRAME_NTSC, 19912u,
+                    systems::atari2600::atari2600_constants::CYCLES_PER_FRAME_NTSC, 19912u,
                     "NTSC frame = 19912 CPU cycles");
 
     A26_ASSERT_EQ32(h, "FRAME",
-                    atari2600_constants::CYCLES_PER_FRAME_PAL, 23712u,
+                    systems::atari2600::atari2600_constants::CYCLES_PER_FRAME_PAL, 23712u,
                     "PAL frame = 23712 CPU cycles");
 
     // Clock 262 scanlines and verify cycle count

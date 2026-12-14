@@ -10,7 +10,7 @@
 
 // Forward declarations
 namespace chip::inline memory { class RAMChip; }
-class C64System;
+namespace systems::inline commodore::c64 { class C64System; }
 
 namespace c64_test {
 
@@ -179,10 +179,10 @@ public:
     std::vector<TestDescriptor> get_filtered_tests(const TestFilter& filter) const;
     
     // Test execution with automatic hardware reconfiguration
-    TestResult run_test(const TestDescriptor& test, C64System* c64);
-    TestResult run_test_safe(const TestDescriptor& test, C64System* c64);  // SEH-protected on Windows
-    std::vector<TestResult> run_tests(const std::vector<TestDescriptor>& tests, C64System* c64);
-    std::vector<TestResult> run_all_tests(C64System* c64, const TestFilter& filter);
+    TestResult run_test(const TestDescriptor& test, systems::c64::C64System* c64);
+    TestResult run_test_safe(const TestDescriptor& test, systems::c64::C64System* c64);  // SEH-protected on Windows
+    std::vector<TestResult> run_tests(const std::vector<TestDescriptor>& tests, systems::c64::C64System* c64);
+    std::vector<TestResult> run_all_tests(systems::c64::C64System* c64, const TestFilter& filter);
     
     // New: Test execution with dynamic system creation per test
     TestResult run_test_with_config(const TestDescriptor& test);
@@ -223,7 +223,7 @@ public:
     
     // Hardware configuration management
     bool requires_reconfiguration(const TestDescriptor& test) const;
-    C64System* create_system_for_test(const TestDescriptor& test);
+    systems::c64::C64System* create_system_for_test(const TestDescriptor& test);
     HardwareConfig get_current_hardware_config() const { return current_hardware_; }
     
 private:
@@ -250,19 +250,19 @@ private:
     TestEnvironment detect_test_environment(const TestDescriptor& test, uint16_t load_addr, uint16_t sys_addr);
     
     // Protocol detection and handling
-    TestProtocol detect_test_protocol(const TestDescriptor& test, C64System* c64);
+    TestProtocol detect_test_protocol(const TestDescriptor& test, systems::c64::C64System* c64);
     bool detect_basic_two_stage_loader(chip::RAMChip* ram, uint16_t load_addr);
     uint16_t calculate_basic_entry_point(chip::RAMChip* ram, uint16_t sys_addr);
-    bool detect_infinite_loop(C64System* c64, uint16_t& loop_pc, uint32_t check_cycles = 1000);
-    uint8_t get_border_color(C64System* c64);
+    bool detect_infinite_loop(systems::c64::C64System* c64, uint16_t& loop_pc, uint32_t check_cycles = 1000);
+    uint8_t get_border_color(systems::c64::C64System* c64);
     
     // Test execution helpers
-    bool load_test_program(const TestDescriptor& test, C64System* c64);
-    bool execute_basic_boot(C64System* c64, const TestDescriptor& test, uint16_t sys_addr);
-    bool execute_kernal_boot(C64System* c64);
-    TestResult run_exitcode_test(const TestDescriptor& test, C64System* c64);
-    TestResult run_exitcode_test_enhanced(const TestDescriptor& test, C64System* c64);
-    TestResult run_screenshot_test(const TestDescriptor& test, C64System* c64);
+    bool load_test_program(const TestDescriptor& test, systems::c64::C64System* c64);
+    bool execute_basic_boot(systems::c64::C64System* c64, const TestDescriptor& test, uint16_t sys_addr);
+    bool execute_kernal_boot(systems::c64::C64System* c64);
+    TestResult run_exitcode_test(const TestDescriptor& test, systems::c64::C64System* c64);
+    TestResult run_exitcode_test_enhanced(const TestDescriptor& test, systems::c64::C64System* c64);
+    TestResult run_screenshot_test(const TestDescriptor& test, systems::c64::C64System* c64);
     bool compare_screenshots(const std::string& generated, const std::string& reference, double& similarity);
     
     // Debug register monitoring via debug cart ($D7FF write capture in system_tick)
@@ -271,11 +271,11 @@ private:
     bool debug_intercept_installed_;        // Whether intercept is currently active
 
     // Install/uninstall the $D7FF write interceptor
-    void install_debug_intercept(C64System* c64);
-    void uninstall_debug_intercept(C64System* c64);
+    void install_debug_intercept(systems::c64::C64System* c64);
+    void uninstall_debug_intercept(systems::c64::C64System* c64);
 
     // Sync debug cart state to intercept struct (call after each tick)
-    void sync_debug_cart(C64System* c64);
+    void sync_debug_cart(systems::c64::C64System* c64);
 };
 
 // Utility functions

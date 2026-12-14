@@ -40,6 +40,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline ascii::msx {
 template<MSXVariant V>
 static HardwareTraits create_msx_hardware_traits() {
     using Traits = MSXVariantTraits<V>;
@@ -670,3 +671,4 @@ REGISTER_SYSTEM(msx2_descriptor, [] {
 REGISTER_SYSTEM(msx2p_descriptor, [] {
     return std::make_unique<MSXSystem<MSXVariant::MSX2P>>();
 });
+} // namespace systems::msx

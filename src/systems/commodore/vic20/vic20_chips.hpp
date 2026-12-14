@@ -53,6 +53,7 @@
 #define VIC20_ENCODE_BANK_TYPE(read_type, write_type) \
     (((write_type) << 4) | ((read_type) & 0x0F))
 
+namespace systems::inline commodore::vic20 {
 // Decoding helpers (inline for zero overhead)
 static inline uint8_t vic20_decode_read_type(uint8_t encoded) {
     return encoded & 0x0F;
@@ -146,6 +147,7 @@ void vic20_bank_map_init(vic20_bank_map_t* map, uint8_t expansion_flags, bool ca
 // Initialize bank map for VIC chip's 14-bit address space (16KB window)
 // VIC uses only banks 0-15, with Character ROM appearing at $1000-$1FFF
 void vic20_bank_map_init_vic(vic20_bank_map_t* map, uint8_t expansion_flags);
+} // namespace systems::vic20
 // =============================
 // VIC-20 Memory Map Reference
 // =============================

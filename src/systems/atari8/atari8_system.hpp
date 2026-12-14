@@ -28,6 +28,7 @@
 #include <cstdint>
 #include <memory>
 
+namespace systems::inline atari::atari8 {
 enum class Atari8Variant { A800, A800XL, A130XE };
 
 #define ATARI8_BUS_DEFAULT_STATE (chip::MOS6502::default_bus_state())
@@ -163,3 +164,4 @@ private:
     void configure_bus_memory_map();
     bool load_roms();
 };
+} // namespace systems::atari8

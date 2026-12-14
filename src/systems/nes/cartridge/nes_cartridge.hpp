@@ -20,8 +20,8 @@
 #include "systems/nes/bus/nes_bus_signals.hpp"      // ppu_bus_state_t, PPU_BUS_* macros
 #include "systems/nes/cartridge/nes_mapper.hpp"                  // Mirror, Mapper, MapperBankConfig, MapperChrConfig
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Cartridge : public ChipBase {
 public:
     // iNES header structure
@@ -100,7 +100,7 @@ public:
     }
 
     // Nametable mirroring
-    using Mirror = nes_system::Mirror;
+    using Mirror = systems::nes::Mirror;
 
     // Mirroring — the active mode may be changed by the mapper at runtime
     Mirror mirror_mode = Mirror::HORIZONTAL;
@@ -212,5 +212,5 @@ private:
     void register_debug_fields();
 #endif
 };
+} // namespace systems::nes
 
-} // namespace nes_system

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstddef>
 
+namespace systems::inline commodore::c64 {
 enum vicii_standard_t {
     VIC_PAL,   // PAL timing standard
     VIC_NTSC   // NTSC timing standard
@@ -49,4 +50,5 @@ struct c64_config_t {
     // Methods
     void init_defaults();
 };
+} // namespace systems::c64
 

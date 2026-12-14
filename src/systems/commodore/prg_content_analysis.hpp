@@ -27,6 +27,7 @@
  * @param len    Length of the BASIC data
  * @return       true if any BASIC 3.5 token ($CC–$FE) is found outside strings
  */
+namespace systems::inline commodore {
 inline bool has_basic35_tokens(const uint8_t* basic, size_t len) {
     size_t pos = 0;
     while (pos + 4 < len) {
@@ -501,3 +502,4 @@ inline int count_mmio_flags(uint32_t sig) {
     }
     return count;
 }
+} // namespace systems::commodore

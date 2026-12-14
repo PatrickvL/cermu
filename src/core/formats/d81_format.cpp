@@ -65,7 +65,7 @@ static bool d81_read_directory(const uint8_t* data, size_t data_size, d81_direct
     const uint8_t* hdr = data + hdr_off;
     memcpy(out->disk_name, hdr + 0x04, 16);
     out->disk_name[16] = '\0';
-    petscii_trim_padding(out->disk_name, 16);
+    systems::commodore::petscii_trim_padding(out->disk_name, 16);
 
     memcpy(out->disk_id, hdr + 0x16, 5);
     out->disk_id[5] = '\0';
@@ -98,7 +98,7 @@ static bool d81_read_directory(const uint8_t* data, size_t data_size, d81_direct
 
             memcpy(de->filename, entry + 5, 16);
             de->filename[16] = '\0';
-            petscii_trim_padding(de->filename, 16);
+            systems::commodore::petscii_trim_padding(de->filename, 16);
 
             entry_count++;
         }
@@ -239,7 +239,7 @@ static int d81_list_entries(const uint8_t* data, size_t size,
         char name_buf[17]{};
         memcpy(name_buf, de.filename, 16);
         for (int j = 0; j < 16 && name_buf[j]; ++j)
-            name_buf[j] = petscii_to_ascii(static_cast<uint8_t>(name_buf[j]));
+            name_buf[j] = systems::commodore::petscii_to_ascii(static_cast<uint8_t>(name_buf[j]));
 
         auto& entry = entries[count];
         const char* type_ext = ".prg";

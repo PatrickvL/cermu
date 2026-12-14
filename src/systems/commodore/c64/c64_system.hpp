@@ -22,9 +22,11 @@
 
 #include "chip/cpu/fam65xx/mos6510.hpp"
 
+
 namespace device::input { class LightpenDevice; }
 namespace device::storage { class Datasette1530Device; }
 
+namespace systems::inline commodore::c64 {
 // C64Board — value-typed chip and port fields via TypedManifest component_tuple.
 // Buffer-backed chips (RAMChip, ROMChip) get their flat-memory buffer via
 // Board::bind_chip() → on_bind_buffer().  MMIO chips (size==0) are bound
@@ -278,3 +280,4 @@ private:
     /// Check if PC matches a C64 KERNAL serial trap address; if so, handle it.
     bool check_serial_traps(uint16_t pc);
 };
+} // namespace systems::c64

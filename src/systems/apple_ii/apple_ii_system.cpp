@@ -19,6 +19,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline apple::apple_ii {
 template<AppleIIVariant V>
 static HardwareTraits create_apple_ii_hardware_traits() {
     HardwareTraits traits = {};
@@ -387,3 +388,4 @@ REGISTER_SYSTEM(apple_iie_descriptor, [] {
 REGISTER_SYSTEM(apple_iic_descriptor, [] {
     return std::make_unique<AppleIISystem<AppleIIVariant::APPLE_IIC>>();
 });
+} // namespace systems::apple_ii

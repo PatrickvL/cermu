@@ -33,8 +33,8 @@
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 #include <cstring>
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper019 : public Mapper {
 private:
 
@@ -329,5 +329,5 @@ public:
         return sum / static_cast<float>(active);
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

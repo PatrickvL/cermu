@@ -9,8 +9,8 @@
 
 #include "systems/nes/cartridge/nes_mapper.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper001 : public Mapper {
 private:
 
@@ -224,5 +224,5 @@ public:
         return false;  // shift register not yet full
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

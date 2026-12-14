@@ -21,6 +21,7 @@
 // LC80 bus — Z80 bus defaults
 #define LC80_BUS_DEFAULT_STATE (chip::U880::default_bus_state())
 
+namespace systems::inline ddr::lc80 {
 inline constexpr auto kLC80Manifest = make_manifest(
     // Chips
     Slot<chip::U880>{.base_addr = 0x0000, .label = "U880"},
@@ -107,3 +108,4 @@ private:
     bus_state_t io_tick(bus_state_t pins);
     bool load_roms();
 };
+} // namespace systems::lc80

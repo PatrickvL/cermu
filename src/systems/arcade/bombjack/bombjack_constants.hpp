@@ -19,6 +19,7 @@
 #include <cstdint>
 #include "core/dip_switch.hpp"
 
+namespace systems::inline arcade::bombjack {
 namespace bombjack_constants {
 
 // ── CPUs ────────────────────────────────────────────────────────────────
@@ -170,3 +171,4 @@ inline constexpr DipSwitchBankDescriptor kBjDSW2 = {
 };
 
 } // namespace bombjack_constants
+} // namespace systems::bombjack

@@ -29,6 +29,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline atari::atari8 {
 template<Atari8Variant V>
 static HardwareTraits create_atari8_hardware_traits() {
     HardwareTraits traits = {};
@@ -396,3 +397,4 @@ REGISTER_SYSTEM(a800xl_descriptor, [] {
 REGISTER_SYSTEM(a130xe_descriptor, [] {
     return std::make_unique<Atari8System<Atari8Variant::A130XE>>();
 });
+} // namespace systems::atari8

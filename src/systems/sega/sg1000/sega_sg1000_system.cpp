@@ -25,6 +25,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline sega::sg1000 {
 template<SG1000Variant V>
 static HardwareTraits create_sg1000_hardware_traits() {
     HardwareTraits traits = {};
@@ -364,3 +365,4 @@ REGISTER_SYSTEM(sg1000_descriptor, [] {
 REGISTER_SYSTEM(sc3000_descriptor, [] {
     return std::make_unique<SegaSG1000System<SG1000Variant::SC3000>>();
 });
+} // namespace systems::sg1000

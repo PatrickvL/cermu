@@ -77,22 +77,22 @@ static inline uint32_t fb_pixel(const uint32_t* fb, int width, int x, int y) {
 // =============================================================================
 
 // Write a VIC-II register through the bus (triggers side effects)
-static void write_vic(C64System* c64, uint8_t reg, uint8_t val) {
+static void write_vic(systems::c64::C64System* c64, uint8_t reg, uint8_t val) {
     c64->write_memory(0xD000 + (reg & 0x3F), val);
 }
 
 // Read a VIC-II register through the bus
-static uint8_t read_vic(C64System* c64, uint8_t reg) {
+static uint8_t read_vic(systems::c64::C64System* c64, uint8_t reg) {
     return c64->read_memory(0xD000 + (reg & 0x3F));
 }
 
 // Write to color RAM ($D800-$DBFF)
-static void write_colorram(C64System* c64, uint16_t offset, uint8_t val) {
+static void write_colorram(systems::c64::C64System* c64, uint16_t offset, uint8_t val) {
     c64->write_memory(0xD800 + offset, val);
 }
 
 // Write directly to RAM (bypasses banking/IO)
-static void write_ram(C64System* c64, uint16_t addr, uint8_t val) {
+static void write_ram(systems::c64::C64System* c64, uint16_t addr, uint8_t val) {
     c64->board_.ram.data()[addr] = val;
 }
 
@@ -106,7 +106,7 @@ static void run_frames(System* system, int n) {
 }
 
 // Reset VIC-II to a known default state for pixel tests
-static void reset_vic_state(C64System* c64) {
+static void reset_vic_state(systems::c64::C64System* c64) {
     // Standard text mode: ECM=0, BMM=0, MCM=0, DEN=1, RSEL=1, YSCROLL=3
     write_vic(c64, 0x11, 0x1B);
     // CSEL=1, XSCROLL=0
@@ -147,7 +147,7 @@ static void reset_vic_state(C64System* c64) {
 // Set up custom charset at $3000 in RAM (VIC bank 0) and point $D018 to it.
 // Keeps screen at $0400. Defines char 0 = all $FF (filled), char 1 = all $00 (empty).
 // $D018 = (1 << 4) | (6 << 1) = 0x1C  → screen=$0400, charset=$3000
-static void setup_custom_charset(C64System* c64) {
+static void setup_custom_charset(systems::c64::C64System* c64) {
     // Char 0: all pixels set (solid fill - used by many tests)
     for (int i = 0; i < 8; i++)
         write_ram(c64, 0x3000 + i, 0xFF);
@@ -218,7 +218,7 @@ static void check_pixel(check_ctx_t& ctx, int x, int y, uint8_t expected_color,
 // =============================================================================
 
 // P1: Border color — write $D020, verify border pixels
-static void test_border_color(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_border_color(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 1;
     ctx.group_name = "Border Color";
     log_info("  P1: Border Color\n");
@@ -241,7 +241,7 @@ static void test_border_color(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P2: Background color — write $D021, verify display-area background pixels
-static void test_background_color(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_background_color(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 2;
     ctx.group_name = "Background Color";
     log_info("  P2: Background Color\n");
@@ -262,7 +262,7 @@ static void test_background_color(C64System* c64, System* sys, check_ctx_t& ctx)
 }
 
 // P3: Standard text character rendering — foreground and background pixels
-static void test_text_character(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_text_character(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 3;
     ctx.group_name = "Text Char Render";
     log_info("  P3: Standard Text Character\n");
@@ -305,7 +305,7 @@ static void test_text_character(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P4: Multicolor text mode — 4-color characters
-static void test_multicolor_text(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_multicolor_text(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 4;
     ctx.group_name = "MC Text Mode";
     log_info("  P4: Multicolor Text Mode\n");
@@ -363,7 +363,7 @@ static void test_multicolor_text(C64System* c64, System* sys, check_ctx_t& ctx) 
 }
 
 // P5: ECM text mode — 4 background colors
-static void test_ecm_mode(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_ecm_mode(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 5;
     ctx.group_name = "ECM Text Mode";
     log_info("  P5: ECM Text Mode\n");
@@ -398,7 +398,7 @@ static void test_ecm_mode(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P6: Standard bitmap mode
-static void test_bitmap_mode(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_bitmap_mode(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 6;
     ctx.group_name = "Bitmap Mode";
     log_info("  P6: Standard Bitmap Mode\n");
@@ -435,7 +435,7 @@ static void test_bitmap_mode(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P7: Multicolor bitmap mode
-static void test_mc_bitmap_mode(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_mc_bitmap_mode(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 7;
     ctx.group_name = "MC Bitmap Mode";
     log_info("  P7: Multicolor Bitmap Mode\n");
@@ -478,7 +478,7 @@ static void test_mc_bitmap_mode(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P8: Sprite rendering — standard mode, position, and color
-static void test_sprite_pixels(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_pixels(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 8;
     ctx.group_name = "Sprite Pixels";
     log_info("  P8: Sprite Standard Rendering\n");
@@ -527,7 +527,7 @@ static void test_sprite_pixels(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P9: Sprite multicolor mode
-static void test_sprite_multicolor(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_multicolor(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 9;
     ctx.group_name = "Sprite MC Mode";
     log_info("  P9: Sprite Multicolor\n");
@@ -564,7 +564,7 @@ static void test_sprite_multicolor(C64System* c64, System* sys, check_ctx_t& ctx
 }
 
 // P10: Sprite X-expand
-static void test_sprite_x_expand(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_x_expand(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 10;
     ctx.group_name = "Sprite X-Expand";
     log_info("  P10: Sprite X-Expand\n");
@@ -595,7 +595,7 @@ static void test_sprite_x_expand(C64System* c64, System* sys, check_ctx_t& ctx) 
 }
 
 // P11: Sprite Y-expand
-static void test_sprite_y_expand(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_y_expand(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 11;
     ctx.group_name = "Sprite Y-Expand";
     log_info("  P11: Sprite Y-Expand\n");
@@ -624,7 +624,7 @@ static void test_sprite_y_expand(C64System* c64, System* sys, check_ctx_t& ctx) 
 }
 
 // P12: Sprite priority — behind graphics
-static void test_sprite_priority(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_priority(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 12;
     ctx.group_name = "Sprite Priority";
     log_info("  P12: Sprite Priority (behind graphics)\n");
@@ -674,7 +674,7 @@ static void test_sprite_priority(C64System* c64, System* sys, check_ctx_t& ctx) 
 }
 
 // P13: Display enable — DEN=0 blanks the display area
-static void test_display_enable(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_display_enable(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 13;
     ctx.group_name = "Display Enable";
     log_info("  P13: DEN=0 Blanks Display\n");
@@ -694,7 +694,7 @@ static void test_display_enable(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P14: XSCROLL — shifts display horizontally
-static void test_xscroll(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_xscroll(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 14;
     ctx.group_name = "XSCROLL";
     log_info("  P14: XSCROLL Horizontal Shift\n");
@@ -728,7 +728,7 @@ static void test_xscroll(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P15: YSCROLL — shifts display vertically
-static void test_yscroll(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_yscroll(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 15;
     ctx.group_name = "YSCROLL";
     log_info("  P15: YSCROLL Vertical Shift\n");
@@ -759,7 +759,7 @@ static void test_yscroll(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P16: CSEL=0 narrows display to 38 columns (border covers cols 0 and 39)
-static void test_csel(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_csel(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 16;
     ctx.group_name = "CSEL=0 38-Column";
     log_info("  P16: CSEL=0 (38-Column Mode)\n");
@@ -788,7 +788,7 @@ static void test_csel(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P17: RSEL=0 narrows display to 24 rows
-static void test_rsel(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_rsel(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 17;
     ctx.group_name = "RSEL=0 24-Row";
     log_info("  P17: RSEL=0 (24-Row Mode)\n");
@@ -817,7 +817,7 @@ static void test_rsel(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P18: Memory pointer $D018 — change character set base
-static void test_charset_base(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_charset_base(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 18;
     ctx.group_name = "Charset Base";
     log_info("  P18: Character Set Base ($D018)\n");
@@ -856,7 +856,7 @@ static void test_charset_base(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P19: VIC bank selection via CIA2
-static void test_vic_bank(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_vic_bank(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 19;
     ctx.group_name = "VIC Bank Select";
     log_info("  P19: VIC Bank Selection (CIA2)\n");
@@ -898,7 +898,7 @@ static void test_vic_bank(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // P20: Invalid mode — ECM+BMM produces black in display area
-static void test_invalid_mode(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_invalid_mode(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 20;
     ctx.group_name = "Invalid Mode";
     log_info("  P20: Invalid Mode (ECM+BMM)\n");
@@ -924,7 +924,7 @@ static void test_invalid_mode(C64System* c64, System* sys, check_ctx_t& ctx) {
 // This is a beam-racing test. The 6510 is in a JMP loop, so we can't use IRQ
 // handlers. Instead we verify that $D012 matches the raster counter precisely
 // by checking the IRQ flag bit in $D019.
-static void test_raster_irq(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_raster_irq(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 21;
     ctx.group_name = "Raster IRQ Flag";
     log_info("  P21: Raster IRQ Register\n");
@@ -971,7 +971,7 @@ static void test_raster_irq(C64System* c64, System* sys, check_ctx_t& ctx) {
 // Note: A true beam-racing test requires an IRQ handler, which we can't easily
 // set up since the CPU is in a JMP loop. Instead we use a different approach:
 // change border color, run 1 frame, check top lines; change again, run 1 frame.
-static void test_mid_frame_color(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_mid_frame_color(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 22;
     ctx.group_name = "Frame Color Change";
     log_info("  P22: Border Color Change Between Frames\n");
@@ -995,7 +995,7 @@ static void test_mid_frame_color(C64System* c64, System* sys, check_ctx_t& ctx) 
 
 // P23: Sprite-sprite collision produces pixels — verify that overlapping
 // sprites actually show rendered pixels from both
-static void test_sprite_collision_pixels(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_collision_pixels(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 23;
     ctx.group_name = "Sprite Collision Pixels";
     log_info("  P23: Sprite Collision Rendering\n");
@@ -1060,7 +1060,7 @@ static void test_sprite_collision_pixels(C64System* c64, System* sys, check_ctx_
 }
 
 // P24: Sprite-background collision pixels — verify rendering plus register
-static void test_sprite_bg_collision_pixels(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_bg_collision_pixels(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 24;
     ctx.group_name = "Sprite-BG Collision Px";
     log_info("  P24: Sprite-Background Collision Pixels\n");
@@ -1108,7 +1108,7 @@ static void test_sprite_bg_collision_pixels(C64System* c64, System* sys, check_c
 }
 
 // P25: All 16 colors — render each color as border and verify pixel value
-static void test_all_16_colors(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_all_16_colors(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 25;
     ctx.group_name = "All 16 Colors";
     log_info("  P25: All 16 Palette Colors in Border\n");
@@ -1125,7 +1125,7 @@ static void test_all_16_colors(C64System* c64, System* sys, check_ctx_t& ctx) {
 // the same character data.  Catches regressions where VC is not reloaded from
 // VCBASE on non-bad lines (only the first row would render correctly; rows 1-7
 // would read from wrong video matrix positions, showing random characters).
-static void test_char_row_consistency(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_char_row_consistency(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 26;
     ctx.group_name = "Char Row Consistency";
     log_info("  P26: Character Row Consistency (VC reload)\n");
@@ -1167,7 +1167,7 @@ static void test_char_row_consistency(C64System* c64, System* sys, check_ctx_t& 
 // read from consecutive addresses (rc=0..7), not from offset positions.
 // Catches regressions where VC is not reloaded from VCBASE, causing each row
 // to read bitmap data at (VC+40)*8+rc instead of VC*8+rc (slanted bitmaps).
-static void test_bitmap_row_consistency(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_bitmap_row_consistency(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 27;
     ctx.group_name = "Bitmap Row Consistency";
     log_info("  P27: Bitmap Row Consistency (VC reload)\n");
@@ -1216,7 +1216,7 @@ static void test_bitmap_row_consistency(C64System* c64, System* sys, check_ctx_t
 // displays the correct RC data. Uses a custom character where each row (RC=0..7)
 // has a unique pattern: RC=0 has leftmost pixel set, RC=1 has pixel 1 set, etc.
 // This precisely identifies any RC offset/wrap in the rendering pipeline.
-static void test_char_scanline_alignment(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_char_scanline_alignment(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 28;
     ctx.group_name = "Char Scanline Align";
     log_info("  P28: Character Scanline Alignment\n");
@@ -1328,7 +1328,7 @@ static void test_char_scanline_alignment(C64System* c64, System* sys, check_ctx_
 //   - Border-to-display alignment errors
 //   - XSCROLL initialization failures
 //   - RC=0/RC=1 data pipeline issues on bad lines
-static void test_top_left_alignment(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_top_left_alignment(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 29;
     ctx.group_name = "TopLeft Align";
     log_info("  P29: Top-Left Pixel Alignment (KERNAL defaults)\n");
@@ -1376,7 +1376,7 @@ static void test_top_left_alignment(C64System* c64, System* sys, check_ctx_t& ct
 // P30: Sprite Y position accuracy — verify sprites appear at the correct
 // raster line matching their Y coordinate register value.
 // =============================================================================
-static void test_sprite_y_position(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_y_position(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 30;
     ctx.group_name = "Sprite Y Position";
     log_info("  P30: Sprite Y Position Accuracy\n");
@@ -1410,7 +1410,7 @@ static void test_sprite_y_position(C64System* c64, System* sys, check_ctx_t& ctx
 // =============================================================================
 // P31: Sprite DMA enable — verify sprite DMA turns on at the correct raster
 // =============================================================================
-static void test_sprite_dma_enable(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_dma_enable(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 31;
     ctx.group_name = "Sprite DMA Enable";
     log_info("  P31: Sprite DMA Enable\n");
@@ -1454,7 +1454,7 @@ static void test_sprite_dma_enable(C64System* c64, System* sys, check_ctx_t& ctx
 // =============================================================================
 // P32: Sprite-Sprite Collision detection
 // =============================================================================
-static void test_sprite_sprite_collision(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_sprite_sprite_collision(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 32;
     ctx.group_name = "Sprite-Sprite Collision";
     log_info("  P32: Sprite-Sprite Collision\n");
@@ -1498,7 +1498,7 @@ static void test_sprite_sprite_collision(C64System* c64, System* sys, check_ctx_
 // =============================================================================
 // P33: DEN control — verify DEN=0 blanks display, DEN=1 enables it
 // =============================================================================
-static void test_den_control(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_den_control(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 33;
     ctx.group_name = "DEN Control";
     log_info("  P33: DEN Control (enable/disable display)\n");
@@ -1527,7 +1527,7 @@ static void test_den_control(C64System* c64, System* sys, check_ctx_t& ctx) {
 // P34: Y-position diagnostic — pinpoint where RC=0 character data first
 // appears in the framebuffer to diagnose vertical offset issues.
 // =============================================================================
-static void test_y_position_diagnostic(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_y_position_diagnostic(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 34;
     ctx.group_name = "Y Position";
     log_info("  P34: Y Position Diagnostic (border-to-display transition)\n");
@@ -1640,7 +1640,7 @@ static const char* color_name(uint32_t rgba) {
     return "???";
 }
 
-static void diagnostic_dump(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void diagnostic_dump(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     log_info("\n=== DIAGNOSTIC: Character row 0, columns 0-2, all 8 scanlines ===\n");
     log_info("Default boot: '@' (screen code 0), ROM pattern: $3C,$66,$6E,$6E,$60,$62,$3C,$00\n");
     log_info("Expected: bg=BLU(6), border=LBL(14), fg=LBL(14)\n");
@@ -1712,7 +1712,7 @@ static void diagnostic_dump(C64System* c64, System* sys, check_ctx_t& ctx) {
 }
 
 // Diagnostic dump after normal KERNAL boot (no reset_vic_state, just raw boot)
-static void diagnostic_dump_boot(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void diagnostic_dump_boot(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     log_info("\n=== DIAGNOSTIC: KERNAL boot screen (no state reset, 200 frames) ===\n");
     log_info("This captures what the user actually sees during normal C64 boot.\n\n");
     
@@ -1796,7 +1796,7 @@ static void diagnostic_dump_boot(C64System* c64, System* sys, check_ctx_t& ctx) 
 //     LDA #$00; STA $D020                         — Border = BLACK
 //     JMP loop
 // =============================================================================
-static void test_raster_bar_cpu(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_raster_bar_cpu(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 35;
     ctx.group_name = "CPU Raster Bar";
     log_info("  P35: CPU-Driven Raster Bar\n");
@@ -1902,7 +1902,7 @@ static void test_raster_bar_cpu(C64System* c64, System* sys, check_ctx_t& ctx) {
 //   Bad lines (RC=0): screen B chars → empty → black background
 //   Non-bad lines (RC=1-7): screen A chars → solid → white foreground
 // =============================================================================
-static void test_fli_bug_width(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_fli_bug_width(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 36;
     ctx.group_name = "D018 Matrix Switch";
     log_info("  P36: D018 Bad-Line Matrix Switch\n");
@@ -2079,7 +2079,7 @@ static uint8_t fli_read_pattern(const check_ctx_t& ctx, int col, int raster) {
     return pattern;
 }
 
-static void test_fli_diagnostic(C64System* c64, System* sys, check_ctx_t& ctx) {
+static void test_fli_diagnostic(systems::c64::C64System* c64, System* sys, check_ctx_t& ctx) {
     ctx.test_group = 37;
     ctx.group_name = "FLI Diagnostic";
     log_info("  P37: FLI Diagnostic\n");
@@ -2294,7 +2294,7 @@ static void test_fli_diagnostic(C64System* c64, System* sys, check_ctx_t& ctx) {
 // =============================================================================
 
 pixel_test_results_t run_pixel_verification_tests(
-    C64System* c64,
+    systems::c64::C64System* c64,
     System* system,
     uint32_t* framebuffer,
     int fb_width,

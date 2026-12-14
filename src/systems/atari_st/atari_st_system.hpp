@@ -32,6 +32,7 @@
 #include <cstdint>
 #include <memory>
 
+namespace systems::inline atari::atari_st {
 enum class AtariSTVariant { ST, STE, MEGA_ST };
 
 // ============================================================================
@@ -164,3 +165,4 @@ private:
     void write_byte(uint32_t addr, uint8_t data) noexcept;
     bool load_roms();
 };
+} // namespace systems::atari_st

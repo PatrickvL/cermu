@@ -26,6 +26,7 @@
 
 #include <cstdint>
 
+namespace systems::inline vtech::vtech_vz {
 namespace vtech_vz_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -79,3 +80,4 @@ inline constexpr int KEYBOARD_ROWS               = 8;
 inline constexpr int KEYBOARD_COLS               = 6;
 
 } // namespace vtech_vz_constants
+} // namespace systems::vtech_vz

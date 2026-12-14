@@ -28,6 +28,7 @@
 #include "systems/nes/bus/nes_bus_chips.hpp"               // BLOCK_*, flat mem constants
 #include "systems/nes/cartridge/nes_mapper.hpp"     // MapperBankConfig, MapperChrConfig
 
+namespace systems::inline nintendo::nes {
 namespace nes_bus {
 
 // ============================================================================
@@ -118,11 +119,11 @@ struct nes_bus_t {
     // ====================================================================
 
     /// Set CPU page pointers + block arrays from mapper's PRG bank config.
-    void update_cpu_banks(const nes_system::MapperBankConfig& config);
+    void update_cpu_banks(const systems::nes::MapperBankConfig& config);
 
     /// Set PPU page pointers + block arrays from mapper's CHR bank config.
     /// ciram_ptr points to the CIRAM region (bus_.ciram after Phase B).
-    void update_ppu_banks(const nes_system::MapperChrConfig& config, uint8_t* ciram_ptr);
+    void update_ppu_banks(const systems::nes::MapperChrConfig& config, uint8_t* ciram_ptr);
 
     // ====================================================================
     // Block helpers
@@ -190,3 +191,4 @@ struct nes_bus_t {
 };
 
 } // namespace nes_bus
+} // namespace systems::nes

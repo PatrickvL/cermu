@@ -31,6 +31,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline tatung::tatung_einstein {
 static HardwareTraits create_einstein_hardware_traits() {
     HardwareTraits traits = {};
 
@@ -436,3 +437,4 @@ bool TatungEinsteinSystem::load_roms() {
 REGISTER_SYSTEM(einstein_descriptor, [] {
     return std::make_unique<TatungEinsteinSystem>();
 });
+} // namespace systems::tatung_einstein

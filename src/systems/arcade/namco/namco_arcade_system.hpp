@@ -25,6 +25,7 @@
 
 #define NAMCO_BUS_DEFAULT_STATE (chip::ZilogZ80A::default_bus_state())
 
+namespace systems::inline arcade::namco_arcade {
 // ── Game variants ────────────────────────────────────────────────────────
 enum class NamcoGame { PacMan, Pengo };
 
@@ -195,3 +196,4 @@ private:
     void decode_palette();                   // Build palette from palette PROM
     void render_frame();                     // Decode tilemap into indexed framebuffer
 };
+} // namespace systems::namco_arcade

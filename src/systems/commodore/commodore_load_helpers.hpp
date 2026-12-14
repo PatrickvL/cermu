@@ -46,6 +46,7 @@
  * @param addr  16-bit address
  * @param val   Byte to write
  */
+namespace systems::inline commodore {
 typedef void (*commodore_write_byte_fn)(void* ctx, uint16_t addr, uint8_t val);
 
 /**
@@ -145,4 +146,5 @@ struct commodore_load_context_t {
 bool commodore_apply_load_result(const commodore_load_context_t* ctx,
                                  const format_load_result_t* result,
                                  const char* filepath);
+} // namespace systems::commodore
 

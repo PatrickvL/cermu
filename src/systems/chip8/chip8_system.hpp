@@ -19,6 +19,7 @@
  * Display is always presented at 128×64; lo-res mode doubles each pixel.
  */
 
+namespace systems::inline rca::chip8 {
 enum class Chip8Mode {
     CHIP8,   // Standard CHIP-8
     SCHIP,   // Super-CHIP 1.1
@@ -139,3 +140,4 @@ private:
     void register_chip8_chips();
 
 };
+} // namespace systems::chip8

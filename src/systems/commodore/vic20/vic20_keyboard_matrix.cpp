@@ -29,6 +29,7 @@
 // PB6:     Q       E       T      U      O      @      ↑        F5
 // PB7:     2       4       6      8      0      -      HOME     F7
 
+namespace systems::inline commodore::vic20 {
 static const KeyMatrixEntry vic20_matrix[] = {
     // row 0 (PB0): 1, 3, 5, 7, 9, +, £, DEL
     //              PA0  PA1  PA2  PA3  PA4  PA5  PA6  PA7
@@ -153,3 +154,4 @@ const chip::keyboard_matrix_config_t vic20_keyboard_config = {
     .host_bindings = vic20_host_bindings,
     .num_host_bindings = sizeof(vic20_host_bindings) / sizeof(vic20_host_bindings[0]),
 };
+} // namespace systems::vic20

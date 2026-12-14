@@ -26,8 +26,8 @@
 #include "systems/nes/cartridge/nes_mapper.hpp"
 #include "chip/sound/ay_psg/ym2149.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 class Mapper069 : public Mapper {
 private:
 
@@ -203,5 +203,5 @@ public:
         return false;
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system

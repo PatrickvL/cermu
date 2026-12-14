@@ -19,10 +19,11 @@
 #include <cstdint>
 #include <cstddef>
 
+
+
 namespace chip::inline video::nes_ppu { class PPU; }
 
-namespace nes_system {
-
+namespace systems::inline nintendo::nes {
 using PPU = chip::nes_ppu::PPU;   // Forward declaration
 
 /// All NES text-screen operations, collected as static methods.
@@ -70,5 +71,5 @@ struct NesScreenUtils {
     /// Configure PPU registers for static text display.
     static void enable_display(PPU* ppu);
 };
+} // namespace systems::nes
 
-} // namespace nes_system

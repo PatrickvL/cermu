@@ -21,6 +21,7 @@
 
 #include <cstdint>
 
+namespace systems::inline atari::atari_st {
 namespace atari_st_constants {
 
     // ── Clock ────────────────────────────────────────────────────────────
@@ -69,3 +70,4 @@ namespace atari_st_constants {
     inline constexpr int DEFAULT_SAMPLE_RATE       = 44100;
 
 }  // namespace atari_st_constants
+} // namespace systems::atari_st

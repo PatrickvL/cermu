@@ -24,6 +24,7 @@
 // PLA output abstraction — independent of any system's manifest chip IDs
 // =============================================================================
 
+namespace systems::inline commodore {
 /// The 8 possible PLA output states (active-low chip-select lines).
 enum class PlaOutput : uint8_t {
     ram,        // /CASRAM — main RAM
@@ -226,3 +227,4 @@ void generate_pla_mode_snapshots(
         bus.save_snapshot(vic_viewer, vic_snaps[mode]);
     }
 }
+} // namespace systems::commodore

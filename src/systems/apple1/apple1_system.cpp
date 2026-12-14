@@ -20,6 +20,7 @@
 // Hardware Traits Definition
 // ============================================================================
 
+namespace systems::inline apple::apple1 {
 static HardwareTraits create_apple1_hardware_traits() {
     HardwareTraits traits = {};
     
@@ -667,3 +668,4 @@ void Apple1System::convert_2513_to_8x8_font(const uint8_t* char_rom, uint8_t* fo
 REGISTER_SYSTEM(apple1_descriptor, []() {
     return std::make_unique<Apple1System>();
 })
+} // namespace systems::apple1

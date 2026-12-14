@@ -16,6 +16,7 @@
 
 #include <cstdint>
 
+namespace systems::inline ddr::z9001 {
 namespace z9001_constants {
 
 // ── CPU ─────────────────────────────────────────────────────────────────
@@ -64,3 +65,4 @@ inline constexpr uint32_t TSTATES_PER_FRAME    = 49152;
 inline constexpr int DEFAULT_SAMPLE_RATE       = 44100;
 
 } // namespace z9001_constants
+} // namespace systems::z9001

@@ -31,6 +31,7 @@
 
 #include <cstdint>
 
+namespace systems::inline tatung::tatung_einstein {
 namespace einstein_constants {
 
     // ── CPU ─────────────────────────────────────────────────────────────
@@ -66,3 +67,4 @@ namespace einstein_constants {
     inline constexpr int KEYBOARD_COLS               = 8;
 
 } // namespace einstein_constants
+} // namespace systems::tatung_einstein

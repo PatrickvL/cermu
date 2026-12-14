@@ -6,6 +6,7 @@
 // APPLE 1 SYSTEM CONSTANTS
 // ============================================================================
 
+namespace systems::inline apple::apple1 {
 namespace apple1_constants {
     // CPU / timing
     inline constexpr uint32_t CPU_FREQ               = 1000000;   // 1 MHz
@@ -29,3 +30,4 @@ namespace apple1_constants {
     inline constexpr uint16_t MONITOR_BASE            = 0xFF00;    // Woz Monitor ROM
     inline constexpr uint16_t PIA_BASE                = 0xD010;    // MC6820 PIA
 }
+} // namespace systems::apple1

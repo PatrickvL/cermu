@@ -15,7 +15,9 @@
 #define C64_KEYBOARD_ROWS 8
 #define C64_KEYBOARD_COLS 8
 
+namespace systems::inline commodore::c64 {
 // Pre-built configuration struct for commodore_keyboard_t::init()
 // Contains KeyMatrixEntry entries and character overrides.
 extern const chip::keyboard_matrix_config_t c64_keyboard_config;
+} // namespace systems::c64
 

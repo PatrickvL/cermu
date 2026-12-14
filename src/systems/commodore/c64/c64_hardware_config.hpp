@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+namespace systems::inline commodore::c64 {
 // SID revision enum (matches mos6581.h)
 enum sid_revision_t {
     SID_REV_6581_R1,
@@ -65,3 +66,4 @@ struct c64_hardware_config_t {
     static c64_hardware_config_t from_test_flags(uint32_t test_hw_flags);
     
 };
+} // namespace systems::c64

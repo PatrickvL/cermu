@@ -28,6 +28,7 @@
 // PB6:     F5       E       T      U      O      @      ↑        Q       KP7     KP9        CRSR→(ext)
 // PB7:     CRSR↓    LSHIFT  X      V      N      ,      /        R/S     KP1     KP3        NO_SCROLL
 
+namespace systems::inline commodore::c128 {
 static const KeyMatrixEntry c128_matrix[] = {
     // row 0 (PB0): DEL, 3, 5, 7, 9, +, £, 1, HELP, ESC, ALT
     //              PA0  PA1  PA2  PA3  PA4  PA5  PA6  PA7  ext8  ext9 ext10
@@ -213,3 +214,4 @@ const chip::keyboard_matrix_config_t c128_keyboard_config = {
     .host_bindings = c128_host_bindings,
     .num_host_bindings = sizeof(c128_host_bindings) / sizeof(c128_host_bindings[0]),
 };
+} // namespace systems::c128

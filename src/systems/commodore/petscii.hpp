@@ -18,6 +18,7 @@
  * @param str     Mutable string buffer
  * @param maxlen  Maximum length of the buffer (excluding any terminator the caller added)
  */
+namespace systems::inline commodore {
 void petscii_trim_padding(char* str, int maxlen);
 
 /**
@@ -25,4 +26,5 @@ void petscii_trim_padding(char* str, int maxlen);
  * Non-printable codes become '.'.
  */
 char petscii_to_ascii(uint8_t petscii);
+} // namespace systems::commodore
 

@@ -25,6 +25,7 @@
 
 #define Z1013_BUS_DEFAULT_STATE (chip::U880::default_bus_state())
 
+namespace systems::inline ddr::z1013 {
 // ── Variants ─────────────────────────────────────────────────────────────
 enum class Z1013Variant { Z1013_01, Z1013_16, Z1013_64 };
 
@@ -228,3 +229,4 @@ private:
     void        render_frame();   // Render one complete video frame to framebuffer_
     bool        load_roms();
 };
+} // namespace systems::z1013

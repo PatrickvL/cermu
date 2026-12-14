@@ -30,6 +30,7 @@
 #include <cstdint>
 #include <memory>
 
+namespace systems::inline nec::pce {
 enum class PCEVariant { PCE, TG16, SGX };
 
 // ============================================================================
@@ -149,3 +150,4 @@ private:
     uint8_t io_read(uint16_t addr) noexcept;
     bool load_roms();
 };
+} // namespace systems::pce

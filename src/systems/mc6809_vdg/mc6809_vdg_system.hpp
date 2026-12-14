@@ -38,6 +38,7 @@
 // Variant enumeration — all hardware-identical MC6809E + MC6847 systems
 // ============================================================================
 
+namespace systems::inline motorola::mc6809_vdg {
 enum class MC6809VDGVariant {
     COCO1,      // TRS-80 Color Computer (1980), 4–64 KB, NTSC
     COCO2,      // TRS-80 Color Computer 2 (1983), 16–64 KB, NTSC
@@ -278,3 +279,4 @@ private:
     void wire_pia_callbacks();
     bool load_roms();
 };
+} // namespace systems::mc6809_vdg

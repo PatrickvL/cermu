@@ -34,6 +34,7 @@
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline spectravideo::svi {
 template<SVIVariant V>
 static HardwareTraits create_svi_hardware_traits() {
     HardwareTraits traits = {};
@@ -489,3 +490,4 @@ REGISTER_SYSTEM(svi318_descriptor, [] {
 REGISTER_SYSTEM(svi328_descriptor, [] {
     return std::make_unique<SpectravideoSystem<SVIVariant::SVI328>>();
 });
+} // namespace systems::svi

@@ -28,8 +28,10 @@
 #include <cstring>
 #include <cstdio>
 
+namespace systems::inline atari::atari2600 {
 using namespace chip::tia_w::reg;
 using namespace chip::tia_r::reg;
+} // namespace systems::atari2600
 #include <algorithm>
 
 #ifdef CERMU_HAS_GUI
@@ -40,6 +42,7 @@ using namespace chip::tia_r::reg;
 // HARDWARE TRAITS
 // ============================================================================
 
+namespace systems::inline atari::atari2600 {
 static HardwareTraits create_atari2600_hardware_traits() {
     HardwareTraits traits = {};
 
@@ -571,3 +574,4 @@ void Atari2600System::render_configuration_ui() {
 REGISTER_SYSTEM(atari2600_descriptor, []() {
     return std::make_unique<Atari2600System>();
 })
+} // namespace systems::atari2600

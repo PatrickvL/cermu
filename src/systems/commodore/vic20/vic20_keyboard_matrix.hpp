@@ -17,7 +17,9 @@
 #define VIC20_KEYBOARD_ROWS 8
 #define VIC20_KEYBOARD_COLS 8
 
+namespace systems::inline commodore::vic20 {
 // Pre-built configuration struct for commodore_keyboard_t::init()
 // Contains keys[] (SDL_Keycode values) and decode tables.
 extern const chip::keyboard_matrix_config_t vic20_keyboard_config;
+} // namespace systems::vic20
 

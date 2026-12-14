@@ -28,8 +28,8 @@
 #include "systems/nes/cartridge/mappers/mapper_helpers.hpp"
 #include "chip/sound/ym_fm/ym_fm.hpp"
 
-namespace nes_system {
 
+namespace systems::inline nintendo::nes {
 // VRC7 traits — stripped-down OPLL with 6 channels, no rhythm
 inline constexpr chip::YMTraits VRC7_Traits = {
     .vendor               = "Konami",
@@ -164,5 +164,5 @@ public:
         return false;
     }
 };
+} // namespace systems::nes
 
-} // namespace nes_system
